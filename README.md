@@ -2,6 +2,11 @@
 
 **Build the benchmark that tests whether AI can actually see what operators see.**
 
+**[Live dataset browser](https://opsight-benchmark.vercel.app)** &middot;
+**[Submission deck](OpsSight_Submission.pptx)** &middot;
+**[Architecture](docs/ARCHITECTURE.md)** &middot;
+**[Validation method](docs/VALIDATION.md)**
+
 OpsSight is a reproducible **Visual Task Factory** for industrial operational dashboards. It
 generates synthetic monitoring interfaces, derives visual-reasoning questions from the same
 structured scenario that produced them, computes reference answers with deterministic Python,
