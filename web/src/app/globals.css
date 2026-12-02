@@ -822,21 +822,14 @@ input[type="search"]::placeholder {
   min-width: 0;
 }
 
-/* Panels that hold a chart stretch to a shared height; text panels size to content. */
+/* Panels that hold a chart size to their content; the chart states its own height. */
 .grid-2 > .panel--chart {
   display: flex;
   flex-direction: column;
-  min-height: 400px;
 }
 
 .grid-2 > .panel--chart > .panel__body {
   flex: 1 1 auto;
-  min-height: 0;
-}
-
-.panel__body > .chart-fill {
-  flex: 1 1 auto;
-  height: 100%;
   min-height: 0;
 }
 

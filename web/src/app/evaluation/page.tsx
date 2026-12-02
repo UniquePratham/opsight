@@ -52,7 +52,7 @@ export default function EvaluationPage() {
       {evaluated.length > 0 ? (
         <Section title="Model comparison">
           <div className="grid-2">
-            <Panel title="Prediction status">
+            <Panel title="Prediction status" className="panel--chart">
               <StatusStack
                 models={evaluated.map((model) => ({
                   name: model.name,
@@ -61,7 +61,7 @@ export default function EvaluationPage() {
                 }))}
               />
             </Panel>
-            <Panel title="Latency">
+            <Panel title="Latency" className="panel--chart">
               <LatencyScatter
                 models={evaluated.map((model) => ({
                   name: model.name,
@@ -133,16 +133,16 @@ export default function EvaluationPage() {
             </StatStrip>
 
             <div className="grid-2" style={{ marginTop: 16 }}>
-              <Panel title="Capability profile">
+              <Panel title="Capability profile" className="panel--chart">
                 <CapabilityRadar data={capabilityRows} />
               </Panel>
-              <Panel title="Accuracy by capability">
+              <Panel title="Accuracy by capability" className="panel--chart">
                 <AccuracyBars data={capabilityRows} />
               </Panel>
             </div>
 
             <div className="grid-2" style={{ marginTop: 16 }}>
-              <Panel title="Accuracy by difficulty">
+              <Panel title="Accuracy by difficulty" className="panel--chart">
                 <AccuracyBars
                   data={Object.entries(metrics.by_difficulty).map(([label, rate]) => ({
                     label,
@@ -150,7 +150,7 @@ export default function EvaluationPage() {
                   }))}
                 />
               </Panel>
-              <Panel title="Accuracy by layout">
+              <Panel title="Accuracy by layout" className="panel--chart">
                 <AccuracyBars
                   data={Object.entries(metrics.by_layout).map(([label, rate]) => ({
                     label,
@@ -161,7 +161,7 @@ export default function EvaluationPage() {
             </div>
 
             <div className="grid-2" style={{ marginTop: 16 }}>
-              <Panel title="Accuracy by resolution">
+              <Panel title="Accuracy by resolution" className="panel--chart">
                 <AccuracyBars
                   data={Object.entries(metrics.by_resolution).map(([label, rate]) => ({
                     label,
@@ -169,7 +169,7 @@ export default function EvaluationPage() {
                   }))}
                 />
               </Panel>
-              <Panel title="Accuracy against sample size">
+              <Panel title="Accuracy against sample size" className="panel--chart">
                 <p className="dim" style={{ fontSize: 12, marginBottom: 8 }}>
                   A cell with a small n can look extreme by chance. The bubble size is n.
                 </p>
@@ -178,7 +178,7 @@ export default function EvaluationPage() {
             </div>
 
             <div className="grid-2" style={{ marginTop: 16 }}>
-              <Panel title="Cross-panel vs single-panel">
+              <Panel title="Cross-panel vs single-panel" className="panel--chart">
                 <AccuracyBars
                   data={Object.entries(metrics.by_cross_panel).map(([label, rate]) => ({
                     label: label.replace("_", " "),
@@ -186,7 +186,7 @@ export default function EvaluationPage() {
                   }))}
                 />
               </Panel>
-              <Panel title="Prediction status">
+              <Panel title="Prediction status" className="panel--chart">
                 <div className="table-wrap" style={{ border: "none" }}>
                   <table>
                     <thead>

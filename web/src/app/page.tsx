@@ -127,7 +127,7 @@ export default function OverviewPage() {
 
       <Section title="Reasoning families">
         <div className="grid-2">
-          <Panel title="Tasks per family">
+          <Panel title="Tasks per family" className="panel--chart">
             <div className="bars">
               {familyRows.map((row) => (
                 <div className="bar-row" key={row.label}>
@@ -229,7 +229,7 @@ export default function OverviewPage() {
 
         {evaluated.length > 0 ? (
           <div style={{ marginTop: 16 }}>
-            <Panel title="Prediction status">
+            <Panel title="Prediction status" className="panel--chart">
               <StatusStack
                 models={evaluated.map((model) => ({
                   name: model.name,
