@@ -16,7 +16,9 @@ export default function TasksPage() {
         title="Tasks"
         lede="Every task is a four-option multiple-choice question over a generated dashboard. The reference answer was computed by the oracle before any model saw the image, then re-derived from the rendered page during validation."
       />
-      <TaskBrowser />
+      <div style={{ marginTop: "var(--space-6)" }}>
+        <TaskBrowser />
+      </div>
     </>
   );
 }

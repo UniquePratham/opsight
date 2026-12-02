@@ -4,43 +4,62 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ComposedChart,
   ErrorBar,
   LabelList,
-  Line,
   ResponsiveContainer,
-  Scatter,
-  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
-  ZAxis,
 } from "recharts";
 import type { Rate } from "@/data";
-import { axisProps, tooltipProps, useChartAnimation, useChartTokens } from "./tokens";
+import { axisProps, tooltipProps, useChartTokens } from "./tokens";
 import { ChartFrame } from "./ChartFrame";
 
 /* ---------------------------------------------------------------------------
- * Accuracy by capability: dot-and-whisker
+ * Every chart in this file sets `isAnimationActive={false}`.
+ *
+ * Recharts animates a bar by growing it from zero width. A full-page screenshot
+ * resizes the viewport, the ResizeObserver fires, and the animation restarts —
+ * so the captured page shows empty plot areas while the DOM holds correct
+ * geometry. The same thing happens to a real visitor who resizes the window or
+ * rotates a phone. A research figure is a measurement, not an entrance effect:
+ * it is drawn at its final size on the first frame.
+ * ------------------------------------------------------------------------- */
+
+const pct = (value: number) => `${Math.round(value * 10) / 10}%`;
+
+/* ---------------------------------------------------------------------------
+ * Accuracy with a Wilson interval: dot-and-whisker.
  *
  * A dot plot is the honest encoding for a proportion with an interval. A bar
  * implies a quantity measured from zero; a proportion with a 95% interval is a
- * point estimate with uncertainty, and the whisker is the part a reader must see.
- *
- * The mark is a thin bar with an ErrorBar rather than a Scatter: Recharts renders
- * ErrorBar reliably on a Bar, and a 3px bar reads as a point at this scale.
+ * point estimate with uncertainty, and the whisker is the part a reader must
+ * see. The mark is a 3px bar carrying an ErrorBar because Recharts renders
+ * ErrorBar reliably on a Bar and not inside a Scatter.
  * ------------------------------------------------------------------------- */
-export function AccuracyDotPlot({
+export function IntervalDotPlot({
   data,
   height,
+  label,
+  rightPad = 62,
+  showUnavailable = false,
 }: {
   data: { label: string; rate: Rate }[];
   height?: number;
+  label: string;
+  rightPad?: number;
+  showUnavailable?: boolean;
 }) {
   const tokens = useChartTokens();
 
-  const rows = data
-    .filter((item) => item.rate.n > 0 && item.rate.value !== null)
+  const scorable = data.filter((item) => item.rate.n > 0 && item.rate.value !== null);
+  const unavailable = showUnavailable
+    ? data.filter((item) => item.rate.n === 0 || item.rate.value === null)
+    : [];
+
+  const rows = scorable
     .map((item) => {
       const value = (item.rate.value ?? 0) * 100;
       const low = (item.rate.ci_low ?? item.rate.value ?? 0) * 100;
@@ -60,69 +79,80 @@ export function AccuracyDotPlot({
     return <div className="chart-empty">No scorable predictions in this group.</div>;
   }
 
-  const chartHeight = height ?? Math.max(140, rows.length * 34 + 44);
+  const chartHeight = height ?? Math.max(120, rows.length * 30 + 40);
 
   return (
-    <ChartFrame height={chartHeight} label="Accuracy by capability, with 95% confidence intervals">
-      <ResponsiveContainer width="100%" height={chartHeight}>
-        <ComposedChart
-          data={rows}
-          layout="vertical"
-          margin={{ top: 4, right: 56, bottom: 20, left: 4 }}
-        >
-          <CartesianGrid horizontal={false} stroke={tokens.grid} />
-          <XAxis
-            type="number"
-            domain={[0, 100]}
-            unit="%"
-            {...axisProps(tokens)}
-            tickFormatter={(value) => `${value}%`}
-          />
-          <YAxis
-            type="category"
-            dataKey="label"
-            width={150}
-            interval={0}
-            {...axisProps(tokens)}
-            tick={{ fill: tokens.muted, fontSize: 10.5 }}
-          />
-          <Tooltip
-            {...tooltipProps(tokens)}
-            formatter={(value, _name, item) => {
-              const row = item?.payload as { low: number; high: number; n: number } | undefined;
-              if (!row) return [value, "accuracy"];
-              return [`${value}% (95% CI ${row.low}\u2013${row.high}%, n=${row.n})`, "accuracy"];
-            }}
-          />
-          <Bar
-            dataKey="value"
-            barSize={3}
-            fill={tokens.accent}
-            radius={[0, 1.5, 1.5, 0]}
-            isAnimationActive={false}
+    <>
+      <ChartFrame height={chartHeight} label={label}>
+        <ResponsiveContainer width="100%" height={chartHeight}>
+          <ComposedChart
+            data={rows}
+            layout="vertical"
+            margin={{ top: 4, right: rightPad, bottom: 18, left: 0 }}
           >
-            <ErrorBar
-              dataKey="errorX"
-              direction="x"
-              width={5}
-              strokeWidth={1.25}
-              stroke={tokens.muted}
+            <CartesianGrid horizontal={false} stroke={tokens.grid} />
+            <XAxis
+              type="number"
+              domain={[0, 100]}
+              ticks={[0, 25, 50, 75, 100]}
+              {...axisProps(tokens)}
+              tickFormatter={pct}
             />
-            <LabelList
-              dataKey="value"
-              position="right"
-              formatter={(value) => `${value}%`}
-              style={{ fill: tokens.text, fontSize: 10.5, fontFamily: "var(--font-mono)" }}
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={132}
+              interval={0}
+              {...axisProps(tokens)}
+              tick={{ fill: tokens.muted, fontSize: 10 }}
             />
-          </Bar>
-        </ComposedChart>
-      </ResponsiveContainer>
-    </ChartFrame>
+            <Tooltip
+              {...tooltipProps(tokens)}
+              formatter={(value, _name, item) => {
+                const row = item?.payload as { low: number; high: number; n: number } | undefined;
+                if (!row) return [pct(Number(value)), "accuracy"];
+                return [
+                  `${pct(Number(value))} \u00b7 95% CI ${row.low}\u2013${row.high}% \u00b7 n=${row.n}`,
+                  "accuracy",
+                ];
+              }}
+            />
+            <Bar dataKey="value" barSize={3} fill={tokens.accent} isAnimationActive={false}>
+              <ErrorBar
+                dataKey="errorX"
+                direction="x"
+                width={4}
+                strokeWidth={1.1}
+                stroke={tokens.muted}
+              />
+              <LabelList
+                dataKey="value"
+                position="right"
+                formatter={(value) => pct(Number(value))}
+                style={{
+                  fill: tokens.text,
+                  fontSize: 10,
+                  fontFamily: "var(--font-mono)",
+                }}
+              />
+            </Bar>
+          </ComposedChart>
+        </ResponsiveContainer>
+      </ChartFrame>
+
+      {unavailable.length > 0 ? (
+        <p className="chart__caption">
+          Unavailable, not zero:{" "}
+          <span className="mono">{unavailable.map((item) => item.label).join(", ")}</span>. No
+          scorable prediction exists in these groups, so no accuracy can be reported.
+        </p>
+      ) : null}
+    </>
   );
 }
 
 /* ---------------------------------------------------------------------------
- * Model comparison: accuracy with interval, sample size in the label
+ * Model comparison: the same dot plot, with the denominator in the row label.
  * ------------------------------------------------------------------------- */
 export function ModelComparison({
   models,
@@ -130,7 +160,6 @@ export function ModelComparison({
   models: { name: string; rate: Rate; scorable: number; total: number }[];
 }) {
   const tokens = useChartTokens();
-  const animate = useChartAnimation();
 
   const rows = models
     .filter((model) => model.rate.n > 0 && model.rate.value !== null)
@@ -139,7 +168,7 @@ export function ModelComparison({
       const low = (model.rate.ci_low ?? model.rate.value ?? 0) * 100;
       const high = (model.rate.ci_high ?? model.rate.value ?? 0) * 100;
       return {
-        label: `${model.name} (n=${model.scorable})`,
+        label: model.name,
         value: Math.round(value * 10) / 10,
         low: Math.round(low * 10) / 10,
         high: Math.round(high * 10) / 10,
@@ -153,7 +182,7 @@ export function ModelComparison({
     return <div className="chart-empty">No model produced a scorable prediction.</div>;
   }
 
-  const chartHeight = Math.max(120, rows.length * 46 + 44);
+  const chartHeight = Math.max(96, rows.length * 44 + 40);
 
   return (
     <ChartFrame height={chartHeight} label="Model accuracy with 95% confidence intervals">
@@ -161,23 +190,23 @@ export function ModelComparison({
         <ComposedChart
           data={rows}
           layout="vertical"
-          margin={{ top: 4, right: 64, bottom: 20, left: 4 }}
+          margin={{ top: 4, right: 62, bottom: 18, left: 0 }}
         >
           <CartesianGrid horizontal={false} stroke={tokens.grid} />
           <XAxis
             type="number"
             domain={[0, 100]}
-            unit="%"
+            ticks={[0, 25, 50, 75, 100]}
             {...axisProps(tokens)}
-            tickFormatter={(value) => `${value}%`}
+            tickFormatter={pct}
           />
           <YAxis
             type="category"
             dataKey="label"
-            width={150}
+            width={92}
             interval={0}
             {...axisProps(tokens)}
-            tick={{ fill: tokens.muted, fontSize: 10.5 }}
+            tick={{ fill: tokens.text, fontSize: 11 }}
           />
           <Tooltip
             {...tooltipProps(tokens)}
@@ -185,32 +214,26 @@ export function ModelComparison({
               const row = item?.payload as
                 | { low: number; high: number; scorable: number; total: number }
                 | undefined;
-              if (!row) return [value, "accuracy"];
+              if (!row) return [pct(Number(value)), "accuracy"];
               return [
-                `${value}% (95% CI ${row.low}\u2013${row.high}%) \u00b7 ${row.scorable} of ${row.total} scorable`,
+                `${pct(Number(value))} \u00b7 95% CI ${row.low}\u2013${row.high}% \u00b7 ${row.scorable} of ${row.total} scorable`,
                 "accuracy",
               ];
             }}
           />
-          <Bar
-            dataKey="value"
-            barSize={3}
-            fill={tokens.accent}
-            radius={[0, 1.5, 1.5, 0]}
-            isAnimationActive={false}
-          >
+          <Bar dataKey="value" barSize={3} fill={tokens.accent} isAnimationActive={false}>
             <ErrorBar
               dataKey="errorX"
               direction="x"
-              width={5}
-              strokeWidth={1.25}
+              width={4}
+              strokeWidth={1.1}
               stroke={tokens.muted}
             />
             <LabelList
               dataKey="value"
               position="right"
-              formatter={(value) => `${value}%`}
-              style={{ fill: tokens.text, fontSize: 10.5, fontFamily: "var(--font-mono)" }}
+              formatter={(value) => pct(Number(value))}
+              style={{ fill: tokens.text, fontSize: 10, fontFamily: "var(--font-mono)" }}
             />
           </Bar>
         </ComposedChart>
@@ -220,62 +243,68 @@ export function ModelComparison({
 }
 
 /* ---------------------------------------------------------------------------
- * Dataset composition: horizontal bars with count and share
+ * Composition: horizontal bars on a sequential ramp.
+ *
+ * The categories are ordered by count, so the ramp encodes rank rather than
+ * identity. Six competing hues would imply six unrelated things; one hue in six
+ * steps says "these are the same measure, sorted".
  * ------------------------------------------------------------------------- */
 export function CompositionBars({
   data,
   total,
   height,
+  unit = "tasks",
+  labelWidth = 132,
 }: {
   data: { label: string; count: number }[];
   total: number;
   height?: number;
+  unit?: string;
+  labelWidth?: number;
 }) {
   const tokens = useChartTokens();
-  const animate = useChartAnimation();
 
   const rows = [...data].sort((a, b) => b.count - a.count);
-  const chartHeight = height ?? Math.max(140, rows.length * 32 + 36);
+  const chartHeight = height ?? Math.max(120, rows.length * 26 + 24);
 
   return (
-    <ChartFrame height={chartHeight} label="Composition by category">
+    <ChartFrame height={chartHeight} label={`Composition by category, in ${unit}`}>
       <ResponsiveContainer width="100%" height={chartHeight}>
         <BarChart
           data={rows}
           layout="vertical"
-          margin={{ top: 4, right: 76, bottom: 4, left: 4 }}
+          margin={{ top: 2, right: 78, bottom: 2, left: 0 }}
+          barCategoryGap="28%"
         >
-          <CartesianGrid horizontal={false} stroke={tokens.grid} />
           <XAxis type="number" hide domain={[0, "dataMax"]} />
           <YAxis
             type="category"
             dataKey="label"
-            width={150}
+            width={labelWidth}
             interval={0}
             {...axisProps(tokens)}
-            tick={{ fill: tokens.muted, fontSize: 10.5 }}
+            tick={{ fill: tokens.muted, fontSize: 10 }}
           />
           <Tooltip
             {...tooltipProps(tokens)}
+            cursor={{ fill: tokens.grid, fillOpacity: 0.4 }}
             formatter={(value, _name, item) => {
               const row = item?.payload as { count: number } | undefined;
               const count = row?.count ?? Number(value);
-              return [`${count} tasks \u00b7 ${((count / total) * 100).toFixed(1)}%`, "count"];
+              return [`${count} ${unit} \u00b7 ${((count / total) * 100).toFixed(1)}%`, unit];
             }}
           />
-          <Bar
-            dataKey="count"
-            fill={tokens.accent}
-            radius={[0, 2, 2, 0]}
-            barSize={14}
-            isAnimationActive={animate}
-            animationDuration={500}
-          >
+          <Bar dataKey="count" barSize={11} isAnimationActive={false} radius={0}>
+            {rows.map((row, index) => (
+              <Cell key={row.label} fill={tokens.ramp[index % tokens.ramp.length]} />
+            ))}
             <LabelList
               dataKey="count"
               position="right"
-              formatter={(value) => `${value} \u00b7 ${((Number(value) / total) * 100).toFixed(0)}%`}
-              style={{ fill: tokens.muted, fontSize: 10, fontFamily: "var(--font-mono)" }}
+              formatter={(value) =>
+                `${value} \u00b7 ${((Number(value) / total) * 100).toFixed(0)}%`
+              }
+              style={{ fill: tokens.muted, fontSize: 9.5, fontFamily: "var(--font-mono)" }}
             />
           </Bar>
         </BarChart>
@@ -285,9 +314,13 @@ export function CompositionBars({
 }
 
 /* ---------------------------------------------------------------------------
- * Prediction status: stacked bar, one row per model
+ * Prediction status: a stacked bar per model, with a real legend.
+ *
+ * Model outcomes (correct, incorrect) and infrastructure outcomes (timeout,
+ * provider error, unparseable) are different kinds of thing, so they are
+ * separated in the legend and never summed into one "failure" figure.
  * ------------------------------------------------------------------------- */
-const STATUS_KEYS = [
+const STATUS_ORDER = [
   "correct",
   "incorrect",
   "unparseable",
@@ -296,200 +329,163 @@ const STATUS_KEYS = [
   "unsupported",
 ] as const;
 
+const STATUS_LABEL: Record<string, string> = {
+  correct: "Correct",
+  incorrect: "Incorrect",
+  unparseable: "Unparseable",
+  timeout: "Timeout",
+  provider_error: "Provider error",
+  unsupported: "Unsupported",
+};
+
 export function StatusStack({
   models,
 }: {
   models: { name: string; counts: Record<string, number>; total: number }[];
 }) {
   const tokens = useChartTokens();
-  const animate = useChartAnimation();
 
   const colour: Record<string, string> = {
     correct: tokens.success,
     incorrect: tokens.critical,
     unparseable: tokens.warning,
-    timeout: tokens.series[4],
-    provider_error: tokens.series[5],
+    timeout: tokens.ramp[3],
+    provider_error: tokens.ramp[4],
     unsupported: tokens.neutral,
   };
 
   const rows = models.map((model) => {
     const row: Record<string, number | string> = { name: model.name };
-    for (const key of STATUS_KEYS) row[key] = model.counts[key] ?? 0;
+    for (const key of STATUS_ORDER) row[key] = model.counts[key] ?? 0;
     return row;
   });
 
-  const chartHeight = Math.max(110, rows.length * 54 + 40);
+  const present = STATUS_ORDER.filter((key) =>
+    models.some((model) => (model.counts[key] ?? 0) > 0),
+  );
+
+  const chartHeight = Math.max(84, rows.length * 40 + 26);
 
   return (
-    <ChartFrame height={chartHeight} label="Prediction status distribution">
-      <ResponsiveContainer width="100%" height={chartHeight}>
-        <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 12, bottom: 4, left: 4 }}>
-          <CartesianGrid horizontal={false} stroke={tokens.grid} />
-          <XAxis type="number" {...axisProps(tokens)} />
-          <YAxis
-            type="category"
-            dataKey="name"
-            width={92}
-            interval={0}
-            {...axisProps(tokens)}
-            tick={{ fill: tokens.muted, fontSize: 10.5 }}
-          />
-          <Tooltip {...tooltipProps(tokens)} />
-          {STATUS_KEYS.map((key) => (
-            <Bar
-              key={key}
-              dataKey={key}
-              stackId="status"
-              fill={colour[key]}
-              isAnimationActive={animate}
-              animationDuration={500}
+    <>
+      <ChartFrame height={chartHeight} label="Prediction status distribution">
+        <ResponsiveContainer width="100%" height={chartHeight}>
+          <BarChart
+            data={rows}
+            layout="vertical"
+            margin={{ top: 2, right: 8, bottom: 2, left: 0 }}
+            barCategoryGap="34%"
+          >
+            <XAxis type="number" {...axisProps(tokens)} />
+            <YAxis
+              type="category"
+              dataKey="name"
+              width={92}
+              interval={0}
+              {...axisProps(tokens)}
+              tick={{ fill: tokens.text, fontSize: 11 }}
             />
-          ))}
-        </BarChart>
-      </ResponsiveContainer>
-    </ChartFrame>
+            <Tooltip
+              {...tooltipProps(tokens)}
+              formatter={(value, name) => [
+                `${value} tasks`,
+                STATUS_LABEL[String(name)] ?? String(name),
+              ]}
+            />
+            {present.map((key) => (
+              <Bar
+                key={key}
+                dataKey={key}
+                stackId="status"
+                fill={colour[key]}
+                isAnimationActive={false}
+              />
+            ))}
+          </BarChart>
+        </ResponsiveContainer>
+      </ChartFrame>
+
+      <div className="legend">
+        {present.map((key) => {
+          const total = models.reduce((sum, model) => sum + (model.counts[key] ?? 0), 0);
+          return (
+            <span className="legend__item" key={key}>
+              <span
+                className="legend__swatch"
+                style={{ background: colour[key] }}
+                aria-hidden="true"
+              />
+              {STATUS_LABEL[key]}
+              <span className="legend__value">{total}</span>
+            </span>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
 /* ---------------------------------------------------------------------------
- * Accuracy against sample size
+ * Latency: median against p95, one mark per model.
+ *
+ * Two numbers per model do not justify a scatter plot with a bubble-size
+ * dimension. A small table with a proportional bar is more readable and does
+ * not imply a distribution the data does not contain.
  * ------------------------------------------------------------------------- */
-export function AccuracyVsSample({ data }: { data: { label: string; rate: Rate }[] }) {
-  const tokens = useChartTokens();
-  const animate = useChartAnimation();
-
-  const rows = data
-    .filter((item) => item.rate.n > 0 && item.rate.value !== null)
-    .map((item) => ({
-      label: item.label,
-      n: item.rate.n,
-      accuracy: Math.round((item.rate.value ?? 0) * 1000) / 10,
-    }));
-
-  if (rows.length === 0) {
-    return <div className="chart-empty">No scorable predictions.</div>;
-  }
-
-  return (
-    <ChartFrame height={240} label="Accuracy against sample size">
-      <ResponsiveContainer width="100%" height={240}>
-        <ScatterChart margin={{ top: 8, right: 16, bottom: 24, left: 4 }}>
-          <CartesianGrid stroke={tokens.grid} />
-          <XAxis
-            type="number"
-            dataKey="n"
-            name="sample size"
-            {...axisProps(tokens)}
-            label={{
-              value: "scorable predictions (n)",
-              position: "insideBottom",
-              offset: -14,
-              fill: tokens.muted,
-              fontSize: 10,
-            }}
-          />
-          <YAxis
-            type="number"
-            dataKey="accuracy"
-            name="accuracy"
-            domain={[0, 100]}
-            unit="%"
-            {...axisProps(tokens)}
-          />
-          <ZAxis type="number" dataKey="n" range={[50, 220]} />
-          <Tooltip
-            {...tooltipProps(tokens)}
-            formatter={(value, name) => [
-              name === "accuracy" ? `${value}%` : value,
-              String(name),
-            ]}
-          />
-          <Scatter data={rows} fill={tokens.accent} isAnimationActive={animate} />
-        </ScatterChart>
-      </ResponsiveContainer>
-    </ChartFrame>
-  );
-}
-
-/* ---------------------------------------------------------------------------
- * Latency: median against p95
- * ------------------------------------------------------------------------- */
-export function LatencyScatter({
+export function LatencyBars({
   models,
 }: {
   models: { name: string; median: number | null; p95: number | null; n: number }[];
 }) {
-  const tokens = useChartTokens();
-  const animate = useChartAnimation();
-
-  const rows = models
-    .filter((model) => model.median !== null)
-    .map((model) => ({
-      name: model.name,
-      median: Math.round(model.median ?? 0),
-      p95: Math.round(model.p95 ?? 0),
-      n: model.n,
-    }));
-
+  const rows = models.filter((model) => model.median !== null);
   if (rows.length === 0) {
     return <div className="chart-empty">No latency recorded.</div>;
   }
+  const max = Math.max(...rows.map((model) => model.p95 ?? model.median ?? 0), 1);
 
   return (
-    <ChartFrame height={220} label="Latency, median against p95">
-      <ResponsiveContainer width="100%" height={220}>
-        <ScatterChart margin={{ top: 8, right: 16, bottom: 24, left: 4 }}>
-          <CartesianGrid stroke={tokens.grid} />
-          <XAxis
-            type="number"
-            dataKey="median"
-            name="median"
-            unit=" ms"
-            {...axisProps(tokens)}
-            label={{
-              value: "median latency",
-              position: "insideBottom",
-              offset: -14,
-              fill: tokens.muted,
-              fontSize: 10,
-            }}
-          />
-          <YAxis type="number" dataKey="p95" name="p95" unit=" ms" {...axisProps(tokens)} />
-          <ZAxis type="number" dataKey="n" range={[70, 200]} />
-          <Tooltip
-            {...tooltipProps(tokens)}
-            formatter={(value, name) => [`${value} ms`, String(name)]}
-          />
-          <Scatter data={rows} fill={tokens.accent} isAnimationActive={animate} />
-        </ScatterChart>
-      </ResponsiveContainer>
-    </ChartFrame>
-  );
-}
-
-/* ---------------------------------------------------------------------------
- * A small sparkline for a series
- * ------------------------------------------------------------------------- */
-export function Sparkline({ values, height = 36 }: { values: number[]; height?: number }) {
-  const tokens = useChartTokens();
-  const animate = useChartAnimation();
-  const rows = values.map((value, index) => ({ index, value }));
-
-  return (
-    <div className="chart" style={{ height }}>
-      <ResponsiveContainer width="100%" height={height}>
-        <ComposedChart data={rows} margin={{ top: 3, right: 3, bottom: 3, left: 3 }}>
-          <Line
-            type="monotone"
-            dataKey="value"
-            stroke={tokens.accent}
-            strokeWidth={1.5}
-            dot={false}
-            isAnimationActive={animate}
-          />
-        </ComposedChart>
-      </ResponsiveContainer>
-    </div>
+    <table className="table--lead">
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col" className="num">
+            Median
+          </th>
+          <th scope="col" className="num">
+            p95
+          </th>
+          <th scope="col" className="num">
+            n
+          </th>
+          <th scope="col" aria-label="Relative latency" style={{ width: "34%" }} />
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((model) => (
+          <tr key={model.name}>
+            <td>
+              <span className="mono strong">{model.name}</span>
+            </td>
+            <td className="num">{Math.round(model.median ?? 0).toLocaleString("en-US")} ms</td>
+            <td className="num faint">
+              {model.p95 === null ? "\u2014" : `${Math.round(model.p95).toLocaleString("en-US")} ms`}
+            </td>
+            <td className="num faint">{model.n}</td>
+            <td>
+              <span
+                aria-hidden="true"
+                style={{
+                  display: "block",
+                  height: 6,
+                  width: `${((model.median ?? 0) / max) * 100}%`,
+                  background: "var(--accent)",
+                  minWidth: 2,
+                }}
+              />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

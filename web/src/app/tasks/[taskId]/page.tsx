@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { dataset, familyLabel, formatPercent, taskImage } from "@/data";
 import { Badge, Panel, difficultyTone } from "@/components/ui";
 
@@ -36,11 +37,18 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
       <nav
         aria-label="Breadcrumb"
         className="faint"
-        style={{ fontSize: 11.5, marginBottom: "var(--space-4)" }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          fontSize: 11,
+          fontFamily: "var(--font-mono)",
+          marginBottom: "var(--space-5)",
+        }}
       >
         <Link href="/tasks/">Tasks</Link>
-        <span aria-hidden="true"> / </span>
-        <span className="mono">{task.taskId}</span>
+        <span aria-hidden="true">/</span>
+        <span style={{ color: "var(--text-secondary)" }}>{task.taskId}</span>
       </nav>
 
       <div className="detail">
@@ -48,13 +56,13 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
           <figure style={{ margin: 0 }}>
             <div className="viewer">
               <div className="viewer__toolbar">
-                <span className="mono">{task.scenarioId}</span>
+                <span>{task.scenarioId}</span>
                 <span aria-hidden="true">&middot;</span>
                 <span>{task.layout}</span>
                 <span aria-hidden="true">&middot;</span>
                 <span>{task.theme}</span>
                 <span aria-hidden="true">&middot;</span>
-                <span className="mono">{task.resolution}</span>
+                <span>{task.resolution}</span>
                 <span style={{ marginLeft: "auto" }} className="faint">
                   {task.evidence.length} evidence regions
                 </span>
@@ -81,13 +89,13 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
               ))}
             </div>
             <figcaption className="chart__caption">
-              Evidence regions are outlined. Each box is a painted element the answer depends
-              on, measured from the live DOM during rendering.
+              Evidence regions are outlined. Each box is a painted element the answer depends on,
+              measured from the live DOM during rendering.
             </figcaption>
           </figure>
 
-          <div style={{ marginTop: "var(--space-5)" }}>
-            <Panel title="Evidence regions" flush>
+          <div style={{ marginTop: "var(--space-6)" }}>
+            <Panel title="Evidence regions" aside={`${task.evidence.length}`} flush>
               <div className="table-wrap table-wrap--flush">
                 <table>
                   <thead>
@@ -106,7 +114,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                           <span className="mono">{region.elementId}</span>
                         </td>
                         <td>{region.description}</td>
-                        <td className="num faint" style={{ fontSize: 10.5 }}>
+                        <td className="num faint" style={{ fontSize: 10 }}>
                           {region.bbox.map((value) => value.toFixed(3)).join(", ")}
                         </td>
                       </tr>
@@ -122,7 +130,11 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
           <div className="row" style={{ marginBottom: "var(--space-3)" }}>
             <Badge tone="neutral">{familyLabel(task.family)}</Badge>
             <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
-            {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
+            {/* The family label already reads "Cross-panel" for that family, so
+             * the badge would repeat it. */}
+            {task.crossPanel && task.family !== "cross_panel" ? (
+              <Badge tone="info">cross-panel</Badge>
+            ) : null}
           </div>
 
           <p className="question">{task.question}</p>
@@ -178,7 +190,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 <dt>Seed</dt>
                 <dd className="num">{task.seed}</dd>
                 <dt>Image SHA-256</dt>
-                <dd className="mono" style={{ fontSize: 10.5 }}>
+                <dd className="mono" style={{ fontSize: 10 }}>
                   {task.imageSha256.slice(0, 32)}&hellip;
                 </dd>
                 {familyRate ? (
@@ -200,19 +212,23 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
               display: "flex",
               justifyContent: "space-between",
               gap: "var(--space-3)",
-              marginTop: "var(--space-5)",
+              marginTop: "var(--space-6)",
+              paddingTop: "var(--space-4)",
+              borderTop: "1px solid var(--border)",
             }}
           >
             {previous ? (
-              <Link className="button" href={`/tasks/${previous.taskId}/`}>
-                &larr; {previous.taskId}
+              <Link className="link-arrow" href={`/tasks/${previous.taskId}/`}>
+                <ArrowLeft size={13} strokeWidth={2} aria-hidden="true" />
+                {previous.taskId}
               </Link>
             ) : (
               <span />
             )}
             {next ? (
-              <Link className="button" href={`/tasks/${next.taskId}/`}>
-                {next.taskId} &rarr;
+              <Link className="link-arrow" href={`/tasks/${next.taskId}/`}>
+                {next.taskId}
+                <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
               </Link>
             ) : (
               <span />

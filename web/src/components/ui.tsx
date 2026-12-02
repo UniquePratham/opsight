@@ -2,7 +2,18 @@ import type { ReactNode } from "react";
 import type { Rate } from "@/data";
 import { formatInterval, formatPercent } from "@/data";
 
-export function Metric({
+/**
+ * A strip of inline statistics on one baseline.
+ *
+ * This replaces the row of identical metric cards. A number with a label and a
+ * note is a reading, not a container: it needs a rule above and below and a
+ * shared baseline, not a border, a radius, a background and a shadow.
+ */
+export function Strip({ children }: { children: ReactNode }) {
+  return <div className="strip">{children}</div>;
+}
+
+export function Stat({
   label,
   value,
   note,
@@ -14,18 +25,20 @@ export function Metric({
   small?: boolean;
 }) {
   return (
-    <div className="metric">
-      <span className="metric__label">{label}</span>
-      <span className={`metric__value${small ? " metric__value--sm" : ""}`}>{value}</span>
-      {note ? <span className="metric__note">{note}</span> : null}
+    <div className="strip__item">
+      <span className="strip__label">{label}</span>
+      <span className={`strip__value${small ? " strip__value--sm" : ""}`}>{value}</span>
+      {note ? <span className="strip__note">{note}</span> : null}
     </div>
   );
 }
 
-export function Metrics({ children }: { children: ReactNode }) {
-  return <div className="metrics">{children}</div>;
-}
-
+/**
+ * A bordered analytical surface.
+ *
+ * Used only where the content is genuinely one unit — a chart with its caption,
+ * a table with its legend. A section of prose does not get one.
+ */
 export function Panel({
   title,
   aside,
@@ -45,7 +58,7 @@ export function Panel({
     <section className={`panel${className ? ` ${className}` : ""}`}>
       {title ? (
         <div className="panel__head">
-          <h2 className="panel__title">{title}</h2>
+          <h3 className="panel__title">{title}</h3>
           {aside ? <span className="panel__aside">{aside}</span> : null}
         </div>
       ) : null}
@@ -55,23 +68,35 @@ export function Panel({
   );
 }
 
+/**
+ * A numbered section: a rule, an index, a heading and open content.
+ *
+ * The index is what makes the page read as a report rather than a stack of
+ * blocks — a reader can refer to "section 3" and the order is explicit.
+ */
 export function Section({
   title,
+  index,
   note,
+  lede,
   children,
   id,
 }: {
   title: string;
+  index?: string;
   note?: ReactNode;
+  lede?: ReactNode;
   children: ReactNode;
   id?: string;
 }) {
   return (
     <section className="section" id={id}>
       <div className="section__head">
+        {index ? <span className="section__index">{index}</span> : null}
         <h2>{title}</h2>
         {note ? <span className="section__note">{note}</span> : null}
       </div>
+      {lede ? <p className="section__lede">{lede}</p> : null}
       {children}
     </section>
   );
@@ -140,7 +165,7 @@ export function RateValue({ rate, compact }: { rate: Rate; compact?: boolean }) 
     <span>
       <span className="num strong">{formatPercent(rate.value)}</span>
       {compact ? null : (
-        <span className="faint" style={{ marginLeft: 6, fontSize: 11 }}>
+        <span className="faint" style={{ marginLeft: 6, fontSize: 10.5 }}>
           {formatInterval(rate)} &middot; n={rate.n}
         </span>
       )}

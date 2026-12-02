@@ -300,10 +300,29 @@ no-op when the source dataset is absent.
 
 ### Design notes
 
-The site is a dataset browser, so the data is the design. One accent hue, hairline borders,
-`tabular-nums` on every number, and no decorative effects. Charts are Recharts; the pipeline
-and two-views diagrams are real SVG. Motion is a single short reveal, disabled entirely under
-`prefers-reduced-motion`. Every figure carries its sample size and a Wilson interval.
+The site is a dataset browser, so the data is the design. The visual language is technical
+editorial rather than dashboard: one measured grid, hairline rules instead of boxes, tabular
+numerals, one accent, and a sequential ramp for ordered categories.
+
+A bordered surface is used only where information genuinely belongs together — a chart with
+its caption, a table with its legend. Everything else is an open section with a numbered rule,
+an inline statistic strip, or a table. That is what keeps the page from reading as a grid of
+identical cards.
+
+Typography is two faces with two jobs: Inter for prose and headings, JetBrains Mono for every
+identifier, seed, resolution and number, so quantitative values align on a column.
+
+Charts are Recharts and are drawn at their final size on the first frame
+(`isAnimationActive={false}`). Recharts animates a bar by growing it from zero width, so a
+viewport resize restarts the animation and a full-page screenshot captures empty plot areas
+while the DOM holds correct geometry. A research figure is a measurement, not an entrance
+effect.
+
+The theme control is a three-way segmented selector (light, dark, system) rather than a
+cycling button, because a cycle hides two of the three states behind repeated clicks.
+
+Every figure carries its sample size and a Wilson interval. A group with no scorable
+prediction is reported as *unavailable*, never plotted at zero.
 
 ---
 

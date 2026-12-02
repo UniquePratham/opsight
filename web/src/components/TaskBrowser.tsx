@@ -5,10 +5,17 @@ import { useMemo, useState } from "react";
 import { dataset, familyLabel, familyShort, taskImage, type Task } from "@/data";
 import { Badge, difficultyTone } from "@/components/ui";
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 30;
 
 type SortKey = "taskId" | "family" | "difficulty";
 
+/**
+ * A dense, scannable task list.
+ *
+ * A grid of identical cards makes 120 tasks feel like 120 products. A list with
+ * a thumbnail, an identifier, the question and two metadata columns lets a
+ * reader compare tasks, which is what a benchmark browser is for.
+ */
 export function TaskBrowser() {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");
@@ -44,7 +51,10 @@ export function TaskBrowser() {
       if (sort === "family")
         return a.family.localeCompare(b.family) || a.taskId.localeCompare(b.taskId);
       if (sort === "difficulty")
-        return (order[a.difficulty] ?? 9) - (order[b.difficulty] ?? 9) || a.taskId.localeCompare(b.taskId);
+        return (
+          (order[a.difficulty] ?? 9) - (order[b.difficulty] ?? 9) ||
+          a.taskId.localeCompare(b.taskId)
+        );
       return a.taskId.localeCompare(b.taskId);
     });
     return rows;
@@ -67,7 +77,7 @@ export function TaskBrowser() {
   return (
     <>
       <div className="controls">
-        <div className="field" style={{ flex: "1 1 240px" }}>
+        <div className="field" style={{ flex: "1 1 260px" }}>
           <label className="field__label" htmlFor="task-search">
             Search
           </label>
@@ -192,7 +202,11 @@ export function TaskBrowser() {
         ) : null}
       </div>
 
-      <p className="faint" style={{ margin: "var(--space-3) 0", fontSize: 12 }} aria-live="polite">
+      <p
+        className="faint"
+        style={{ margin: "var(--space-3) 0", fontSize: 11, fontFamily: "var(--font-mono)" }}
+        aria-live="polite"
+      >
         {filtered.length} of {dataset.tasks.length} tasks
         {filtered.length > visible ? ` \u00b7 showing first ${visible}` : ""}
       </p>
@@ -206,9 +220,9 @@ export function TaskBrowser() {
           </button>
         </div>
       ) : (
-        <div className="task-grid">
+        <div className="tasklist">
           {shown.map((task) => (
-            <TaskCard key={task.taskId} task={task} />
+            <TaskRow key={task.taskId} task={task} />
           ))}
         </div>
       )}
@@ -228,33 +242,31 @@ export function TaskBrowser() {
   );
 }
 
-function TaskCard({ task }: { task: Task }) {
+function TaskRow({ task }: { task: Task }) {
   return (
-    <Link className="task-card" href={`/tasks/${task.taskId}/`}>
-      <div className="task-card__media">
+    <Link className="taskrow" href={`/tasks/${task.taskId}/`}>
+      <span className="taskrow__thumb">
         <img
           src={taskImage(task)}
           alt={`Dashboard for ${task.scenarioId}, ${task.layout} layout`}
-          width={640}
-          height={320}
+          width={320}
+          height={180}
           loading="lazy"
           decoding="async"
         />
-      </div>
-      <div className="task-card__body">
-        <div className="task-card__meta">
-          <span className="task-card__id">{task.taskId}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>{familyShort(task.family)}</span>
+      </span>
+
+      <span className="taskrow__main">
+        <span className="taskrow__id">
+          {task.taskId}
           <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
           {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
-        </div>
-        <p className="task-card__question">{task.question}</p>
-        <div className="task-card__foot">
-          <span>{task.layout}</span>
-          <span>{task.resolution}</span>
-        </div>
-      </div>
+        </span>
+        <span className="taskrow__question">{task.question}</span>
+      </span>
+
+      <span className="taskrow__family">{familyShort(task.family)}</span>
+      <span className="taskrow__layout">{task.layout}</span>
     </Link>
   );
 }

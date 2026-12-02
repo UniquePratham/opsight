@@ -2,7 +2,6 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 
 /**
  * Reads the design tokens from the live document so charts use exactly the same
@@ -16,12 +15,13 @@ export type ChartTokens = {
   axis: string;
   text: string;
   muted: string;
+  faint: string;
   surface: string;
   border: string;
   tooltipBg: string;
   tooltipBorder: string;
   tooltipText: string;
-  series: string[];
+  ramp: string[];
   success: string;
   warning: string;
   critical: string;
@@ -31,22 +31,23 @@ export type ChartTokens = {
 };
 
 const FALLBACK: ChartTokens = {
-  grid: "#232b36",
-  axis: "#3d4757",
-  text: "#e7ecf3",
-  muted: "#7d8896",
-  surface: "#141920",
-  border: "#242c37",
-  tooltipBg: "#191f28",
-  tooltipBorder: "#35404e",
-  tooltipText: "#e7ecf3",
-  series: ["#5b9dff", "#4ac26b", "#d9a441", "#f0736a", "#a78bfa", "#3fc9c1"],
+  grid: "#23262b",
+  axis: "#3d424a",
+  text: "#e8e8e4",
+  muted: "#7c7c76",
+  faint: "#5a5a55",
+  surface: "#16181b",
+  border: "#26292e",
+  tooltipBg: "#1b1e22",
+  tooltipBorder: "#3a3f46",
+  tooltipText: "#e8e8e4",
+  ramp: ["#7aa7e8", "#6a95d4", "#5a83c0", "#4a71ac", "#3a5f98", "#2a4d84"],
   success: "#4ac26b",
   warning: "#d9a441",
   critical: "#f0736a",
-  info: "#6cb0ff",
-  neutral: "#7d8896",
-  accent: "#5b9dff",
+  info: "#7aa7e8",
+  neutral: "#7c7c76",
+  accent: "#7aa7e8",
 };
 
 function readTokens(): ChartTokens {
@@ -58,18 +59,19 @@ function readTokens(): ChartTokens {
     axis: get("--chart-axis", FALLBACK.axis),
     text: get("--text", FALLBACK.text),
     muted: get("--text-muted", FALLBACK.muted),
+    faint: get("--text-faint", FALLBACK.faint),
     surface: get("--surface", FALLBACK.surface),
     border: get("--border", FALLBACK.border),
     tooltipBg: get("--tooltip-bg", FALLBACK.tooltipBg),
     tooltipBorder: get("--tooltip-border", FALLBACK.tooltipBorder),
     tooltipText: get("--tooltip-text", FALLBACK.tooltipText),
-    series: [
-      get("--chart-1", FALLBACK.series[0]),
-      get("--chart-2", FALLBACK.series[1]),
-      get("--chart-3", FALLBACK.series[2]),
-      get("--chart-4", FALLBACK.series[3]),
-      get("--chart-5", FALLBACK.series[4]),
-      get("--chart-6", FALLBACK.series[5]),
+    ramp: [
+      get("--ramp-1", FALLBACK.ramp[0]),
+      get("--ramp-2", FALLBACK.ramp[1]),
+      get("--ramp-3", FALLBACK.ramp[2]),
+      get("--ramp-4", FALLBACK.ramp[3]),
+      get("--ramp-5", FALLBACK.ramp[4]),
+      get("--ramp-6", FALLBACK.ramp[5]),
     ],
     success: get("--success", FALLBACK.success),
     warning: get("--warning", FALLBACK.warning),
@@ -94,21 +96,6 @@ export function useChartTokens(): ChartTokens {
 }
 
 /**
- * Whether the chart may animate.
- *
- * Charts render on the server with `isAnimationActive={false}` so the first paint
- * already contains the geometry. Animation is enabled only after mount, which
- * means a slow or failed hydration leaves a fully drawn chart rather than an
- * empty one.
- */
-export function useChartAnimation(): boolean {
-  const reduced = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted && !reduced;
-}
-
-/**
  * Whether the chart may render at all.
  *
  * Recharts 3 measures its container with a ResizeObserver and draws nothing
@@ -122,11 +109,17 @@ export function useChartReady(): boolean {
   return ready;
 }
 
-/** Shared axis styling so every chart reads the same. */
+/**
+ * Shared axis styling so every chart reads the same.
+ *
+ * `unit` is deliberately absent: Recharts appends it to every tick *and* to the
+ * value a `tickFormatter` returns, which is how the previous build rendered
+ * "0%%". The formatter is the single place a unit is applied.
+ */
 export function axisProps(tokens: ChartTokens) {
   return {
     stroke: tokens.axis,
-    tick: { fill: tokens.muted, fontSize: 10.5 },
+    tick: { fill: tokens.muted, fontSize: 10, fontFamily: "var(--font-mono)" },
     tickLine: false,
     axisLine: { stroke: tokens.axis },
   } as const;
@@ -137,14 +130,19 @@ export function tooltipProps(tokens: ChartTokens) {
     contentStyle: {
       background: tokens.tooltipBg,
       border: `1px solid ${tokens.tooltipBorder}`,
-      borderRadius: 5,
-      fontSize: 11.5,
+      borderRadius: 2,
+      fontSize: 11,
       color: tokens.tooltipText,
-      padding: "7px 9px",
-      boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+      padding: "6px 8px",
+      boxShadow: "0 2px 8px rgba(0,0,0,0.16)",
     },
-    labelStyle: { color: tokens.tooltipText, fontWeight: 600, marginBottom: 3 },
-    itemStyle: { color: tokens.tooltipText },
-    cursor: { fill: tokens.grid, fillOpacity: 0.35 },
+    labelStyle: {
+      color: tokens.tooltipText,
+      fontWeight: 600,
+      marginBottom: 3,
+      fontSize: 11,
+    },
+    itemStyle: { color: tokens.tooltipText, fontSize: 11 },
+    cursor: { fill: tokens.grid, fillOpacity: 0.4 },
   } as const;
 }

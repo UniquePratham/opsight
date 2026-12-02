@@ -4,50 +4,49 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-const ORDER = ["light", "dark", "system"] as const;
-type Mode = (typeof ORDER)[number];
-
-const LABEL: Record<Mode, string> = {
-  light: "Light",
-  dark: "Dark",
-  system: "System",
-};
+const MODES = [
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+  { value: "system", label: "System", Icon: Monitor },
+] as const;
 
 /**
- * Cycles light → dark → system.
+ * Three explicit modes as a segmented control.
  *
- * The icon is rendered from the first paint using the theme the inline script
- * already applied to <html>, so the control is never an empty box. Only the
- * click handler waits for mount, because it needs the provider.
+ * A cycling button hides two of the three states behind repeated clicks and
+ * gives no indication of which mode is active. A segmented control shows all
+ * three at once, so "system" is discoverable rather than accidental.
+ *
+ * Before mount the pressed state is read from the attribute the inline script
+ * already wrote, so the control is never blank on first paint.
  */
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  // Before mount, read the attribute the inline script set.
-  const initial =
+  const stored =
     typeof document !== "undefined"
-      ? (document.documentElement.getAttribute("data-theme") as Mode | null)
+      ? document.documentElement.getAttribute("data-theme-mode")
       : null;
-  const current = (mounted ? (theme as Mode | undefined) : initial) ?? "dark";
-  const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
-  const Icon = current === "light" ? Sun : current === "dark" ? Moon : Monitor;
+  const current = mounted ? (theme ?? "system") : (stored ?? "system");
 
   return (
-    <button
-      className="theme-toggle"
-      type="button"
-      onClick={() => setTheme(next)}
-      aria-label={`Theme: ${LABEL[current]}. Switch to ${LABEL[next]}.`}
-      title={`Theme: ${LABEL[current]} \u2014 click for ${LABEL[next]}`}
-    >
-      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
-      <span className="sr-only">
-        {LABEL[current]}
-        {current === "system" && resolvedTheme ? ` (${resolvedTheme})` : ""}
-      </span>
-    </button>
+    <div className="theme-select" role="group" aria-label="Colour theme">
+      {MODES.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          className="theme-select__option"
+          onClick={() => setTheme(value)}
+          aria-pressed={current === value}
+          aria-label={`${label} theme`}
+          title={`${label} theme`}
+        >
+          <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
   );
 }

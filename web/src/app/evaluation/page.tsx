@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { dataset, familyLabel, formatMs, formatPercent } from "@/data";
-import { Badge, Metric, Metrics, PageHead, Panel, RateValue, Section } from "@/components/ui";
+import { Badge, PageHead, Panel, Section, Stat, Strip } from "@/components/ui";
 import {
-  AccuracyDotPlot,
-  AccuracyVsSample,
-  LatencyScatter,
+  IntervalDotPlot,
+  LatencyBars,
   ModelComparison,
   StatusStack,
 } from "@/components/charts/Charts";
@@ -38,7 +37,7 @@ export default function EvaluationPage() {
       />
 
       {evaluated.length === 0 ? (
-        <div className="empty">
+        <div className="empty" style={{ marginTop: "var(--space-8)" }}>
           <span className="empty__title">No model was evaluated in this run</span>
           <span>
             Configure credentials and run <code>opssight evaluate</code>.
@@ -48,12 +47,17 @@ export default function EvaluationPage() {
 
       {evaluated.length > 0 ? (
         <>
-          <Section title="Model comparison" note="accuracy with 95% intervals">
-            <div className="grid grid--2">
+          <Section
+            index="01"
+            title="Model comparison"
+            note="accuracy with 95% intervals"
+            lede="The intervals overlap substantially. With these sample sizes the data does not support a ranking, and the page does not present one."
+          >
+            <div className="grid grid--split">
               <Panel
                 title="Accuracy"
                 aside="Wilson score"
-                footer="The intervals overlap substantially. With these sample sizes the data does not support a ranking."
+                footer="A point estimate without its interval invites a claim the sample cannot support. Mirage-OCR's six scorable predictions produce an interval spanning most of the range."
               >
                 <ModelComparison
                   models={evaluated.map((model) => ({
@@ -80,9 +84,9 @@ export default function EvaluationPage() {
               </Panel>
             </div>
 
-            <div className="grid grid--2" style={{ marginTop: "var(--space-4)" }}>
-              <Panel title="Latency" aside="median vs p95">
-                <LatencyScatter
+            <div style={{ marginTop: "var(--space-6)" }}>
+              <Panel title="Latency" aside="milliseconds per prediction">
+                <LatencyBars
                   models={evaluated.map((model) => ({
                     name: model.name,
                     median: model.metrics.latency.median_ms,
@@ -91,44 +95,32 @@ export default function EvaluationPage() {
                   }))}
                 />
               </Panel>
-              <Panel
-                title="Accuracy against sample size"
-                footer="A cell with a small n can look extreme by chance. The bubble size is n."
-              >
-                <AccuracyVsSample
-                  data={Object.entries({
-                    ...evaluated[0].metrics.by_family,
-                    ...evaluated[0].metrics.by_difficulty,
-                    ...evaluated[0].metrics.by_layout,
-                    ...evaluated[0].metrics.by_resolution,
-                  }).map(([label, rate]) => ({ label, rate }))}
-                />
-              </Panel>
             </div>
           </Section>
 
-          {evaluated.map((model) => {
+          {evaluated.map((model, modelIndex) => {
             const metrics = model.metrics;
-            const capabilityData = Object.entries(metrics.by_family).map(([family, rate]) => ({
+            // Build from the dataset's own family list, not from the model's
+            // results: a family the model never produced a scorable prediction
+            // for is absent from `by_family`, and silently dropping it would
+            // hide the gap. It is reported as unavailable instead.
+            const capabilityData = Object.keys(dataset.summary.families).map((family) => ({
               label: familyLabel(family),
-              rate,
+              rate:
+                metrics.by_family[family] ??
+                ({ value: null, successes: 0, n: 0, ci_low: null, ci_high: null } as const),
             }));
 
             return (
               <Section
                 key={model.name}
+                index={`0${modelIndex + 2}`}
                 title={model.name}
                 note={<Badge tone="neutral">{model.provider}</Badge>}
+                lede={model.notes}
               >
-                <p
-                  className="muted"
-                  style={{ marginBottom: "var(--space-4)", fontSize: 12.5, maxWidth: "78ch" }}
-                >
-                  {model.notes}
-                </p>
-
-                <Metrics>
-                  <Metric
+                <Strip>
+                  <Stat
                     label="Accuracy"
                     value={formatPercent(metrics.accuracy.value)}
                     note={
@@ -139,122 +131,147 @@ export default function EvaluationPage() {
                         : undefined
                     }
                   />
-                  <Metric
+                  <Stat
                     label="Scorable"
                     value={metrics.accuracy.n}
                     note={`of ${metrics.total_tasks} tasks`}
                   />
-                  <Metric
+                  <Stat
                     label="Abstained"
                     value={metrics.status_counts.unparseable ?? 0}
                     note="recorded as unparseable"
                   />
-                  <Metric
+                  <Stat
                     label="Median latency"
                     value={formatMs(metrics.latency.median_ms)}
                     note={`n=${metrics.latency.n}`}
                   />
-                  <Metric
+                  <Stat
                     label="Question-conditioned"
                     value={model.questionConditioned ? "yes" : "no"}
                     note={
                       model.questionConditioned ? "receives the question" : "scores options only"
                     }
+                    small
                   />
-                </Metrics>
+                </Strip>
 
-                <div className="grid grid--2" style={{ marginTop: "var(--space-4)" }}>
+                <div style={{ marginTop: "var(--space-6)" }}>
                   <Panel
-                    title="Accuracy by capability"
-                    footer="A capability with no scorable predictions is omitted rather than plotted at zero."
+                    title="Accuracy by axis"
+                    aside="95% Wilson intervals"
+                    footer="Each axis is a separate question. A group with no scorable prediction is listed as unavailable rather than plotted at zero."
                   >
-                    <AccuracyDotPlot data={capabilityData} />
-                  </Panel>
-                  <Panel title="Accuracy by difficulty">
-                    <AccuracyDotPlot
-                      data={Object.entries(metrics.by_difficulty).map(([label, rate]) => ({
-                        label,
-                        rate,
-                      }))}
-                    />
-                  </Panel>
-                </div>
-
-                <div className="grid grid--2" style={{ marginTop: "var(--space-4)" }}>
-                  <Panel title="Accuracy by layout">
-                    <AccuracyDotPlot
-                      data={Object.entries(metrics.by_layout).map(([label, rate]) => ({
-                        label,
-                        rate,
-                      }))}
-                    />
-                  </Panel>
-                  <Panel title="Accuracy by resolution">
-                    <AccuracyDotPlot
-                      data={Object.entries(metrics.by_resolution).map(([label, rate]) => ({
-                        label,
-                        rate,
-                      }))}
-                    />
-                  </Panel>
-                </div>
-
-                <div className="grid grid--2" style={{ marginTop: "var(--space-4)" }}>
-                  <Panel title="Cross-panel vs single-panel">
-                    <AccuracyDotPlot
-                      data={Object.entries(metrics.by_cross_panel).map(([label, rate]) => ({
-                        label: label.replace("_", " "),
-                        rate,
-                      }))}
-                    />
-                  </Panel>
-                  <Panel title="Prediction status" flush>
-                    <div className="table-wrap table-wrap--flush">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th scope="col">Status</th>
-                            <th scope="col" className="num">
-                              Count
-                            </th>
-                            <th scope="col" className="num">
-                              Share
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {STATUS_ORDER.filter((status) => metrics.status_counts[status]).map(
-                            (status) => (
-                              <tr key={status}>
-                                <td>
-                                  <span className="mono">{status}</span>
-                                </td>
-                                <td className="num">{metrics.status_counts[status]}</td>
-                                <td className="num faint">
-                                  {formatPercent(
-                                    metrics.status_counts[status] / metrics.total_tasks,
-                                    0,
-                                  )}
-                                </td>
+                    <div className="grid grid--2">
+                      <div>
+                        <h4 className="axis-label">Reasoning family</h4>
+                        <IntervalDotPlot
+                          data={capabilityData}
+                          label="Accuracy by capability, with 95% confidence intervals"
+                          showUnavailable
+                        />
+                      </div>
+                      <div>
+                        <h4 className="axis-label">Difficulty</h4>
+                        <IntervalDotPlot
+                          data={Object.entries(metrics.by_difficulty).map(([label, rate]) => ({
+                            label,
+                            rate,
+                          }))}
+                          label="Accuracy by difficulty, with 95% confidence intervals"
+                          showUnavailable
+                        />
+                      </div>
+                      <div>
+                        <h4 className="axis-label">Layout</h4>
+                        <IntervalDotPlot
+                          data={Object.entries(metrics.by_layout).map(([label, rate]) => ({
+                            label,
+                            rate,
+                          }))}
+                          label="Accuracy by layout, with 95% confidence intervals"
+                          showUnavailable
+                        />
+                      </div>
+                      <div>
+                        <h4 className="axis-label">Resolution</h4>
+                        <IntervalDotPlot
+                          data={Object.entries(metrics.by_resolution).map(([label, rate]) => ({
+                            label,
+                            rate,
+                          }))}
+                          label="Accuracy by resolution, with 95% confidence intervals"
+                          showUnavailable
+                        />
+                      </div>
+                      <div>
+                        <h4 className="axis-label">Panel count</h4>
+                        <IntervalDotPlot
+                          data={Object.entries(metrics.by_cross_panel).map(([label, rate]) => ({
+                            label: label.replace("_", " "),
+                            rate,
+                          }))}
+                          label="Accuracy by panel count, with 95% confidence intervals"
+                          showUnavailable
+                        />
+                      </div>
+                      <div>
+                        <h4 className="axis-label">Prediction status</h4>
+                        <div className="table-wrap">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th scope="col">Status</th>
+                                <th scope="col" className="num">
+                                  Count
+                                </th>
+                                <th scope="col" className="num">
+                                  Share
+                                </th>
                               </tr>
-                            ),
-                          )}
-                        </tbody>
-                      </table>
+                            </thead>
+                            <tbody>
+                              {STATUS_ORDER.filter((status) => metrics.status_counts[status]).map(
+                                (status) => (
+                                  <tr key={status}>
+                                    <td>
+                                      <span className="mono">{status}</span>
+                                    </td>
+                                    <td className="num">{metrics.status_counts[status]}</td>
+                                    <td className="num faint">
+                                      {formatPercent(
+                                        metrics.status_counts[status] / metrics.total_tasks,
+                                        0,
+                                      )}
+                                    </td>
+                                  </tr>
+                                ),
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
                     </div>
                   </Panel>
                 </div>
 
                 <div style={{ marginTop: "var(--space-4)" }}>
-                  <Panel title="Full breakdown with intervals" flush>
+                  <Panel
+                    title="Full breakdown with intervals"
+                    aside="grouped by axis"
+                    flush
+                  >
                     <div className="table-wrap table-wrap--flush">
                       <table>
                         <thead>
                           <tr>
-                            <th scope="col">Group</th>
+                            <th scope="col">Axis</th>
                             <th scope="col">Value</th>
                             <th scope="col" className="num">
                               Accuracy
+                            </th>
+                            <th scope="col" className="num">
+                              95% CI
                             </th>
                             <th scope="col" className="num">
                               n
@@ -279,7 +296,18 @@ export default function EvaluationPage() {
                                   <span className="mono">{value}</span>
                                 </td>
                                 <td className="num">
-                                  <RateValue rate={rate} />
+                                  {rate.n === 0 ? (
+                                    <span className="faint">unavailable</span>
+                                  ) : (
+                                    <span className="strong">{formatPercent(rate.value)}</span>
+                                  )}
+                                </td>
+                                <td className="num faint">
+                                  {rate.ci_low === null || rate.ci_high === null
+                                    ? "\u2014"
+                                    : `${Math.round(rate.ci_low * 100)}\u2013${Math.round(
+                                        rate.ci_high * 100,
+                                      )}%`}
                                 </td>
                                 <td className="num">{rate.n}</td>
                               </tr>
@@ -294,9 +322,10 @@ export default function EvaluationPage() {
             );
           })}
 
-          <Section title="Methodological limitations">
-            <div className="grid grid--2">
-              <Panel title="What these numbers do not show">
+          <Section index="04" title="Methodological limitations">
+            <div className="grid grid--split">
+              <div>
+                <h3 style={{ marginBottom: "var(--space-3)" }}>What these numbers do not show</h3>
                 <ul className="trace">
                   <li>
                     They are not a ranking. The intervals overlap, and the sample sizes differ by
@@ -311,15 +340,16 @@ export default function EvaluationPage() {
                     synthetic.
                   </li>
                 </ul>
-              </Panel>
-              <Panel title="How to read the intervals">
-                <p className="muted" style={{ fontSize: 12.5, lineHeight: 1.65 }}>
+              </div>
+              <div>
+                <h3 style={{ marginBottom: "var(--space-3)" }}>How to read the intervals</h3>
+                <p className="prose">
                   A 95% Wilson interval describes the range of accuracies compatible with the
                   observed result at this sample size. Mirage-OCR has six scorable predictions, so
                   its interval spans most of the range and its point estimate carries very little
                   information on its own.
                 </p>
-              </Panel>
+              </div>
             </div>
           </Section>
         </>

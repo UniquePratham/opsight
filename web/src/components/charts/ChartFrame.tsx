@@ -27,11 +27,7 @@ export function ChartFrame({
       {ready ? (
         children
       ) : (
-        <div
-          className="skeleton"
-          style={{ height, width: "100%" }}
-          aria-hidden="true"
-        />
+        <div className="skeleton" style={{ height, width: "100%" }} aria-hidden="true" />
       )}
     </div>
   );

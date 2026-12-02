@@ -1,16 +1,37 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { dataset } from "@/data";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
+/**
+ * Two faces, two jobs.
+ *
+ * Inter carries prose and headings. JetBrains Mono carries every identifier,
+ * seed, resolution and number, so quantitative values align on a column and
+ * technical metadata is visually distinct from reading text.
+ */
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono-face",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "OpsSight \u2014 a visual task factory for industrial dashboards",
+    default: "OpsSight \u2014 visual reasoning on industrial dashboards",
     template: "%s \u00b7 OpsSight",
   },
   description:
-    "OpsSight measures whether multimodal models can correctly interpret industrial dashboards through reproducible visual-reasoning tasks with independently verified answers.",
+    "A benchmark of 120 visual-reasoning tasks over 40 generated industrial dashboards. Every reference answer is re-derived from the rendered screenshot before the task is accepted.",
   applicationName: "OpsSight",
   authors: [{ name: "The Silicon OGs" }],
   robots: { index: true, follow: true },
@@ -20,8 +41,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0f14" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f11" },
   ],
 };
 
@@ -34,13 +55,16 @@ export const viewport: Viewport = {
 const THEME_SCRIPT =
   "(function(){try{var k='opsight-theme';var s=localStorage.getItem(k);" +
   "var m=window.matchMedia('(prefers-color-scheme: dark)').matches;" +
-  "var t=(s==='light'||s==='dark')?s:((s==='system'||!s)?(m?'dark':'light'):'dark');" +
-  "document.documentElement.setAttribute('data-theme',t);}" +
-  "catch(e){document.documentElement.setAttribute('data-theme','dark');}})();";
+  "var mode=(s==='light'||s==='dark'||s==='system')?s:'system';" +
+  "var t=mode==='system'?(m?'dark':'light'):mode;" +
+  "var d=document.documentElement;" +
+  "d.setAttribute('data-theme',t);d.setAttribute('data-theme-mode',mode);}" +
+  "catch(e){document.documentElement.setAttribute('data-theme','dark');" +
+  "document.documentElement.setAttribute('data-theme-mode','dark');}})();";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
@@ -55,8 +79,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <footer className="footer">
             <div className="shell footer__inner">
-              <span>OpsSight &middot; The Silicon OGs &middot; Innodata AI Hackathon</span>
-              <span>Every figure is read from the generated dataset, not written by hand.</span>
+              <span>
+                OpsSight &middot; The Silicon OGs &middot; Innodata AI Hackathon, Visual Task
+                Factory
+              </span>
+              <span>
+                Every figure on this site is read from the generated dataset at build time.
+              </span>
             </div>
           </footer>
         </Providers>

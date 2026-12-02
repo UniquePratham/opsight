@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dataset, scenarioImage } from "@/data";
-import { Badge, Metric, Metrics, PageHead, Panel, Section } from "@/components/ui";
+import { dataset, familyShort, scenarioImage } from "@/data";
+import { PageHead, Panel, Section, Stat, Strip } from "@/components/ui";
 import { CompositionBars } from "@/components/charts/Charts";
 
 export const metadata: Metadata = {
@@ -16,12 +16,10 @@ export default function ScenariosPage() {
     label: layout,
     count,
   }));
-
   const themeData = Object.entries(summary.themes).map(([theme, count]) => ({
     label: theme,
     count,
   }));
-
   const resolutionData = Object.entries(summary.resolutions).map(([resolution, count]) => ({
     label: resolution,
     count,
@@ -32,71 +30,121 @@ export default function ScenariosPage() {
       <PageHead
         eyebrow="Dataset"
         title="Scenarios"
-        lede="Each scenario is a validated structured record: equipment, readings, thresholds, alarms, history and production. The dashboard is one projection of it; the questions are another. Layouts are materially different information architectures, not re-skins."
+        lede="Each scenario is a validated structured record: equipment, readings, thresholds, alarms, history and production. The dashboard is one projection of it and the questions are another. Layouts are materially different information architectures, not re-skins."
       />
 
-      <Metrics>
-        <Metric label="Scenarios" value={summary.scenarioCount} note="seeded, reproducible" />
-        <Metric label="Layouts" value={Object.keys(summary.layouts).length} note="materially different" />
-        <Metric label="Themes" value={Object.keys(summary.themes).length} note="dark, light, contrast, compact" />
-        <Metric label="Resolutions" value={Object.keys(summary.resolutions).length} note="720p to 1600x900" />
-      </Metrics>
+      <Section index="01" title="Generation axes" note="scenarios per axis">
+        <Strip>
+          <Stat label="Scenarios" value={summary.scenarioCount} note="seeded, reproducible" />
+          <Stat
+            label="Layouts"
+            value={Object.keys(summary.layouts).length}
+            note="different architectures"
+          />
+          <Stat
+            label="Themes"
+            value={Object.keys(summary.themes).length}
+            note="dark, light, contrast, compact"
+            small
+          />
+          <Stat
+            label="Resolutions"
+            value={Object.keys(summary.resolutions).length}
+            note="720p to 1600\u00d7900"
+          />
+          <Stat
+            label="Tasks"
+            value={summary.taskCount}
+            note={`${(summary.taskCount / summary.scenarioCount).toFixed(1)} per scenario`}
+          />
+        </Strip>
 
-      <Section title="Distribution" note="scenarios per axis">
-        <div className="grid grid--3">
+        <div className="grid grid--3" style={{ marginTop: "var(--space-6)" }}>
           <Panel title="Layout">
-            <CompositionBars data={layoutData} total={summary.scenarioCount} />
+            <CompositionBars
+              data={layoutData}
+              total={summary.scenarioCount}
+              unit="scenarios"
+              labelWidth={112}
+            />
           </Panel>
           <Panel title="Theme">
-            <CompositionBars data={themeData} total={summary.scenarioCount} />
+            <CompositionBars
+              data={themeData}
+              total={summary.scenarioCount}
+              unit="scenarios"
+              labelWidth={112}
+            />
           </Panel>
           <Panel title="Resolution">
-            <CompositionBars data={resolutionData} total={summary.scenarioCount} />
+            <CompositionBars
+              data={resolutionData}
+              total={summary.scenarioCount}
+              unit="scenarios"
+              labelWidth={112}
+            />
           </Panel>
         </div>
       </Section>
 
-      <Section title="All scenarios" note={`${scenarios.length} dashboards`}>
-        <div className="task-grid">
+      <Section
+        index="02"
+        title="All scenarios"
+        note={`${scenarios.length} records`}
+        lede="Each row is one scenario. The thumbnail is the dashboard that was actually rendered for it; the task links open the questions derived from it."
+      >
+        <div className="records">
           {scenarios.map((scenario) => {
             const scenarioTasks = tasks.filter((task) => task.scenarioId === scenario.scenarioId);
             return (
-              <article className="task-card" key={scenario.scenarioId} id={scenario.scenarioId}>
-                <div className="task-card__media">
+              <article className="record" key={scenario.scenarioId} id={scenario.scenarioId}>
+                <a
+                  className="record__thumb"
+                  href={scenarioImage(scenario)}
+                  aria-label={`Open the full dashboard for ${scenario.scenarioId}`}
+                >
                   <img
                     src={scenarioImage(scenario)}
                     alt={`${scenario.facility}, ${scenario.area}, ${scenario.layout} layout`}
                     width={640}
-                    height={320}
+                    height={360}
                     loading="lazy"
                     decoding="async"
                   />
-                </div>
-                <div className="task-card__body">
-                  <div className="task-card__meta">
-                    <span className="task-card__id">{scenario.scenarioId}</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>{scenario.layout}</span>
-                    <Badge tone="neutral">{scenario.theme}</Badge>
-                  </div>
-                  <p style={{ fontSize: 12.5, color: "var(--text)" }}>
+                </a>
+
+                <div className="record__main">
+                  <div className="record__id">{scenario.scenarioId}</div>
+                  <div className="record__title">
                     {scenario.facility}
                     <span className="faint"> &middot; {scenario.area}</span>
-                  </p>
-                  <div className="task-card__foot">
-                    <span>
-                      {scenario.equipmentCount} eq &middot; {scenario.alarmCount} alarms
-                    </span>
-                    <span>{scenarioTasks.length} tasks</span>
                   </div>
+                  <div className="record__meta">
+                    <span>{scenario.layout}</span>
+                    <span>{scenario.theme}</span>
+                    <span>{scenario.resolution}</span>
+                    <span>{scenario.complexity}</span>
+                  </div>
+                </div>
+
+                <div className="record__side">
+                  <span>
+                    {scenario.equipmentCount} eq &middot; {scenario.alarmCount} alarms &middot;{" "}
+                    {scenario.anomalyCount} anom
+                  </span>
                   {scenarioTasks.length > 0 ? (
-                    <Link
-                      href={`/tasks/${scenarioTasks[0].taskId}/`}
-                      className="button button--sm"
-                      style={{ alignSelf: "flex-start" }}
-                    >
-                      Open first task
-                    </Link>
+                    <div className="record__tasks">
+                      {scenarioTasks.map((task) => (
+                        <Link
+                          key={task.taskId}
+                          className="record__task-link"
+                          href={`/tasks/${task.taskId}/`}
+                          title={task.question}
+                        >
+                          {familyShort(task.family)}
+                        </Link>
+                      ))}
+                    </div>
                   ) : null}
                 </div>
               </article>

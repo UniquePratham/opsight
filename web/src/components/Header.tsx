@@ -67,7 +67,11 @@ export function Header({ taskCount }: { taskCount: number }) {
           </nav>
 
           <div className="header__actions">
-            <span className="faint mono" style={{ fontSize: 11 }} title="Tasks in the dataset">
+            <span
+              className="faint mono"
+              style={{ fontSize: 10.5 }}
+              title="Tasks in the dataset"
+            >
               {taskCount} tasks
             </span>
             <ThemeToggle />
