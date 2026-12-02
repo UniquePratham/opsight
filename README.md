@@ -258,8 +258,33 @@ The script extracts the template's branding images itself, so it needs no manual
 reads the real screenshots from `datasets/demo/scenarios/` and the real chart from
 `reports/latest/charts/`, so the deck cannot drift from the measured results.
 
-Two fields are placeholders until the team fills them in: `[TEAM NAME]` and
-`[TEAM LEADER]` on slide 1.
+## Dataset browser
+
+A static Next.js site that reads the generated dataset and renders it as a browsable
+benchmark: every task with its evidence regions, every scenario, the full evaluation
+breakdown, and the validation evidence.
+
+```bash
+cd web
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export to out/
+```
+
+The site is deployed at
+[web-dusky-xi-n1e5jofn53.vercel.app](https://web-dusky-xi-n1e5jofn53.vercel.app).
+
+`npm run prepare-data` reads `datasets/demo` and `reports/latest` and writes
+`web/src/data/dataset.json` plus the images. The prepared data is committed, because the
+Vercel project root is `web/` and the parent dataset is not uploaded; the script becomes a
+no-op when the source dataset is absent.
+
+### Design notes
+
+The site is a dataset browser, so the data is the design. One accent hue, hairline borders,
+`tabular-nums` on every number, and no decorative effects. Charts are Recharts; the pipeline
+and two-views diagrams are real SVG. Motion is a single short reveal, disabled entirely under
+`prefers-reduced-motion`. Every figure carries its sample size and a Wilson interval.
 
 ---
 
