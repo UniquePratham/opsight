@@ -33,7 +33,11 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="dim" style={{ fontSize: 12, marginBottom: 20 }}>
+      <nav
+        aria-label="Breadcrumb"
+        className="faint"
+        style={{ fontSize: 11.5, marginBottom: "var(--space-4)" }}
+      >
         <Link href="/tasks/">Tasks</Link>
         <span aria-hidden="true"> / </span>
         <span className="mono">{task.taskId}</span>
@@ -42,7 +46,19 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
       <div className="detail">
         <div>
           <figure style={{ margin: 0 }}>
-            <div className="detail__image">
+            <div className="viewer">
+              <div className="viewer__toolbar">
+                <span className="mono">{task.scenarioId}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>{task.layout}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>{task.theme}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span className="mono">{task.resolution}</span>
+                <span style={{ marginLeft: "auto" }} className="faint">
+                  {task.evidence.length} evidence regions
+                </span>
+              </div>
               <img
                 src={taskImage(task)}
                 alt={`Generated dashboard for ${task.scenarioId}, ${task.layout} layout, ${task.theme} theme`}
@@ -53,7 +69,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
               {task.evidence.map((region) => (
                 <span
                   key={region.elementId}
-                  className="evidence-box"
+                  className="viewer__box"
                   style={{
                     left: `${region.bbox[0] * 100}%`,
                     top: `${region.bbox[1] * 100}%`,
@@ -64,15 +80,15 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 />
               ))}
             </div>
-            <figcaption className="dim" style={{ fontSize: 12, marginTop: 8 }}>
+            <figcaption className="chart__caption">
               Evidence regions are outlined. Each box is a painted element the answer depends
               on, measured from the live DOM during rendering.
             </figcaption>
           </figure>
 
-          <div style={{ marginTop: 24 }}>
-            <Panel title="Evidence regions">
-              <div className="table-wrap" style={{ border: "none" }}>
+          <div style={{ marginTop: "var(--space-5)" }}>
+            <Panel title="Evidence regions" flush>
+              <div className="table-wrap table-wrap--flush">
                 <table>
                   <thead>
                     <tr>
@@ -89,8 +105,8 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                         <td>
                           <span className="mono">{region.elementId}</span>
                         </td>
-                        <td className="muted">{region.description}</td>
-                        <td className="num dim" style={{ fontSize: 11 }}>
+                        <td>{region.description}</td>
+                        <td className="num faint" style={{ fontSize: 10.5 }}>
                           {region.bbox.map((value) => value.toFixed(3)).join(", ")}
                         </td>
                       </tr>
@@ -103,10 +119,10 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
         </div>
 
         <div>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
+          <div className="row" style={{ marginBottom: "var(--space-3)" }}>
             <Badge tone="neutral">{familyLabel(task.family)}</Badge>
             <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
-            {task.crossPanel ? <Badge tone="neutral">cross-panel</Badge> : null}
+            {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
           </div>
 
           <p className="question">{task.question}</p>
@@ -119,10 +135,12 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                   <span className="option__key" aria-hidden="true">
                     {String.fromCharCode(65 + optionIndex)}
                   </span>
-                  <span className="mono">{option}</span>
+                  <span className="option__value">{option}</span>
                   {correct ? (
-                    <span style={{ marginLeft: "auto" }}>
-                      <Badge tone="ok">reference answer</Badge>
+                    <span className="option__tag">
+                      <Badge tone="success" dot>
+                        reference answer
+                      </Badge>
                     </span>
                   ) : null}
                 </li>
@@ -138,7 +156,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
             </ul>
           </Panel>
 
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: "var(--space-4)" }}>
             <Panel title="Task metadata">
               <dl className="kv">
                 <dt>Task</dt>
@@ -160,7 +178,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 <dt>Seed</dt>
                 <dd className="num">{task.seed}</dd>
                 <dt>Image SHA-256</dt>
-                <dd className="mono" style={{ fontSize: 11 }}>
+                <dd className="mono" style={{ fontSize: 10.5 }}>
                   {task.imageSha256.slice(0, 32)}&hellip;
                 </dd>
                 {familyRate ? (
@@ -168,7 +186,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                     <dt>Model accuracy on this family</dt>
                     <dd>
                       {formatPercent(familyRate.value)}{" "}
-                      <span className="dim">(n={familyRate.n})</span>
+                      <span className="faint">(n={familyRate.n})</span>
                     </dd>
                   </>
                 ) : null}
@@ -178,7 +196,12 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
 
           <nav
             aria-label="Task navigation"
-            style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 20 }}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: "var(--space-3)",
+              marginTop: "var(--space-5)",
+            }}
           >
             {previous ? (
               <Link className="button" href={`/tasks/${previous.taskId}/`}>

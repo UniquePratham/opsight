@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { dataset, familyLabel, formatMs } from "@/data";
-import { Badge, Panel, RateCell, Section, Stat, StatStrip } from "@/components/ui";
-import { AccuracyBars, CapabilityRadar, StatusStack } from "@/components/charts/Charts";
+import { dataset, familyLabel, formatMs, formatPercent } from "@/data";
+import { Badge, Metric, Metrics, Panel, RateValue, Section } from "@/components/ui";
+import {
+  AccuracyDotPlot,
+  CompositionBars,
+  ModelComparison,
+  StatusStack,
+} from "@/components/charts/Charts";
 import { PipelineDiagram, TwoViewsDiagram } from "@/components/diagrams/Diagrams";
-import { Reveal } from "@/components/motion/Reveal";
-import { CountUp } from "@/components/motion/CountUp";
 
 export default function OverviewPage() {
   const { summary, models, validation, mutations, generation } = dataset;
@@ -12,12 +15,12 @@ export default function OverviewPage() {
   const primary = evaluated[0];
   const accuracy = primary?.metrics.accuracy;
 
-  const familyRows = Object.entries(summary.families).map(([family, count]) => ({
+  const familyData = Object.entries(summary.families).map(([family, count]) => ({
     label: familyLabel(family),
     count,
   }));
 
-  const capabilityRows = primary
+  const capabilityData = primary
     ? Object.entries(primary.metrics.by_family).map(([family, rate]) => ({
         label: familyLabel(family),
         rate,
@@ -26,155 +29,198 @@ export default function OverviewPage() {
 
   return (
     <>
-      <section className="hero">
-        <div>
+      <header className="page-head">
+        <div className="page-head__text">
           <p className="eyebrow">Innodata AI Hackathon &middot; Visual Task Factory</p>
-          <h1 className="hero__title">
-            A benchmark that tests whether a model can actually read an industrial dashboard.
-          </h1>
-          <p className="lede">
-            OpsSight generates synthetic monitoring interfaces, derives visual-reasoning
-            questions from the same structured scenario that produced them, and computes every
-            reference answer in deterministic Python. The answer is then re-derived from the
-            rendered screenshot, so a task whose evidence is not visible is rejected rather
-            than shipped.
+          <h1>Can AI actually see what operators see?</h1>
+          <p className="page-head__lede">
+            OpsSight measures whether multimodal models can correctly interpret industrial
+            dashboards through reproducible visual-reasoning tasks with independently verified
+            answers.
           </p>
-          <div className="hero__actions">
-            <Link className="button button--primary" href="/tasks/">
-              Browse {summary.taskCount} tasks
-            </Link>
-            <Link className="button" href="/evaluation/">
-              See the evaluation
-            </Link>
-            <Link className="button" href="/validation/">
-              How validation works
-            </Link>
-          </div>
         </div>
+        <div className="row">
+          <Link className="button button--primary" href="/tasks/">
+            Explore tasks
+          </Link>
+          <Link className="button" href="/evaluation/">
+            Explore evaluation
+          </Link>
+          <Link className="button" href="/validation/">
+            Understand validation
+          </Link>
+        </div>
+      </header>
 
-        <aside className="hero__panel" aria-label="Headline result">
-          <p className="eyebrow">Local baseline</p>
-          <p className="hero__figure">
-            {accuracy?.value != null ? (
-              <CountUp value={accuracy.value * 100} decimals={1} suffix="%" />
-            ) : (
-              "n/a"
-            )}
-          </p>
-          <p className="hero__figure-note">
-            {primary?.name ?? "no model"} accuracy on {accuracy?.n ?? 0} scorable tasks
-            {accuracy?.ci_low != null && accuracy?.ci_high != null ? (
-              <>
-                {" "}
-                &middot; 95% CI {Math.round(accuracy.ci_low * 100)}&ndash;
-                {Math.round(accuracy.ci_high * 100)}%
-              </>
-            ) : null}
-          </p>
-          <ul className="hero__list">
-            <li>
-              <span>Tasks generated</span>
-              <span>{summary.taskCount}</span>
-            </li>
-            <li>
-              <span>Tasks passing validation</span>
-              <span>{validation ? `${validation.valid} / ${validation.tasks}` : "n/a"}</span>
-            </li>
-            <li>
-              <span>Mutations detected</span>
-              <span>{mutations ? `${mutations.detected} / ${mutations.total}` : "n/a"}</span>
-            </li>
-            <li>
-              <span>Median inference</span>
-              <span>{formatMs(primary?.metrics.latency.median_ms)}</span>
-            </li>
-          </ul>
-        </aside>
-      </section>
+      <Metrics>
+        <Metric
+          label="Scenarios"
+          value={summary.scenarioCount}
+          note="seeded and reproducible"
+        />
+        <Metric
+          label="Tasks generated"
+          value={summary.taskCount}
+          note="four-option multiple choice"
+        />
+        <Metric
+          label="Tasks validated"
+          value={validation ? `${validation.valid}/${validation.tasks}` : "n/a"}
+          note={validation ? `${validation.invalid} rejected` : undefined}
+        />
+        <Metric
+          label="Mutations detected"
+          value={mutations ? `${mutations.detected}/${mutations.total}` : "n/a"}
+          note={mutations ? `${formatPercent(mutations.coverage, 0)} coverage` : undefined}
+        />
+        <Metric
+          label="Models evaluated"
+          value={evaluated.length}
+          note={evaluated.map((model) => model.name).join(", ") || "none"}
+        />
+        <Metric
+          label="Median inference"
+          value={formatMs(primary?.metrics.latency.median_ms)}
+          note={primary ? `${primary.name}, n=${primary.metrics.latency.n}` : undefined}
+        />
+      </Metrics>
 
-      <Section title="What the dataset contains">
-        <StatStrip>
-          <Stat label="Scenarios" value={String(summary.scenarioCount)} note="seeded, reproducible" />
-          <Stat label="Tasks" value={String(summary.taskCount)} note="four-option multiple choice" />
-          <Stat
-            label="Cross-panel"
-            value={String(summary.crossPanel)}
-            note={`${summary.singlePanel} single-panel`}
-          />
-          <Stat
-            label="Layouts"
-            value={String(Object.keys(summary.layouts).length)}
-            note="materially different"
-          />
-          <Stat
-            label="Themes"
-            value={String(Object.keys(summary.themes).length)}
-            note="dark, light, contrast, compact"
-          />
-          <Stat
-            label="Resolutions"
-            value={String(Object.keys(summary.resolutions).length)}
-            note="720p to 1600x900"
-          />
-        </StatStrip>
-      </Section>
-
-      <Section title="How a task is made">
-        <Reveal>
-          <PipelineDiagram />
-        </Reveal>
-      </Section>
-
-      <Section title="Reasoning families">
-        <div className="grid-2">
-          <Panel title="Tasks per family" className="panel--chart">
-            <div className="bars">
-              {familyRows.map((row) => (
-                <div className="bar-row" key={row.label}>
-                  <span className="bar-row__label" title={row.label}>
-                    {row.label}
-                  </span>
-                  <span className="bar-row__track">
-                    <span
-                      className="bar-row__fill"
-                      style={{ width: `${(row.count / summary.taskCount) * 100}%` }}
-                    />
-                  </span>
-                  <span className="bar-row__value">{row.count}</span>
-                </div>
-              ))}
-            </div>
-          </Panel>
-
+      <Section
+        title="Dataset composition"
+        note={`${summary.taskCount} tasks across ${Object.keys(summary.families).length} reasoning families`}
+      >
+        <div className="grid grid--2">
           <Panel
-            title="Capability profile"
-            aside={<span className="dim">{primary?.name}</span>}
-            className="panel--chart"
+            title="Tasks by reasoning family"
+            aside={`total ${summary.taskCount}`}
+            footer="Each family tests a different capability. A model that reads labels well may still fail to join two panels."
           >
-            {primary ? (
-              <CapabilityRadar data={capabilityRows} />
-            ) : (
-              <p className="dim">No model was evaluated.</p>
-            )}
+            <CompositionBars data={familyData} total={summary.taskCount} />
+          </Panel>
+
+          <Panel title="Dataset dimensions">
+            <dl className="kv">
+              <dt>Scenarios</dt>
+              <dd className="num">{summary.scenarioCount}</dd>
+              <dt>Tasks</dt>
+              <dd className="num">{summary.taskCount}</dd>
+              <dt>Cross-panel</dt>
+              <dd className="num">
+                {summary.crossPanel}{" "}
+                <span className="faint">
+                  ({formatPercent(summary.crossPanel / summary.taskCount, 0)})
+                </span>
+              </dd>
+              <dt>Single-panel</dt>
+              <dd className="num">
+                {summary.singlePanel}{" "}
+                <span className="faint">
+                  ({formatPercent(summary.singlePanel / summary.taskCount, 0)})
+                </span>
+              </dd>
+              <dt>Layouts</dt>
+              <dd>
+                {Object.keys(summary.layouts).length}{" "}
+                <span className="faint">{Object.keys(summary.layouts).join(", ")}</span>
+              </dd>
+              <dt>Themes</dt>
+              <dd>
+                {Object.keys(summary.themes).length}{" "}
+                <span className="faint">{Object.keys(summary.themes).join(", ")}</span>
+              </dd>
+              <dt>Resolutions</dt>
+              <dd>
+                {Object.keys(summary.resolutions).length}{" "}
+                <span className="faint">{Object.keys(summary.resolutions).join(", ")}</span>
+              </dd>
+              <dt>Difficulty</dt>
+              <dd>
+                {Object.entries(summary.difficulties)
+                  .map(([level, count]) => `${level} ${count}`)
+                  .join(" \u00b7 ")}
+              </dd>
+            </dl>
           </Panel>
         </div>
       </Section>
 
-      <Section title="Accuracy by capability" aside={<span className="dim">with 95% intervals</span>}>
-        <Panel title={primary?.name ?? "No model"}>
-          {primary ? (
-            <AccuracyBars data={capabilityRows} />
-          ) : (
-            <p className="dim">No model was evaluated.</p>
-          )}
+      <Section title="How a task is made" note="five stages, each a data contract">
+        <Panel>
+          <PipelineDiagram />
         </Panel>
       </Section>
 
-      <Section title="Models evaluated" aside={<Link href="/evaluation/">Full breakdown</Link>}>
+      <Section title="The two views" note="why the answers can be trusted">
+        <div className="grid grid--2">
+          <Panel title="Scenario and ScenarioView">
+            <TwoViewsDiagram />
+          </Panel>
+          <Panel title="Why it matters">
+            <p className="muted" style={{ fontSize: 12.5, lineHeight: 1.65 }}>
+              Reading chart values from the generator&rsquo;s own series would be a copy, not a
+              check, and would pass even when the chart is drawn wrong. The validator instead
+              inverts the y-axis mapping published on the rendered SVG, so a chart that is
+              plotted incorrectly produces a different answer and the task is rejected.
+            </p>
+            <p className="muted" style={{ fontSize: 12.5, lineHeight: 1.65, marginTop: 12 }}>
+              The same applies to text and to the schematic: every fact the oracle uses is read
+              back from the painted page, not from the scenario that produced it.
+            </p>
+          </Panel>
+        </div>
+      </Section>
+
+      <Section
+        title="Model performance"
+        note="accuracy over scorable predictions only"
+      >
+        <div className="grid grid--2">
+          <Panel
+            title="Accuracy with 95% intervals"
+            aside="Wilson score"
+            footer="The interval is the point. Mirage-OCR has six scorable predictions, so its interval spans most of the range."
+          >
+            <ModelComparison
+              models={evaluated.map((model) => ({
+                name: model.name,
+                rate: model.metrics.accuracy,
+                scorable: model.metrics.scorable,
+                total: model.metrics.total_tasks,
+              }))}
+            />
+          </Panel>
+
+          <Panel
+            title="Prediction status"
+            aside="all tasks"
+            footer="An abstention, a timeout or a provider error is its own bucket. None of them is counted as a wrong answer."
+          >
+            <StatusStack
+              models={evaluated.map((model) => ({
+                name: model.name,
+                counts: model.metrics.status_counts,
+                total: model.metrics.total_tasks,
+              }))}
+            />
+          </Panel>
+        </div>
+
+        <div style={{ marginTop: "var(--space-4)" }}>
+          <Panel
+            title="Accuracy by capability"
+            aside={primary?.name}
+            footer="A capability with no scorable predictions is omitted rather than plotted at zero."
+          >
+            <AccuracyDotPlot data={capabilityData} />
+          </Panel>
+        </div>
+      </Section>
+
+      <Section title="Models evaluated" note={<Link href="/evaluation/">Full breakdown</Link>}>
         <div className="table-wrap">
           <table>
             <caption
-              className="dim"
+              className="faint"
               style={{ captionSide: "bottom", textAlign: "left", padding: "10px 12px" }}
             >
               Accuracy is computed over scorable predictions only. Abstentions, timeouts and
@@ -200,21 +246,25 @@ export default function OverviewPage() {
               {models.map((model) => (
                 <tr key={model.name}>
                   <td>
-                    <span className="mono">{model.name}</span>
+                    <span className="mono strong">{model.name}</span>
                   </td>
-                  <td className="muted">{model.provider}</td>
+                  <td>{model.provider}</td>
                   <td>
                     {model.questionConditioned ? (
-                      <Badge tone="ok">yes</Badge>
+                      <Badge tone="success" dot>
+                        yes
+                      </Badge>
                     ) : (
-                      <Badge tone="warn">no</Badge>
+                      <Badge tone="warning" dot>
+                        no
+                      </Badge>
                     )}
                   </td>
                   <td className="num">
                     {model.skipped ? (
-                      <span className="dim">skipped</span>
+                      <span className="faint">skipped</span>
                     ) : (
-                      <RateCell rate={model.metrics.accuracy} />
+                      <RateValue rate={model.metrics.accuracy} />
                     )}
                   </td>
                   <td className="num">{model.skipped ? "\u2014" : model.metrics.scorable}</td>
@@ -226,45 +276,11 @@ export default function OverviewPage() {
             </tbody>
           </table>
         </div>
-
-        {evaluated.length > 0 ? (
-          <div style={{ marginTop: 16 }}>
-            <Panel title="Prediction status" className="panel--chart">
-              <StatusStack
-                models={evaluated.map((model) => ({
-                  name: model.name,
-                  counts: model.metrics.status_counts,
-                  total: model.metrics.total_tasks,
-                }))}
-              />
-            </Panel>
-          </div>
-        ) : null}
-      </Section>
-
-      <Section title="The design decision">
-        <div className="grid-2">
-          <Panel title="Two views of one scenario">
-            <TwoViewsDiagram />
-          </Panel>
-          <Panel title="Why it matters">
-            <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
-              Reading chart values from the generator&rsquo;s own series would be a copy, not a
-              check, and would pass even when the chart is drawn wrong. The validator instead
-              inverts the y-axis mapping published on the rendered SVG, so a chart that is
-              plotted incorrectly produces a different answer and the task is rejected.
-            </p>
-            <p className="muted" style={{ fontSize: 13, lineHeight: 1.6, marginTop: 12 }}>
-              The same applies to text and to the schematic: every fact the oracle uses is read
-              back from the painted page, not from the scenario that produced it.
-            </p>
-          </Panel>
-        </div>
       </Section>
 
       {generation ? (
-        <Section title="Generation run">
-          <div className="grid-2">
+        <Section title="Generation run" note="from the pipeline's own report">
+          <div className="grid grid--2">
             <Panel title="Pipeline">
               <dl className="kv">
                 <dt>Scenarios requested</dt>
@@ -281,34 +297,18 @@ export default function OverviewPage() {
                 <dd className="num">{generation.duration_s.toFixed(1)} s</dd>
               </dl>
             </Panel>
-            <Panel title="Templates rejected by the oracle">
-              <p className="dim" style={{ marginBottom: 12, fontSize: 12 }}>
-                A template is rejected when it cannot produce a question with exactly one
-                defensible answer. Rejection is a first-class outcome, not an error.
-              </p>
-              <div className="bars">
-                {Object.entries(generation.rejected_templates)
-                  .sort((a, b) => b[1] - a[1])
-                  .slice(0, 6)
-                  .map(([template, count]) => (
-                    <div className="bar-row" key={template}>
-                      <span className="bar-row__label" title={template}>
-                        {template}
-                      </span>
-                      <span className="bar-row__track">
-                        <span
-                          className="bar-row__fill"
-                          style={{
-                            width: `${
-                              (count / Math.max(...Object.values(generation.rejected_templates))) * 100
-                            }%`,
-                          }}
-                        />
-                      </span>
-                      <span className="bar-row__value">{count}</span>
-                    </div>
-                  ))}
-              </div>
+            <Panel
+              title="Templates rejected by the oracle"
+              footer="A template is rejected when it cannot produce a question with exactly one defensible answer. Rejection is a first-class outcome, not an error."
+            >
+              <CompositionBars
+                data={Object.entries(generation.rejected_templates).map(([template, count]) => ({
+                  label: template,
+                  count,
+                }))}
+                total={Object.values(generation.rejected_templates).reduce((a, b) => a + b, 0)}
+                height={Math.max(140, Object.keys(generation.rejected_templates).length * 30 + 30)}
+              />
             </Panel>
           </div>
         </Section>

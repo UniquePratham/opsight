@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { dataset, formatPercent } from "@/data";
-import { Badge, Panel, Section, Stat, StatStrip } from "@/components/ui";
+import { Badge, Metric, Metrics, PageHead, Panel, Section } from "@/components/ui";
 import { PipelineDiagram } from "@/components/diagrams/Diagrams";
-import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Validation",
@@ -16,15 +15,15 @@ const CHECKS = [
     detail: "Four unique options, exactly one correct, the answer present exactly once.",
   },
   {
-    name: "No leakage",
+    name: "Answer leakage",
     detail: "The question text never contains its own answer.",
   },
   {
-    name: "Evidence regions",
+    name: "Evidence verification",
     detail: "Every declared region was rendered, is visible, and lies inside the image.",
   },
   {
-    name: "DOM re-derivation",
+    name: "Independent derivation",
     detail:
       "The answer is recomputed from the painted page \u2014 text, chart geometry and schematic order \u2014 and must match.",
   },
@@ -50,51 +49,59 @@ export default function ValidationPage() {
 
   return (
     <>
-      <header style={{ marginBottom: 28 }}>
-        <p className="eyebrow">Method</p>
-        <h1 style={{ margin: "8px 0 12px" }}>Validation</h1>
-        <p className="lede">
-          The claim being tested is that every reference answer is derivable from the rendered
-          screenshot alone. That is not assumed. It is measured, and a task that fails the
-          measurement is rejected rather than shipped.
-        </p>
-      </header>
+      <PageHead
+        eyebrow="Method"
+        title="Validation"
+        lede="The claim being tested is that every reference answer is derivable from the rendered screenshot alone. That is not assumed. It is measured, and a task that fails the measurement is rejected rather than shipped."
+      />
 
-      <StatStrip>
-        <Stat
+      <Metrics>
+        <Metric
           label="Tasks valid"
-          value={validation ? `${validation.valid} / ${validation.tasks}` : "n/a"}
+          value={validation ? `${validation.valid}/${validation.tasks}` : "n/a"}
           note={validation ? `${validation.invalid} rejected` : undefined}
         />
-        <Stat
+        <Metric
           label="Mutations detected"
-          value={mutations ? `${mutations.detected} / ${mutations.total}` : "n/a"}
+          value={mutations ? `${mutations.detected}/${mutations.total}` : "n/a"}
           note={mutations ? `${formatPercent(mutations.coverage, 0)} coverage` : undefined}
         />
-        <Stat
+        <Metric
           label="Counterfactuals"
-          value={`${changed} / ${counterfactuals.length}`}
+          value={`${changed}/${counterfactuals.length}`}
           note="answer changed with the evidence"
         />
-        <Stat label="Tasks in dataset" value={String(summary.taskCount)} />
-      </StatStrip>
+        <Metric label="Tasks in dataset" value={summary.taskCount} />
+      </Metrics>
 
-      <Section title="The five checks">
+      <Section title="The five checks" note="run on every task">
         <div className="table-wrap">
           <table>
             <thead>
               <tr>
+                <th scope="col" style={{ width: 40 }}>
+                  #
+                </th>
                 <th scope="col">Check</th>
                 <th scope="col">What it proves</th>
+                <th scope="col" className="num">
+                  Result
+                </th>
               </tr>
             </thead>
             <tbody>
-              {CHECKS.map((check) => (
+              {CHECKS.map((check, index) => (
                 <tr key={check.name}>
-                  <td style={{ whiteSpace: "nowrap" }}>
-                    <Badge tone="ok">pass</Badge> <span style={{ marginLeft: 8 }}>{check.name}</span>
+                  <td className="faint mono">{String(index + 1).padStart(2, "0")}</td>
+                  <td>
+                    <span className="strong">{check.name}</span>
                   </td>
-                  <td className="muted">{check.detail}</td>
+                  <td>{check.detail}</td>
+                  <td className="num">
+                    <Badge tone="success" dot>
+                      pass
+                    </Badge>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -103,27 +110,22 @@ export default function ValidationPage() {
       </Section>
 
       <Section title="Where the checks sit in the pipeline">
-        <Reveal>
+        <Panel>
           <PipelineDiagram />
-        </Reveal>
+        </Panel>
       </Section>
 
       <Section
         title="Mutation testing"
-        aside={
-          mutations ? (
-            <span className="dim">
-              {mutations.survived === 0
-                ? "no survivors"
-                : `${mutations.survived} survived`}
-            </span>
-          ) : undefined
-        }
+        note={mutations ? (mutations.survived === 0 ? "no survivors" : `${mutations.survived} survived`) : undefined}
       >
-        <p className="muted" style={{ marginBottom: 16, fontSize: 13, maxWidth: "72ch" }}>
-          Seven deliberate breaks are applied to a task copy. The validator must catch each
-          one. A surviving mutation is a blind spot in the validator, which is a real defect in
-          the benchmark rather than in the code under test.
+        <p
+          className="muted"
+          style={{ marginBottom: "var(--space-4)", fontSize: 12.5, maxWidth: "78ch" }}
+        >
+          Seven deliberate breaks are applied to a task copy. The validator must catch each one.
+          A surviving mutation is a blind spot in the validator, which is a real defect in the
+          benchmark rather than in the code under test.
         </p>
         <div className="table-wrap">
           <table>
@@ -142,11 +144,21 @@ export default function ValidationPage() {
                 const survived = mutations?.survivors.includes(name);
                 return (
                   <tr key={name}>
-                    <td className="mono">{name}</td>
-                    <td className="muted">{breaks}</td>
-                    <td className="dim">{caught}</td>
+                    <td>
+                      <span className="mono">{name}</span>
+                    </td>
+                    <td>{breaks}</td>
+                    <td className="faint">{caught}</td>
                     <td className="num">
-                      {survived ? <Badge tone="bad">survived</Badge> : <Badge tone="ok">detected</Badge>}
+                      {survived ? (
+                        <Badge tone="critical" dot>
+                          survived
+                        </Badge>
+                      ) : (
+                        <Badge tone="success" dot>
+                          detected
+                        </Badge>
+                      )}
                     </td>
                   </tr>
                 );
@@ -156,10 +168,13 @@ export default function ValidationPage() {
         </div>
       </Section>
 
-      <Section title="Counterfactual sensitivity">
-        <p className="muted" style={{ marginBottom: 16, fontSize: 13, maxWidth: "72ch" }}>
-          A question is genuinely visual only if changing the visual evidence changes the
-          answer. Each sampled task is re-rendered with the evidence its own question depends on
+      <Section title="Counterfactual sensitivity" note="does the answer follow the evidence?">
+        <p
+          className="muted"
+          style={{ marginBottom: "var(--space-4)", fontSize: 12.5, maxWidth: "78ch" }}
+        >
+          A question is genuinely visual only if changing the visual evidence changes the answer.
+          Each sampled task is re-rendered with the evidence its own question depends on
           deliberately altered, and the same template is re-run.
         </p>
         <div className="table-wrap">
@@ -179,16 +194,26 @@ export default function ValidationPage() {
             <tbody>
               {counterfactuals.map((item) => (
                 <tr key={item.task_id}>
-                  <td className="mono">{item.task_id}</td>
-                  <td className="mono dim">{item.template}</td>
-                  <td className="muted">{item.mutation}</td>
-                  <td className="mono">{item.original_answer}</td>
-                  <td className="mono">{item.counterfactual_answer || "\u2014"}</td>
+                  <td>
+                    <span className="mono">{item.task_id}</span>
+                  </td>
+                  <td className="faint mono">{item.template}</td>
+                  <td>{item.mutation}</td>
+                  <td>
+                    <span className="mono">{item.original_answer}</span>
+                  </td>
+                  <td>
+                    <span className="mono">{item.counterfactual_answer || "\u2014"}</span>
+                  </td>
                   <td className="num">
                     {item.changed ? (
-                      <Badge tone="ok">changed</Badge>
+                      <Badge tone="success" dot>
+                        changed
+                      </Badge>
                     ) : (
-                      <Badge tone="warn">unchanged</Badge>
+                      <Badge tone="warning" dot>
+                        unchanged
+                      </Badge>
                     )}
                   </td>
                 </tr>
@@ -199,7 +224,7 @@ export default function ValidationPage() {
       </Section>
 
       <Section title="What validation does not prove">
-        <div className="grid-2">
+        <div className="grid grid--2">
           <Panel title="Limits of the method">
             <ul className="trace">
               <li>
@@ -218,7 +243,7 @@ export default function ValidationPage() {
             </ul>
           </Panel>
           <Panel title="Why the DOM check matters">
-            <p className="muted" style={{ fontSize: 13 }}>
+            <p className="muted" style={{ fontSize: 12.5, lineHeight: 1.65 }}>
               Reading chart values from the generator&rsquo;s own series would be a copy, not a
               check, and would pass even when the chart is drawn wrong. The validator instead
               inverts the y-axis mapping published on the rendered SVG, so a chart that is

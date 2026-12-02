@@ -1,132 +1,167 @@
+import type { ReactNode } from "react";
 import type { Rate } from "@/data";
 import { formatInterval, formatPercent } from "@/data";
 
-export function Stat({
+export function Metric({
   label,
   value,
   note,
+  small,
 }: {
   label: string;
-  value: string;
-  note?: string;
+  value: ReactNode;
+  note?: ReactNode;
+  small?: boolean;
 }) {
   return (
-    <div className="stat">
-      <span className="stat__label">{label}</span>
-      <span className="stat__value">{value}</span>
-      {note ? <span className="stat__note">{note}</span> : null}
+    <div className="metric">
+      <span className="metric__label">{label}</span>
+      <span className={`metric__value${small ? " metric__value--sm" : ""}`}>{value}</span>
+      {note ? <span className="metric__note">{note}</span> : null}
     </div>
   );
 }
 
-export function StatStrip({ children }: { children: React.ReactNode }) {
-  return <div className="stats">{children}</div>;
+export function Metrics({ children }: { children: ReactNode }) {
+  return <div className="metrics">{children}</div>;
 }
 
 export function Panel({
   title,
   aside,
   children,
+  footer,
+  flush,
   className,
 }: {
-  title: string;
-  aside?: React.ReactNode;
-  children: React.ReactNode;
+  title?: string;
+  aside?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  flush?: boolean;
   className?: string;
 }) {
   return (
     <section className={`panel${className ? ` ${className}` : ""}`}>
-      <div className="panel__head">
-        <h2 className="panel__title">{title}</h2>
-        {aside}
-      </div>
-      <div className="panel__body">{children}</div>
+      {title ? (
+        <div className="panel__head">
+          <h2 className="panel__title">{title}</h2>
+          {aside ? <span className="panel__aside">{aside}</span> : null}
+        </div>
+      ) : null}
+      <div className={`panel__body${flush ? " panel__body--flush" : ""}`}>{children}</div>
+      {footer ? <div className="panel__foot">{footer}</div> : null}
     </section>
   );
 }
 
 export function Section({
   title,
-  aside,
+  note,
   children,
   id,
 }: {
   title: string;
-  aside?: React.ReactNode;
-  children: React.ReactNode;
+  note?: ReactNode;
+  children: ReactNode;
   id?: string;
 }) {
   return (
     <section className="section" id={id}>
       <div className="section__head">
         <h2>{title}</h2>
-        {aside}
+        {note ? <span className="section__note">{note}</span> : null}
       </div>
       {children}
     </section>
   );
 }
 
-/**
- * A rate with its sample size and Wilson interval.
- *
- * The interval is always shown, because a point estimate without one invites a
- * claim the sample cannot support.
- */
-export function RateCell({ rate }: { rate: Rate }) {
-  if (!rate || rate.n === 0) {
-    return <span className="dim">no data</span>;
-  }
+export function PageHead({
+  eyebrow,
+  title,
+  lede,
+  aside,
+}: {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  aside?: ReactNode;
+}) {
   return (
-    <span>
-      <span className="num">{formatPercent(rate.value)}</span>
-      <span className="dim" style={{ marginLeft: 8, fontSize: 11 }}>
-        {formatInterval(rate)} &middot; n={rate.n}
-      </span>
-    </span>
+    <header className="page-head">
+      <div className="page-head__text">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="page-head__lede">{lede}</p>
+      </div>
+      {aside}
+    </header>
   );
 }
 
-export function BarRow({
-  label,
-  value,
-  suffix,
-}: {
-  label: string;
-  value: number;
-  suffix?: string;
-}) {
-  const pct = Math.max(0, Math.min(1, value)) * 100;
-  return (
-    <div className="bar-row">
-      <span className="bar-row__label" title={label}>
-        {label}
-      </span>
-      <span
-        className="bar-row__track"
-        role="img"
-        aria-label={`${label}: ${pct.toFixed(0)} percent`}
-      >
-        <span className="bar-row__fill" style={{ width: `${pct}%` }} />
-      </span>
-      <span className="bar-row__value">{suffix ?? `${pct.toFixed(0)}%`}</span>
-    </div>
-  );
-}
+type Tone = "success" | "warning" | "critical" | "info" | "neutral";
 
 export function Badge({
   tone = "neutral",
   children,
+  dot,
 }: {
-  tone?: "ok" | "warn" | "bad" | "neutral";
-  children: React.ReactNode;
+  tone?: Tone;
+  children: ReactNode;
+  dot?: boolean;
 }) {
-  return <span className={`badge badge--${tone}`}>{children}</span>;
+  return (
+    <span className={`badge badge--${tone}`}>
+      {dot ? <span className="badge__dot" aria-hidden="true" /> : null}
+      {children}
+    </span>
+  );
 }
 
-export function difficultyTone(difficulty: string): "ok" | "warn" | "bad" | "neutral" {
-  if (difficulty === "easy") return "ok";
-  if (difficulty === "medium") return "warn";
-  if (difficulty === "hard") return "bad";
+export function difficultyTone(difficulty: string): Tone {
+  if (difficulty === "easy") return "success";
+  if (difficulty === "medium") return "warning";
+  if (difficulty === "hard") return "critical";
   return "neutral";
+}
+
+/**
+ * A rate with its interval and sample size.
+ *
+ * The interval is always shown: a point estimate without one invites a claim the
+ * sample cannot support.
+ */
+export function RateValue({ rate, compact }: { rate: Rate; compact?: boolean }) {
+  if (!rate || rate.n === 0) {
+    return <span className="faint">no data</span>;
+  }
+  return (
+    <span>
+      <span className="num strong">{formatPercent(rate.value)}</span>
+      {compact ? null : (
+        <span className="faint" style={{ marginLeft: 6, fontSize: 11 }}>
+          {formatInterval(rate)} &middot; n={rate.n}
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function Empty({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children?: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="empty">
+      <span className="empty__title">{title}</span>
+      {children ? <span>{children}</span> : null}
+      {action}
+    </div>
+  );
 }

@@ -1,0 +1,108 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
+
+const NAV = [
+  { href: "/", label: "Overview" },
+  { href: "/tasks/", label: "Tasks" },
+  { href: "/scenarios/", label: "Scenarios" },
+  { href: "/evaluation/", label: "Evaluation" },
+  { href: "/validation/", label: "Validation" },
+];
+
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname.startsWith(href.replace(/\/$/, ""));
+}
+
+export function Header({ taskCount }: { taskCount: number }) {
+  const pathname = usePathname() ?? "/";
+  const [open, setOpen] = useState(false);
+
+  // Close the drawer on navigation.
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Escape closes the drawer.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <>
+      <header className="header">
+        <div className="shell header__inner">
+          <Link className="brand" href="/" aria-label="OpsSight home">
+            <span className="brand__mark" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="4" height="4" fill="currentColor" />
+                <rect x="7" y="1" width="4" height="4" fill="currentColor" opacity="0.55" />
+                <rect x="1" y="7" width="4" height="4" fill="currentColor" opacity="0.55" />
+                <rect x="7" y="7" width="4" height="4" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="brand__name">OpsSight</span>
+            <span className="brand__tag">Visual Task Factory</span>
+          </Link>
+
+          <nav className="nav" aria-label="Primary">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav__link"
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="header__actions">
+            <span className="faint mono" style={{ fontSize: 11 }} title="Tasks in the dataset">
+              {taskCount} tasks
+            </span>
+            <ThemeToggle />
+            <button
+              className="menu-button"
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+            >
+              {open ? (
+                <X size={17} strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Menu size={17} strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {open ? (
+        <nav className="mobile-nav" id="mobile-nav" aria-label="Primary mobile">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="mobile-nav__link"
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+    </>
+  );
+}
