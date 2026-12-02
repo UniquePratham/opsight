@@ -146,7 +146,11 @@ export default function OverviewPage() {
             </div>
           </Panel>
 
-          <Panel title="Capability profile" aside={<span className="dim">{primary?.name}</span>}>
+          <Panel
+            title="Capability profile"
+            aside={<span className="dim">{primary?.name}</span>}
+            className="panel--chart"
+          >
             {primary ? (
               <CapabilityRadar data={capabilityRows} />
             ) : (
