@@ -127,13 +127,17 @@ export default function OverviewPage() {
           <Stat
             label="Models"
             value={evaluated.length}
-            note={evaluated.map((model) => model.name).join(", ") || "none"}
+            note={`${evaluated.length * summary.taskCount} prediction attempts`}
             small
           />
           <Stat
             label="Median latency"
             value={formatMs(primary?.metrics.latency.median_ms)}
-            note={primary ? `${primary.name}, n=${primary.metrics.latency.n}` : undefined}
+            note={
+              primary
+                ? `${primary.name}, all ${primary.metrics.latency.n} attempts`
+                : undefined
+            }
           />
         </Strip>
       </Section>
@@ -149,7 +153,7 @@ export default function OverviewPage() {
           <Panel
             title="Tasks by reasoning family"
             aside={`total ${summary.taskCount}`}
-            footer="Sorted by count. The ramp encodes rank, not identity: these are six values of one measure."
+            footer="Sorted by count. The ramp encodes rank, not identity: these are six values of one measure. Shares are rounded to one decimal, so they may not sum to exactly 100%."
           >
             <CompositionBars data={familyData} total={summary.taskCount} />
           </Panel>
@@ -194,10 +198,10 @@ export default function OverviewPage() {
                     </td>
                   </tr>
                   <tr>
-                    <td>Cross-panel</td>
+                    <td className="nowrap">Cross-panel</td>
                     <td className="num">{summary.crossPanel}</td>
                     <td className="faint">
-                      {formatPercent(summary.crossPanel / summary.taskCount, 0)} of tasks
+                      {formatPercent(summary.crossPanel / summary.taskCount, 1)} of tasks
                     </td>
                   </tr>
                   <tr>
@@ -390,7 +394,7 @@ export default function OverviewPage() {
             <Panel
               title="Templates rejected by the oracle"
               aside={`${rejectedTotal} rejections`}
-              footer="A high rejection count means the template frequently produces an ambiguous question on this data, not that the template is broken."
+              footer="A high rejection count means the template frequently produces an ambiguous question on this data, not that the template is broken. Shares are rounded to one decimal; a single rejection is shown as <0.1% rather than 0%."
             >
               <CompositionBars
                 data={rejected.map(([template, count]) => ({ label: template, count }))}

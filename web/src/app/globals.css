@@ -1107,6 +1107,10 @@ td .strong {
   color: var(--text-secondary);
 }
 
+.legend__of {
+  color: var(--text-faint);
+}
+
 /* A small caption above a faceted chart. */
 .axis-label {
   margin-bottom: var(--space-2);
