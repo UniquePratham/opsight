@@ -1,11 +1,11 @@
 node_modules/
 .next/
 out/
-src/data/dataset.json
-public/tasks/
-public/scenarios/
-public/charts/
 _shots/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# The prepared data IS committed: on Vercel the project root is web/, so the
+# parent dataset is not uploaded and the build must be self-contained.
+# Regenerate with `npm run prepare-data` from the repo root.

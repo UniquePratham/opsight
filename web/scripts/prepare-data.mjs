@@ -12,24 +12,41 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
 const repoRoot = join(webRoot, "..");
-const datasetDir = join(repoRoot, "datasets", "demo");
-const reportDir = join(repoRoot, "reports", "latest");
+const datasetDir = process.env.OPSIGHT_DATASET ?? join(repoRoot, "datasets", "demo");
+const reportDir = process.env.OPSIGHT_REPORT ?? join(repoRoot, "reports", "latest");
 const outDir = join(webRoot, "src", "data");
 const publicDir = join(webRoot, "public");
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const ensure = (dir) => mkdirSync(dir, { recursive: true });
 
-function fail(message) {
-  console.error(`prepare-data: ${message}`);
-  process.exit(1);
+/**
+ * On Vercel the project root is `web/`, so the parent dataset is not uploaded.
+ * The prepared artefacts are committed instead, and this script becomes a no-op
+ * when the source dataset is absent but the prepared data is present.
+ */
+function preparedDataExists() {
+  return (
+    existsSync(join(outDir, "dataset.json")) &&
+    existsSync(join(publicDir, "tasks")) &&
+    readdirSync(join(publicDir, "tasks")).length > 0
+  );
 }
 
-if (!existsSync(datasetDir)) {
-  fail(`dataset not found at ${datasetDir}. Run: opssight generate --count 40 --seed 42 --output datasets/demo`);
-}
-if (!existsSync(reportDir)) {
-  fail(`report not found at ${reportDir}. Run: opssight report --run runs/latest --dataset datasets/demo --output reports/latest`);
+if (!existsSync(datasetDir) || !existsSync(reportDir)) {
+  if (preparedDataExists()) {
+    console.log(
+      "prepare-data: source dataset not present; using the committed prepared data. " +
+        "Run `opssight generate` and `opssight report` to refresh it.",
+    );
+    process.exit(0);
+  }
+  console.error(
+    `prepare-data: dataset not found at ${datasetDir} and no prepared data is committed.\n` +
+      "Run: opssight generate --count 40 --seed 42 --output datasets/demo\n" +
+      "     opssight report --run runs/latest --dataset datasets/demo --output reports/latest",
+  );
+  process.exit(1);
 }
 
 function countBy(items, key) {
