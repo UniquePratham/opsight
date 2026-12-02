@@ -272,7 +272,11 @@ npm run build    # static export to out/
 ```
 
 The site is deployed at
-[web-dusky-xi-n1e5jofn53.vercel.app](https://web-dusky-xi-n1e5jofn53.vercel.app).
+**[opsight-pratham-agarwals-projects.vercel.app](https://opsight-pratham-agarwals-projects.vercel.app)**.
+
+The Vercel project root is `web/`, so the Git integration builds the app directly. Pushing to
+`main` deploys automatically; `opsight-git-main-pratham-agarwals-projects.vercel.app` always
+tracks the latest commit on `main`.
 
 `npm run prepare-data` reads `datasets/demo` and `reports/latest` and writes
 `web/src/data/dataset.json` plus the images. The prepared data is committed, because the
