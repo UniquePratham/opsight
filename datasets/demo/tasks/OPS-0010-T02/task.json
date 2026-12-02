@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0010-T02",
+  "scenario_id": "OPS-0010",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 3 in the process schematic, counting from the left?",
+  "options": [
+    "H-494",
+    "F-103",
+    "B-468",
+    "V-199"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0010\\image.png",
+  "layout": "grid",
+  "theme": "light",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

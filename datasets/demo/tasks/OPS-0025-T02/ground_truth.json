@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0025-T02",
+  "scenario_id": "OPS-0025",
+  "correct_answer": "C-138",
+  "canonical_answer": "c-138",
+  "calculation_trace": [
+    "Read Vibration for all 6 equipment items.",
+    "Maximum is 5.3 mm/s on C-138."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

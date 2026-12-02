@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0019-T02",
+  "scenario_id": "OPS-0019",
+  "correct_answer": "47.2",
+  "canonical_answer": "47.2",
+  "calculation_trace": [
+    "Alarm panel lists B-310 at CRITICAL severity.",
+    "Equipment panel shows B-310 temperature 47.2 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

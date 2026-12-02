@@ -1,0 +1,390 @@
+{
+  "scenario_id": "OPS-0010",
+  "seed": 1055031028,
+  "facility": "Riverside Processing Plant",
+  "area": "Thermal Processing",
+  "layout": "grid",
+  "theme": "light",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "equipment": [
+    {
+      "id": "B-468",
+      "type": "Conveyor Belt",
+      "line": "Line D",
+      "readings": {
+        "temperature": 47.8,
+        "pressure": 4.4,
+        "vibration": 2.4,
+        "current": 24.1,
+        "power": 49.1
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "V-199",
+      "type": "Compressor",
+      "line": "Line A",
+      "readings": {
+        "temperature": 86.6,
+        "pressure": 7.9,
+        "vibration": 1.9,
+        "current": 62.2,
+        "power": 32.5
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 1
+    },
+    {
+      "id": "H-494",
+      "type": "Heat Exchanger",
+      "line": "Line C",
+      "readings": {
+        "temperature": 87.6,
+        "pressure": 8.5,
+        "vibration": 1.4,
+        "current": 25.3,
+        "power": 42.4
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "F-103",
+      "type": "Centrifugal Fan",
+      "line": "Line A",
+      "readings": {
+        "temperature": 70.8,
+        "pressure": 3.4,
+        "vibration": 2.9,
+        "current": 27.4,
+        "power": 18.5
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 3
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 80.5,
+      "critical": 89.9,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 9.4,
+      "critical": 10.5,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 4.5,
+      "critical": 6.3,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 56.7,
+      "critical": 63.5,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 41.0,
+      "critical": 46.3,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "B-468",
+      "severity": "CRITICAL",
+      "message": "Power draw exceeded critical threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "H-494",
+      "severity": "WARNING",
+      "message": "Temperature exceeded warning threshold",
+      "metric": "temperature"
+    },
+    {
+      "equipment_id": "V-199",
+      "severity": "WARNING",
+      "message": "Temperature exceeded warning threshold",
+      "metric": "temperature"
+    }
+  ],
+  "history": {
+    "B-468": {
+      "temperature": [
+        48.4,
+        48.3,
+        45.9,
+        46.7,
+        45.7,
+        47.0,
+        47.6,
+        47.0,
+        48.0,
+        48.5,
+        49.1,
+        47.8
+      ],
+      "pressure": [
+        5.6,
+        5.5,
+        5.4,
+        5.3,
+        5.2,
+        5.1,
+        5.0,
+        4.9,
+        4.8,
+        4.6,
+        4.5,
+        4.4
+      ],
+      "vibration": [
+        2.3,
+        2.4,
+        2.3,
+        2.2,
+        2.2,
+        2.2,
+        2.3,
+        2.3,
+        2.5,
+        2.4,
+        2.4,
+        2.4
+      ]
+    },
+    "V-199": {
+      "temperature": [
+        108.7,
+        107.0,
+        104.6,
+        102.1,
+        100.0,
+        97.9,
+        95.6,
+        94.1,
+        91.9,
+        89.9,
+        88.2,
+        86.6
+      ],
+      "pressure": [
+        5.8,
+        6.1,
+        6.3,
+        6.4,
+        6.5,
+        6.7,
+        7.0,
+        7.1,
+        7.3,
+        7.5,
+        7.8,
+        7.9
+      ],
+      "vibration": [
+        2.1,
+        2.1,
+        2.1,
+        2.1,
+        2.1,
+        2.1,
+        2.0,
+        1.8,
+        1.9,
+        1.8,
+        1.8,
+        1.9
+      ]
+    },
+    "H-494": {
+      "temperature": [
+        89.4,
+        90.3,
+        91.3,
+        89.6,
+        88.4,
+        90.6,
+        92.8,
+        90.1,
+        90.0,
+        89.5,
+        87.8,
+        87.6
+      ],
+      "pressure": [
+        10.7,
+        10.6,
+        10.4,
+        10.3,
+        10.1,
+        9.8,
+        9.7,
+        9.5,
+        9.2,
+        9.0,
+        8.8,
+        8.5
+      ],
+      "vibration": [
+        1.6,
+        1.6,
+        1.4,
+        1.5,
+        1.6,
+        1.5,
+        1.4,
+        1.4,
+        1.4,
+        1.3,
+        1.3,
+        1.4
+      ]
+    },
+    "F-103": {
+      "temperature": [
+        89.2,
+        87.1,
+        85.8,
+        84.1,
+        82.7,
+        80.8,
+        79.3,
+        77.3,
+        75.3,
+        73.0,
+        72.0,
+        70.8
+      ],
+      "pressure": [
+        2.4,
+        2.5,
+        2.6,
+        2.7,
+        2.8,
+        2.9,
+        3.0,
+        3.0,
+        3.1,
+        3.2,
+        3.3,
+        3.4
+      ],
+      "vibration": [
+        2.3,
+        2.3,
+        2.4,
+        2.4,
+        2.4,
+        2.6,
+        2.6,
+        2.7,
+        2.7,
+        2.9,
+        2.9,
+        2.9
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 18412,
+      "efficiency_pct": 92.2,
+      "rate_series": [
+        351.4,
+        349.9,
+        348.5,
+        347.2,
+        345.8,
+        344.9,
+        343.3,
+        341.7,
+        341.0,
+        340.0,
+        338.3,
+        337.2
+      ],
+      "target_rate": 360.3
+    },
+    {
+      "line": "Line B",
+      "units_produced": 25765,
+      "efficiency_pct": 83.6,
+      "rate_series": [
+        230.5,
+        231.3,
+        232.8,
+        234.4,
+        235.8,
+        236.6,
+        238.2,
+        240.0,
+        241.2,
+        242.8,
+        243.9,
+        245.4
+      ],
+      "target_rate": 237.1
+    },
+    {
+      "line": "Line C",
+      "units_produced": 15700,
+      "efficiency_pct": 83.1,
+      "rate_series": [
+        400.4,
+        399.5,
+        398.7,
+        397.5,
+        396.5,
+        395.0,
+        393.7,
+        392.1,
+        390.4,
+        389.4,
+        388.7,
+        387.1
+      ],
+      "target_rate": 432.8
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "B-468",
+      "note": "Seal replacement required",
+      "due_in_days": 7,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "F-103",
+      "note": "Seal replacement required",
+      "due_in_days": 7,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "V-199",
+      "note": "Coolant top-up required",
+      "due_in_days": 15,
+      "severity": "WARNING"
+    }
+  ],
+  "timestamp": "2026-11-24 07:30:00",
+  "anomalies": [],
+  "generator_version": "1.0.0"
+}

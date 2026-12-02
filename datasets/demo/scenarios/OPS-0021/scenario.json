@@ -1,0 +1,508 @@
+{
+  "scenario_id": "OPS-0021",
+  "seed": 463145298,
+  "facility": "Summit Industrial Complex",
+  "area": "Finishing Cell",
+  "layout": "sidebar",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "equipment": [
+    {
+      "id": "T-305",
+      "type": "Storage Tank",
+      "line": "Line B",
+      "readings": {
+        "temperature": 43.6,
+        "pressure": 6.9,
+        "vibration": 5.0,
+        "current": 16.2,
+        "power": 49.2
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "V-143",
+      "type": "Compressor",
+      "line": "Line D",
+      "readings": {
+        "temperature": 75.5,
+        "pressure": 6.2,
+        "vibration": 1.3,
+        "current": 45.2,
+        "power": 27.3
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 1
+    },
+    {
+      "id": "P-328",
+      "type": "Hydraulic Pump",
+      "line": "Line D",
+      "readings": {
+        "temperature": 65.4,
+        "pressure": 7.5,
+        "vibration": 2.3,
+        "current": 36.9,
+        "power": 29.1
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "F-196",
+      "type": "Centrifugal Fan",
+      "line": "Line A",
+      "readings": {
+        "temperature": 61.4,
+        "pressure": 3.4,
+        "vibration": 2.3,
+        "current": 29.3,
+        "power": 23.2
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 3
+    },
+    {
+      "id": "H-388",
+      "type": "Heat Exchanger",
+      "line": "Line C",
+      "readings": {
+        "temperature": 61.4,
+        "pressure": 6.4,
+        "vibration": 6.4,
+        "current": 18.9,
+        "power": 14.7
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 4
+    },
+    {
+      "id": "B-377",
+      "type": "Conveyor Belt",
+      "line": "Line D",
+      "readings": {
+        "temperature": 41.8,
+        "pressure": 4.4,
+        "vibration": 3.7,
+        "current": 67.6,
+        "power": 8.7
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 5
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 72.9,
+      "critical": 88.4,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 9.2,
+      "critical": 11.2,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 4.5,
+      "critical": 5.7,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 61.9,
+      "critical": 69.6,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 43.5,
+      "critical": 48.6,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "H-388",
+      "severity": "CRITICAL",
+      "message": "Vibration exceeded critical threshold",
+      "metric": "vibration"
+    },
+    {
+      "equipment_id": "T-305",
+      "severity": "CRITICAL",
+      "message": "Power draw exceeded critical threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "B-377",
+      "severity": "WARNING",
+      "message": "Motor current exceeded warning threshold",
+      "metric": "current"
+    },
+    {
+      "equipment_id": "V-143",
+      "severity": "WARNING",
+      "message": "Temperature exceeded warning threshold",
+      "metric": "temperature"
+    }
+  ],
+  "history": {
+    "T-305": {
+      "temperature": [
+        54.2,
+        53.4,
+        52.5,
+        51.4,
+        50.0,
+        49.1,
+        48.0,
+        47.3,
+        46.6,
+        45.2,
+        44.2,
+        43.6
+      ],
+      "pressure": [
+        5.0,
+        5.2,
+        5.3,
+        5.5,
+        5.7,
+        5.8,
+        5.9,
+        6.1,
+        6.3,
+        6.5,
+        6.7,
+        6.9
+      ],
+      "vibration": [
+        3.5,
+        3.6,
+        3.7,
+        3.9,
+        4.0,
+        4.1,
+        4.3,
+        4.4,
+        4.6,
+        4.7,
+        4.9,
+        5.0
+      ]
+    },
+    "V-143": {
+      "temperature": [
+        93.7,
+        92.6,
+        91.6,
+        90.4,
+        87.9,
+        86.1,
+        83.5,
+        82.0,
+        81.0,
+        78.7,
+        77.0,
+        75.5
+      ],
+      "pressure": [
+        4.8,
+        4.8,
+        4.9,
+        5.0,
+        5.2,
+        5.3,
+        5.4,
+        5.5,
+        5.7,
+        5.9,
+        6.0,
+        6.2
+      ],
+      "vibration": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3
+      ]
+    },
+    "P-328": {
+      "temperature": [
+        55.0,
+        55.4,
+        55.2,
+        56.2,
+        57.4,
+        57.4,
+        57.0,
+        57.7,
+        59.1,
+        61.7,
+        62.6,
+        65.4
+      ],
+      "pressure": [
+        5.8,
+        6.0,
+        6.1,
+        6.2,
+        6.5,
+        6.6,
+        6.7,
+        6.8,
+        7.0,
+        7.2,
+        7.3,
+        7.5
+      ],
+      "vibration": [
+        3.4,
+        3.3,
+        3.2,
+        3.1,
+        3.0,
+        2.9,
+        2.8,
+        2.7,
+        2.6,
+        2.5,
+        2.4,
+        2.3
+      ]
+    },
+    "F-196": {
+      "temperature": [
+        78.2,
+        76.7,
+        75.9,
+        74.4,
+        72.7,
+        71.0,
+        69.7,
+        67.6,
+        65.9,
+        64.9,
+        63.2,
+        61.4
+      ],
+      "pressure": [
+        3.5,
+        3.4,
+        3.4,
+        3.4,
+        3.5,
+        3.5,
+        3.5,
+        3.4,
+        3.4,
+        3.3,
+        3.4,
+        3.4
+      ],
+      "vibration": [
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.1,
+        2.2,
+        2.3
+      ]
+    },
+    "H-388": {
+      "temperature": [
+        60.8,
+        59.7,
+        59.6,
+        60.9,
+        60.2,
+        60.7,
+        61.2,
+        60.3,
+        59.7,
+        60.5,
+        60.4,
+        61.4
+      ],
+      "pressure": [
+        4.8,
+        4.9,
+        5.0,
+        5.2,
+        5.4,
+        5.6,
+        5.7,
+        5.8,
+        5.9,
+        6.1,
+        6.3,
+        6.4
+      ],
+      "vibration": [
+        8.1,
+        8.0,
+        7.9,
+        7.7,
+        7.5,
+        7.3,
+        7.2,
+        7.1,
+        6.9,
+        6.7,
+        6.6,
+        6.4
+      ]
+    },
+    "B-377": {
+      "temperature": [
+        41.3,
+        40.9,
+        40.8,
+        39.5,
+        37.7,
+        38.2,
+        38.6,
+        38.7,
+        39.6,
+        40.0,
+        41.5,
+        41.8
+      ],
+      "pressure": [
+        3.2,
+        3.2,
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.9,
+        4.0,
+        4.1,
+        4.2,
+        4.4
+      ],
+      "vibration": [
+        3.7,
+        3.8,
+        3.8,
+        3.8,
+        3.6,
+        3.6,
+        3.6,
+        3.5,
+        3.6,
+        3.6,
+        3.7,
+        3.7
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 10769,
+      "efficiency_pct": 78.6,
+      "rate_series": [
+        189.4,
+        190.3,
+        191.8,
+        192.9,
+        194.0,
+        195.4,
+        196.8,
+        198.2,
+        199.0,
+        200.2,
+        201.2,
+        202.4
+      ],
+      "target_rate": 219.9
+    },
+    {
+      "line": "Line B",
+      "units_produced": 7862,
+      "efficiency_pct": 91.9,
+      "rate_series": [
+        206.6,
+        207.3,
+        208.3,
+        208.5,
+        209.0,
+        210.6,
+        211.3,
+        211.9,
+        212.9,
+        214.6,
+        213.5,
+        216.1
+      ],
+      "target_rate": 204.5
+    },
+    {
+      "line": "Line C",
+      "units_produced": 14451,
+      "efficiency_pct": 83.3,
+      "rate_series": [
+        226.8,
+        228.4,
+        229.2,
+        229.9,
+        230.9,
+        232.4,
+        234.0,
+        234.7,
+        236.0,
+        236.7,
+        238.4,
+        239.0
+      ],
+      "target_rate": 249.0
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "B-377",
+      "note": "Bearing inspection overdue",
+      "due_in_days": 7,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "H-388",
+      "note": "Lubrication service scheduled",
+      "due_in_days": 3,
+      "severity": "WARNING"
+    }
+  ],
+  "timestamp": "2026-11-24 08:21:00",
+  "anomalies": [],
+  "generator_version": "1.0.0"
+}

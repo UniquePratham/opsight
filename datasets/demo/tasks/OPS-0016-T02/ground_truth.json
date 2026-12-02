@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0016-T02",
+  "scenario_id": "OPS-0016",
+  "correct_answer": "T-197",
+  "canonical_answer": "t-197",
+  "calculation_trace": [
+    "Schematic order is C-159 -> T-197 -> P-424 -> H-310; position 2 is T-197."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

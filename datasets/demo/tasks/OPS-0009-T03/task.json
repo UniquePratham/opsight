@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0009-T03",
+  "scenario_id": "OPS-0009",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "question": "In the pressure history chart, which equipment has the highest current value at the rightmost plotted point?",
+  "options": [
+    "H-107",
+    "T-150",
+    "F-295",
+    "M-366"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0009\\image.png",
+  "layout": "chart_heavy",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

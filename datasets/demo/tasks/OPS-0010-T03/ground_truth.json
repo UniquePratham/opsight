@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0010-T03",
+  "scenario_id": "OPS-0010",
+  "correct_answer": "H-494",
+  "canonical_answer": "h-494",
+  "calculation_trace": [
+    "Read Pressure for all 4 equipment items.",
+    "Maximum is 8.5 bar on H-494."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

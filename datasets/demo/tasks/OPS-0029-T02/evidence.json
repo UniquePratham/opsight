@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0029-T02",
+  "scenario_id": "OPS-0029",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.741663,
+        0.213889,
+        0.7901,
+        0.231944
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "panel-alarms",
+      "bbox_normalized": [
+        0.669788,
+        0.155556,
+        0.990613,
+        0.489019
+      ],
+      "description": "Alarm panel"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "panel-alarms"
+  ]
+}

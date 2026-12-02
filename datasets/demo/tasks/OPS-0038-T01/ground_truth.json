@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0038-T01",
+  "scenario_id": "OPS-0038",
+  "correct_answer": "H-459",
+  "canonical_answer": "h-459",
+  "calculation_trace": [
+    "Warning band is 8.7 to below 10.3 bar.",
+    "H-459 reads 9.8, inside that band."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "validated": false,
+  "validation_notes": []
+}

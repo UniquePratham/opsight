@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0011-T03",
+  "scenario_id": "OPS-0011",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.188889,
+        0.485,
+        0.231944,
+        0.499444
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-H-199-line",
+      "bbox_normalized": [
+        0.141667,
+        0.223333,
+        0.291102,
+        0.236667
+      ],
+      "description": "H-199 production line"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-H-199-line"
+  ]
+}

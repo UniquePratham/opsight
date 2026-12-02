@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0006-T02",
+  "scenario_id": "OPS-0006",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+  "options": [
+    "V-490",
+    "B-231",
+    "C-480",
+    "M-470"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0006\\image.png",
+  "layout": "sidebar",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

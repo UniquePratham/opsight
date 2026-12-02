@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0019-T01",
+  "scenario_id": "OPS-0019",
+  "correct_answer": "T-368",
+  "canonical_answer": "t-368",
+  "calculation_trace": [
+    "Schematic order is B-310 -> M-117 -> T-368 -> H-263 -> V-491; position 3 is T-368."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0030-T02",
+  "scenario_id": "OPS-0030",
+  "correct_answer": "B-261",
+  "canonical_answer": "b-261",
+  "calculation_trace": [
+    "Warning band is 72.6 to below 86.6 \u00b0C.",
+    "B-261 reads 73.8, inside that band."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "validated": false,
+  "validation_notes": []
+}

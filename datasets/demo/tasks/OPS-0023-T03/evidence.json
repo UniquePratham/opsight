@@ -1,0 +1,74 @@
+{
+  "task_id": "OPS-0023-T03",
+  "scenario_id": "OPS-0023",
+  "evidence_regions": [
+    {
+      "element_id": "equip-V-148-vibration",
+      "bbox_normalized": [
+        0.219857,
+        0.258889,
+        0.252007,
+        0.276667
+      ],
+      "description": "V-148 vibration reading"
+    },
+    {
+      "element_id": "equip-P-324-vibration",
+      "bbox_normalized": [
+        0.390831,
+        0.258889,
+        0.422982,
+        0.276667
+      ],
+      "description": "P-324 vibration reading"
+    },
+    {
+      "element_id": "equip-H-107-vibration",
+      "bbox_normalized": [
+        0.561806,
+        0.258889,
+        0.593956,
+        0.276667
+      ],
+      "description": "H-107 vibration reading"
+    },
+    {
+      "element_id": "equip-F-103-vibration",
+      "bbox_normalized": [
+        0.73278,
+        0.258889,
+        0.764931,
+        0.276667
+      ],
+      "description": "F-103 vibration reading"
+    },
+    {
+      "element_id": "equip-C-487-vibration",
+      "bbox_normalized": [
+        0.903743,
+        0.258889,
+        0.935894,
+        0.276667
+      ],
+      "description": "C-487 vibration reading"
+    },
+    {
+      "element_id": "equip-M-488-vibration",
+      "bbox_normalized": [
+        0.219857,
+        0.418889,
+        0.252007,
+        0.436667
+      ],
+      "description": "M-488 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "equip-V-148-vibration",
+    "equip-P-324-vibration",
+    "equip-H-107-vibration",
+    "equip-F-103-vibration",
+    "equip-C-487-vibration",
+    "equip-M-488-vibration"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0014-T02",
+  "scenario_id": "OPS-0014",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "question": "Which equipment is above its warning pressure threshold but below its critical threshold?",
+  "options": [
+    "T-197",
+    "V-308",
+    "B-428",
+    "M-329"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0014\\image.png",
+  "layout": "chart_heavy",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

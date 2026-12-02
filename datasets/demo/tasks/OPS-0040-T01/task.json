@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0040-T01",
+  "scenario_id": "OPS-0040",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 2 in the process schematic, counting from the left?",
+  "options": [
+    "M-173",
+    "T-318",
+    "B-140",
+    "F-218"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0040\\image.png",
+  "layout": "sidebar",
+  "theme": "light",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0021-T02",
+  "scenario_id": "OPS-0021",
+  "correct_answer": "F-196",
+  "canonical_answer": "f-196",
+  "calculation_trace": [
+    "Schematic order is T-305 -> V-143 -> P-328 -> F-196 -> H-388 -> B-377; position 4 is F-196."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

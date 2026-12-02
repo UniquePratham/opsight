@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0022-T02",
+  "scenario_id": "OPS-0022",
+  "correct_answer": "P-329",
+  "canonical_answer": "p-329",
+  "calculation_trace": [
+    "Schematic order is M-118 -> C-316 -> P-329 -> F-423.",
+    "F-423 is at position 4; the node before it is P-329."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

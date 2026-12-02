@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0001-T02",
+  "scenario_id": "OPS-0001",
+  "correct_answer": "P-127",
+  "canonical_answer": "p-127",
+  "calculation_trace": [
+    "Schematic order is V-278 -> P-127 -> F-453 -> H-451 -> B-425.",
+    "F-453 is at position 3; the node before it is P-127."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

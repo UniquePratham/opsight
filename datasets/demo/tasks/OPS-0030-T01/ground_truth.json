@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0030-T01",
+  "scenario_id": "OPS-0030",
+  "correct_answer": "35.2",
+  "canonical_answer": "35.2",
+  "calculation_trace": [
+    "Alarm panel lists C-214 at CRITICAL severity.",
+    "Equipment panel shows C-214 temperature 35.2 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

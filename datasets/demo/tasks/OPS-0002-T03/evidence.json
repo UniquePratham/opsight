@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0002-T03",
+  "scenario_id": "OPS-0002",
+  "evidence_regions": [
+    {
+      "element_id": "chart-multi-vibration",
+      "bbox_normalized": [
+        0.677285,
+        0.163333,
+        0.984365,
+        0.344097
+      ],
+      "description": "vibration history chart"
+    }
+  ],
+  "required_elements": [
+    "chart-multi-vibration"
+  ]
+}

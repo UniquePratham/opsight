@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0033-T03",
+  "scenario_id": "OPS-0033",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "F-213",
+    "B-496",
+    "P-265",
+    "T-341"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0033\\image.png",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

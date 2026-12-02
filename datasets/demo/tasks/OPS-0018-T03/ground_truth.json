@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0018-T03",
+  "scenario_id": "OPS-0018",
+  "correct_answer": "B-276",
+  "canonical_answer": "b-276",
+  "calculation_trace": [
+    "Warning band is 8.8 to below 10.6 bar.",
+    "B-276 reads 10.3, inside that band."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "validated": false,
+  "validation_notes": []
+}

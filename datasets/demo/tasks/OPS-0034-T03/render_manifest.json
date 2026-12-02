@@ -1,0 +1,2215 @@
+{
+  "scenario_id": "OPS-0034",
+  "layout": "alarm_focused",
+  "theme": "light",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "elements": [
+    {
+      "element_id": "header",
+      "text": "OPSIGHT Riverside Processing Plant Packaging Line 2026-11-24 08:45:00 LIVE",
+      "bbox_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        0.051111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "facility",
+      "text": "Riverside Processing Plant Packaging Line",
+      "bbox_normalized": [
+        0.082617,
+        0.015556,
+        0.246549,
+        0.034444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "area",
+      "text": "Packaging Line",
+      "bbox_normalized": [
+        0.196398,
+        0.017778,
+        0.246549,
+        0.034444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "timestamp",
+      "text": "2026-11-24 08:45:00",
+      "bbox_normalized": [
+        0.875998,
+        0.017778,
+        0.955805,
+        0.032222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-strip",
+      "text": "EQUIPMENT 5 CRITICAL 2 WARNING 3 NORMAL 0 AVG EFFICIENCY 85.0%",
+      "bbox_normalized": [
+        0.0,
+        0.051111,
+        1.0,
+        0.111111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-equipment-count",
+      "text": "5",
+      "bbox_normalized": [
+        0.009722,
+        0.077778,
+        0.189714,
+        0.101111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-critical-count",
+      "text": "2",
+      "bbox_normalized": [
+        0.209852,
+        0.077778,
+        0.389855,
+        0.101111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-warning-count",
+      "text": "3",
+      "bbox_normalized": [
+        0.409993,
+        0.077778,
+        0.589996,
+        0.101111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-normal-count",
+      "text": "0",
+      "bbox_normalized": [
+        0.610135,
+        0.077778,
+        0.790137,
+        0.101111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-avg-efficiency",
+      "text": "85.0%",
+      "bbox_normalized": [
+        0.810276,
+        0.077778,
+        0.990278,
+        0.101111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-alarms",
+      "text": "ALARM QUEUE SEVERITY EQUIPMENT MESSAGE TIME CRITICAL M-184 Vibration exceeded critical threshold 08:45 CRITICAL T-161 Vibration exceeded critical threshold 08:45 WARNING C-355 Power draw exceeded warning threshold 08:45 WARNING H-105 Motor current exceeded warning threshold 08:45 WARNING V-107 Pressure exceeded warning threshold 08:45",
+      "bbox_normalized": [
+        0.008333,
+        0.124444,
+        0.622222,
+        0.331111
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0",
+      "text": "CRITICAL M-184 Vibration exceeded critical threshold 08:45",
+      "bbox_normalized": [
+        0.017361,
+        0.183889,
+        0.613194,
+        0.210556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0-equipment",
+      "text": "M-184",
+      "bbox_normalized": [
+        0.10982,
+        0.183889,
+        0.214648,
+        0.210556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0-message",
+      "text": "Vibration exceeded critical threshold",
+      "bbox_normalized": [
+        0.214648,
+        0.183889,
+        0.554362,
+        0.210556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1",
+      "text": "CRITICAL T-161 Vibration exceeded critical threshold 08:45",
+      "bbox_normalized": [
+        0.017361,
+        0.210556,
+        0.613194,
+        0.237222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1-equipment",
+      "text": "T-161",
+      "bbox_normalized": [
+        0.10982,
+        0.210556,
+        0.214648,
+        0.237222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1-message",
+      "text": "Vibration exceeded critical threshold",
+      "bbox_normalized": [
+        0.214648,
+        0.210556,
+        0.554362,
+        0.237222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2",
+      "text": "WARNING C-355 Power draw exceeded warning threshold 08:45",
+      "bbox_normalized": [
+        0.017361,
+        0.237222,
+        0.613194,
+        0.263889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2-equipment",
+      "text": "C-355",
+      "bbox_normalized": [
+        0.10982,
+        0.237222,
+        0.214648,
+        0.263889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2-message",
+      "text": "Power draw exceeded warning threshold",
+      "bbox_normalized": [
+        0.214648,
+        0.237222,
+        0.554362,
+        0.263889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-3",
+      "text": "WARNING H-105 Motor current exceeded warning threshold 08:45",
+      "bbox_normalized": [
+        0.017361,
+        0.263889,
+        0.613194,
+        0.290556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-3-equipment",
+      "text": "H-105",
+      "bbox_normalized": [
+        0.10982,
+        0.263889,
+        0.214648,
+        0.290556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-3-message",
+      "text": "Motor current exceeded warning threshold",
+      "bbox_normalized": [
+        0.214648,
+        0.263889,
+        0.554362,
+        0.290556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-4",
+      "text": "WARNING V-107 Pressure exceeded warning threshold 08:45",
+      "bbox_normalized": [
+        0.017361,
+        0.290556,
+        0.613194,
+        0.316667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-4-equipment",
+      "text": "V-107",
+      "bbox_normalized": [
+        0.10982,
+        0.290556,
+        0.214648,
+        0.316667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-4-message",
+      "text": "Pressure exceeded warning threshold",
+      "bbox_normalized": [
+        0.214648,
+        0.290556,
+        0.554362,
+        0.316667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-equipment",
+      "text": "EQUIPMENT READINGS T-161 CRITICAL Storage Tank LINE D TEMPERATURE 35.4\u00b0C PRESSURE 10.2bar VIBRATION 7.3mm/s CURRENT 14.1A POWER 5.4kW C-355 WARNING Cooling Unit LINE A TEMPERATURE 40.6\u00b0C PRESSURE 5.6bar VIBRATION 1.8mm/s CURRENT 30.8A POWER 46.7kW V-107 WARNING Compressor LINE C TEMPERATURE 65.9\u00b0C PRESSURE 9.5bar VIBRATION 2.3mm/s CURRENT 50.4A POWER 36.2kW M-184 CRITICAL Main Motor LINE D TEMPERATURE 73.1\u00b0C PRESSURE 4.8bar VIBRATION 7.6mm/s CURRENT 57.0A POWER 32.3kW H-105 WARNING Heat Exchanger LINE A TEMPERATURE 72.1\u00b0C PRESSURE 7.2bar VIBRATION 2.1mm/s CURRENT 61.4A POWER 41.4kW",
+      "bbox_normalized": [
+        0.008333,
+        0.344444,
+        0.622222,
+        0.521111
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-card",
+      "text": "T-161 CRITICAL Storage Tank LINE D TEMPERATURE 35.4\u00b0C PRESSURE 10.2bar VIBRATION 7.3mm/s CURRENT 14.1A POWER 5.4kW",
+      "bbox_normalized": [
+        0.017361,
+        0.383333,
+        0.133192,
+        0.506667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-id",
+      "text": "T-161",
+      "bbox_normalized": [
+        0.022917,
+        0.39,
+        0.044705,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.093273,
+        0.39,
+        0.127637,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-type",
+      "text": "Storage Tank",
+      "bbox_normalized": [
+        0.022917,
+        0.407778,
+        0.127637,
+        0.421111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-line",
+      "text": "LINE D",
+      "bbox_normalized": [
+        0.022917,
+        0.421111,
+        0.127637,
+        0.433333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-temperature",
+      "text": "35.4\u00b0C",
+      "bbox_normalized": [
+        0.022917,
+        0.451111,
+        0.055046,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-pressure",
+      "text": "10.2bar",
+      "bbox_normalized": [
+        0.059212,
+        0.451111,
+        0.091341,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-vibration",
+      "text": "7.3mm/s",
+      "bbox_normalized": [
+        0.095508,
+        0.451111,
+        0.127637,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-current",
+      "text": "14.1A",
+      "bbox_normalized": [
+        0.022917,
+        0.483333,
+        0.073188,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-T-161-power",
+      "text": "5.4kW",
+      "bbox_normalized": [
+        0.077355,
+        0.483333,
+        0.127637,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-card",
+      "text": "C-355 WARNING Cooling Unit LINE A TEMPERATURE 40.6\u00b0C PRESSURE 5.6bar VIBRATION 1.8mm/s CURRENT 30.8A POWER 46.7kW",
+      "bbox_normalized": [
+        0.137359,
+        0.383333,
+        0.25319,
+        0.506667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-id",
+      "text": "C-355",
+      "bbox_normalized": [
+        0.142914,
+        0.39,
+        0.164996,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.210362,
+        0.39,
+        0.247635,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-type",
+      "text": "Cooling Unit",
+      "bbox_normalized": [
+        0.142914,
+        0.407778,
+        0.247635,
+        0.421111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-line",
+      "text": "LINE A",
+      "bbox_normalized": [
+        0.142914,
+        0.421111,
+        0.247635,
+        0.433333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-temperature",
+      "text": "40.6\u00b0C",
+      "bbox_normalized": [
+        0.142914,
+        0.451111,
+        0.175043,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-pressure",
+      "text": "5.6bar",
+      "bbox_normalized": [
+        0.17921,
+        0.451111,
+        0.211339,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-vibration",
+      "text": "1.8mm/s",
+      "bbox_normalized": [
+        0.215506,
+        0.451111,
+        0.247635,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-current",
+      "text": "30.8A",
+      "bbox_normalized": [
+        0.142914,
+        0.483333,
+        0.193186,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-355-power",
+      "text": "46.7kW",
+      "bbox_normalized": [
+        0.197352,
+        0.483333,
+        0.247635,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-card",
+      "text": "V-107 WARNING Compressor LINE C TEMPERATURE 65.9\u00b0C PRESSURE 9.5bar VIBRATION 2.3mm/s CURRENT 50.4A POWER 36.2kW",
+      "bbox_normalized": [
+        0.257357,
+        0.383333,
+        0.373188,
+        0.506667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-id",
+      "text": "V-107",
+      "bbox_normalized": [
+        0.262912,
+        0.39,
+        0.285319,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.33036,
+        0.39,
+        0.367632,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-type",
+      "text": "Compressor",
+      "bbox_normalized": [
+        0.262912,
+        0.407778,
+        0.367632,
+        0.421111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-line",
+      "text": "LINE C",
+      "bbox_normalized": [
+        0.262912,
+        0.421111,
+        0.367632,
+        0.433333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-temperature",
+      "text": "65.9\u00b0C",
+      "bbox_normalized": [
+        0.262912,
+        0.451111,
+        0.295041,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-pressure",
+      "text": "9.5bar",
+      "bbox_normalized": [
+        0.299208,
+        0.451111,
+        0.331337,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-vibration",
+      "text": "2.3mm/s",
+      "bbox_normalized": [
+        0.335503,
+        0.451111,
+        0.367632,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-current",
+      "text": "50.4A",
+      "bbox_normalized": [
+        0.262912,
+        0.483333,
+        0.313184,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-107-power",
+      "text": "36.2kW",
+      "bbox_normalized": [
+        0.31735,
+        0.483333,
+        0.367632,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-card",
+      "text": "M-184 CRITICAL Main Motor LINE D TEMPERATURE 73.1\u00b0C PRESSURE 4.8bar VIBRATION 7.6mm/s CURRENT 57.0A POWER 32.3kW",
+      "bbox_normalized": [
+        0.377355,
+        0.383333,
+        0.493186,
+        0.506667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-id",
+      "text": "M-184",
+      "bbox_normalized": [
+        0.38291,
+        0.39,
+        0.407541,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.453266,
+        0.39,
+        0.48763,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-type",
+      "text": "Main Motor",
+      "bbox_normalized": [
+        0.38291,
+        0.407778,
+        0.48763,
+        0.421111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-line",
+      "text": "LINE D",
+      "bbox_normalized": [
+        0.38291,
+        0.421111,
+        0.48763,
+        0.433333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-temperature",
+      "text": "73.1\u00b0C",
+      "bbox_normalized": [
+        0.38291,
+        0.451111,
+        0.415039,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-pressure",
+      "text": "4.8bar",
+      "bbox_normalized": [
+        0.419206,
+        0.451111,
+        0.451335,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-vibration",
+      "text": "7.6mm/s",
+      "bbox_normalized": [
+        0.455501,
+        0.451111,
+        0.48763,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-current",
+      "text": "57.0A",
+      "bbox_normalized": [
+        0.38291,
+        0.483333,
+        0.433181,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-184-power",
+      "text": "32.3kW",
+      "bbox_normalized": [
+        0.437348,
+        0.483333,
+        0.48763,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-card",
+      "text": "H-105 WARNING Heat Exchanger LINE A TEMPERATURE 72.1\u00b0C PRESSURE 7.2bar VIBRATION 2.1mm/s CURRENT 61.4A POWER 41.4kW",
+      "bbox_normalized": [
+        0.497352,
+        0.383333,
+        0.613194,
+        0.506667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-id",
+      "text": "H-105",
+      "bbox_normalized": [
+        0.502908,
+        0.39,
+        0.526074,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.570367,
+        0.39,
+        0.607639,
+        0.406667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-type",
+      "text": "Heat Exchanger",
+      "bbox_normalized": [
+        0.502908,
+        0.407778,
+        0.607639,
+        0.421111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-line",
+      "text": "LINE A",
+      "bbox_normalized": [
+        0.502908,
+        0.421111,
+        0.607639,
+        0.433333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-temperature",
+      "text": "72.1\u00b0C",
+      "bbox_normalized": [
+        0.502908,
+        0.451111,
+        0.535037,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-pressure",
+      "text": "7.2bar",
+      "bbox_normalized": [
+        0.539204,
+        0.451111,
+        0.571343,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-vibration",
+      "text": "2.1mm/s",
+      "bbox_normalized": [
+        0.57551,
+        0.451111,
+        0.607639,
+        0.466667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-current",
+      "text": "61.4A",
+      "bbox_normalized": [
+        0.502908,
+        0.483333,
+        0.55319,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-105-power",
+      "text": "41.4kW",
+      "bbox_normalized": [
+        0.557357,
+        0.483333,
+        0.607639,
+        0.498889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-charts",
+      "text": "TEMPERATURE HISTORY Temperature history (\u00b0C) 40 60 T-161 C-355 V-107 M-184 H-105",
+      "bbox_normalized": [
+        0.008333,
+        0.534444,
+        0.622222,
+        0.753281
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "chart-multi-temperature",
+      "text": "Temperature history (\u00b0C)4060T-161C-355V-107M-184H-105",
+      "bbox_normalized": [
+        0.017361,
+        0.573333,
+        0.613194,
+        0.738837
+      ],
+      "visible": true,
+      "kind": "chart",
+      "chart_series": [
+        {
+          "label": "T-161",
+          "points": [
+            [
+              44.0,
+              109.69
+            ],
+            [
+              117.45,
+              110.08
+            ],
+            [
+              190.91,
+              111.45
+            ],
+            [
+              264.36,
+              110.47
+            ],
+            [
+              337.82,
+              109.49
+            ],
+            [
+              411.27,
+              110.47
+            ],
+            [
+              484.73,
+              109.1
+            ],
+            [
+              558.18,
+              107.14
+            ],
+            [
+              631.64,
+              104.98
+            ],
+            [
+              705.09,
+              107.72
+            ],
+            [
+              778.55,
+              108.71
+            ],
+            [
+              852.0,
+              109.88
+            ]
+          ]
+        },
+        {
+          "label": "C-355",
+          "points": [
+            [
+              44.0,
+              118.13
+            ],
+            [
+              117.45,
+              115.97
+            ],
+            [
+              190.91,
+              113.42
+            ],
+            [
+              264.36,
+              112.04
+            ],
+            [
+              337.82,
+              110.67
+            ],
+            [
+              411.27,
+              108.51
+            ],
+            [
+              484.73,
+              107.33
+            ],
+            [
+              558.18,
+              105.96
+            ],
+            [
+              631.64,
+              104.39
+            ],
+            [
+              705.09,
+              103.01
+            ],
+            [
+              778.55,
+              100.85
+            ],
+            [
+              852.0,
+              99.67
+            ]
+          ]
+        },
+        {
+          "label": "V-107",
+          "points": [
+            [
+              44.0,
+              82.99
+            ],
+            [
+              117.45,
+              80.04
+            ],
+            [
+              190.91,
+              76.9
+            ],
+            [
+              264.36,
+              74.94
+            ],
+            [
+              337.82,
+              72.98
+            ],
+            [
+              411.27,
+              69.44
+            ],
+            [
+              484.73,
+              66.3
+            ],
+            [
+              558.18,
+              63.94
+            ],
+            [
+              631.64,
+              59.82
+            ],
+            [
+              705.09,
+              55.9
+            ],
+            [
+              778.55,
+              53.54
+            ],
+            [
+              852.0,
+              50.01
+            ]
+          ]
+        },
+        {
+          "label": "M-184",
+          "points": [
+            [
+              44.0,
+              46.28
+            ],
+            [
+              117.45,
+              47.26
+            ],
+            [
+              190.91,
+              47.06
+            ],
+            [
+              264.36,
+              41.96
+            ],
+            [
+              337.82,
+              39.99
+            ],
+            [
+              411.27,
+              37.25
+            ],
+            [
+              484.73,
+              38.42
+            ],
+            [
+              558.18,
+              40.19
+            ],
+            [
+              631.64,
+              40.78
+            ],
+            [
+              705.09,
+              38.03
+            ],
+            [
+              778.55,
+              37.83
+            ],
+            [
+              852.0,
+              35.87
+            ]
+          ]
+        },
+        {
+          "label": "H-105",
+          "points": [
+            [
+              44.0,
+              43.92
+            ],
+            [
+              117.45,
+              44.71
+            ],
+            [
+              190.91,
+              42.15
+            ],
+            [
+              264.36,
+              40.58
+            ],
+            [
+              337.82,
+              37.64
+            ],
+            [
+              411.27,
+              38.23
+            ],
+            [
+              484.73,
+              41.17
+            ],
+            [
+              558.18,
+              41.17
+            ],
+            [
+              631.64,
+              39.4
+            ],
+            [
+              705.09,
+              37.44
+            ],
+            [
+              778.55,
+              39.6
+            ],
+            [
+              852.0,
+              37.83
+            ]
+          ]
+        }
+      ],
+      "chart_axis": {
+        "y_min": 26.172,
+        "y_max": 78.128,
+        "plot_top": 26.0,
+        "plot_height": 102.0,
+        "ticks": [
+          [
+            40.0,
+            104.35
+          ],
+          [
+            60.0,
+            65.09
+          ]
+        ]
+      },
+      "chart_kind": "line"
+    },
+    {
+      "element_id": "panel-status-board",
+      "text": "STATUS BOARD T-161 35.4\u00b0C CRITICAL C-355 40.6\u00b0C WARNING V-107 65.9\u00b0C WARNING M-184 73.1\u00b0C CRITICAL H-105 72.1\u00b0C WARNING",
+      "bbox_normalized": [
+        0.630556,
+        0.124444,
+        0.991667,
+        0.327778
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-T-161",
+      "text": "T-161 35.4\u00b0C CRITICAL",
+      "bbox_normalized": [
+        0.639583,
+        0.163333,
+        0.809028,
+        0.208889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-T-161-id",
+      "text": "T-161",
+      "bbox_normalized": [
+        0.645139,
+        0.17,
+        0.759147,
+        0.185556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-T-161-temperature",
+      "text": "35.4\u00b0C",
+      "bbox_normalized": [
+        0.645139,
+        0.187778,
+        0.759147,
+        0.202222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-T-161-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.763314,
+        0.176111,
+        0.803472,
+        0.196111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-C-355",
+      "text": "C-355 40.6\u00b0C WARNING",
+      "bbox_normalized": [
+        0.813194,
+        0.163333,
+        0.982639,
+        0.208889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-C-355-id",
+      "text": "C-355",
+      "bbox_normalized": [
+        0.81875,
+        0.17,
+        0.929438,
+        0.185556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-C-355-temperature",
+      "text": "40.6\u00b0C",
+      "bbox_normalized": [
+        0.81875,
+        0.187778,
+        0.929438,
+        0.202222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-C-355-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.933605,
+        0.176111,
+        0.977083,
+        0.196111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-V-107",
+      "text": "V-107 65.9\u00b0C WARNING",
+      "bbox_normalized": [
+        0.639583,
+        0.215556,
+        0.809028,
+        0.261111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-V-107-id",
+      "text": "V-107",
+      "bbox_normalized": [
+        0.645139,
+        0.222222,
+        0.755827,
+        0.237778
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-V-107-temperature",
+      "text": "65.9\u00b0C",
+      "bbox_normalized": [
+        0.645139,
+        0.24,
+        0.755827,
+        0.254444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-V-107-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.759993,
+        0.228333,
+        0.803472,
+        0.248333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-M-184",
+      "text": "M-184 73.1\u00b0C CRITICAL",
+      "bbox_normalized": [
+        0.813194,
+        0.215556,
+        0.982639,
+        0.261111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-M-184-id",
+      "text": "M-184",
+      "bbox_normalized": [
+        0.81875,
+        0.222222,
+        0.932758,
+        0.237778
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-M-184-temperature",
+      "text": "73.1\u00b0C",
+      "bbox_normalized": [
+        0.81875,
+        0.24,
+        0.932758,
+        0.254444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-M-184-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.936925,
+        0.228333,
+        0.977083,
+        0.248333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-H-105",
+      "text": "H-105 72.1\u00b0C WARNING",
+      "bbox_normalized": [
+        0.639583,
+        0.267778,
+        0.809028,
+        0.313333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-H-105-id",
+      "text": "H-105",
+      "bbox_normalized": [
+        0.645139,
+        0.274444,
+        0.755827,
+        0.29
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-H-105-temperature",
+      "text": "72.1\u00b0C",
+      "bbox_normalized": [
+        0.645139,
+        0.292222,
+        0.755827,
+        0.306667
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "board-H-105-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.759993,
+        0.280556,
+        0.803472,
+        0.300556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-maintenance",
+      "text": "MAINTENANCE QUEUE H-105 Bearing inspection overdue in 18d T-161 Bearing inspection overdue in 17d V-107 Alignment check recommended in 15d",
+      "bbox_normalized": [
+        0.630556,
+        0.341111,
+        0.991667,
+        0.488889
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-0",
+      "text": "H-105 Bearing inspection overdue in 18d",
+      "bbox_normalized": [
+        0.639583,
+        0.38,
+        0.982639,
+        0.407778
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-0-equipment",
+      "text": "H-105",
+      "bbox_normalized": [
+        0.645833,
+        0.386667,
+        0.688889,
+        0.401111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-0-note",
+      "text": "Bearing inspection overdue",
+      "bbox_normalized": [
+        0.694444,
+        0.385556,
+        0.941667,
+        0.402222
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-1",
+      "text": "T-161 Bearing inspection overdue in 17d",
+      "bbox_normalized": [
+        0.639583,
+        0.413333,
+        0.982639,
+        0.441111
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-1-equipment",
+      "text": "T-161",
+      "bbox_normalized": [
+        0.645833,
+        0.42,
+        0.688889,
+        0.434444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-1-note",
+      "text": "Bearing inspection overdue",
+      "bbox_normalized": [
+        0.694444,
+        0.418889,
+        0.941667,
+        0.435556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-2",
+      "text": "V-107 Alignment check recommended in 15d",
+      "bbox_normalized": [
+        0.639583,
+        0.446667,
+        0.982639,
+        0.474444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-2-equipment",
+      "text": "V-107",
+      "bbox_normalized": [
+        0.645833,
+        0.453333,
+        0.688889,
+        0.467778
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "maintenance-2-note",
+      "text": "Alignment check recommended",
+      "bbox_normalized": [
+        0.694444,
+        0.452222,
+        0.941667,
+        0.468889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-schematic",
+      "text": "PROCESS SCHEMATIC T-161 Storage T\u2026 C-355 Cooling U\u2026 V-107 Compressor M-184 Main Motor H-105 Heat Exch\u2026",
+      "bbox_normalized": [
+        0.630556,
+        0.502222,
+        0.991667,
+        0.611788
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic",
+      "text": "T-161Storage T\u2026C-355Cooling U\u2026V-107CompressorM-184Main MotorH-105Heat Exch\u2026",
+      "bbox_normalized": [
+        0.639583,
+        0.541111,
+        0.982639,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-T-161",
+      "text": "T-161Storage T\u2026",
+      "bbox_normalized": [
+        0.639586,
+        0.541111,
+        0.687415,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-C-355",
+      "text": "C-355Cooling U\u2026",
+      "bbox_normalized": [
+        0.713392,
+        0.541111,
+        0.76122,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-V-107",
+      "text": "V-107Compressor",
+      "bbox_normalized": [
+        0.787197,
+        0.541111,
+        0.835025,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-M-184",
+      "text": "M-184Main Motor",
+      "bbox_normalized": [
+        0.861002,
+        0.541111,
+        0.908831,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-H-105",
+      "text": "H-105Heat Exch\u2026",
+      "bbox_normalized": [
+        0.934808,
+        0.541111,
+        0.982636,
+        0.597344
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-thresholds",
+      "text": "ALARM THRESHOLDS warn / crit Temperature 75.6 85.3 \u00b0C Pressure 8.8 10.5 bar Vibration 4.8 6.4 mm/s Current 59.7 66.0 A Power 41.0 47.0 kW",
+      "bbox_normalized": [
+        0.630556,
+        0.625122,
+        0.991667,
+        0.753281
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-temperature-warning",
+      "text": "75.6",
+      "bbox_normalized": [
+        0.753277,
+        0.659566,
+        0.769,
+        0.671788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-temperature-critical",
+      "text": "85.3",
+      "bbox_normalized": [
+        0.772472,
+        0.659566,
+        0.788194,
+        0.671788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-pressure-warning",
+      "text": "8.8",
+      "bbox_normalized": [
+        0.934288,
+        0.659566,
+        0.946083,
+        0.671788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-pressure-critical",
+      "text": "10.5",
+      "bbox_normalized": [
+        0.949555,
+        0.659566,
+        0.965278,
+        0.671788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-vibration-warning",
+      "text": "4.8",
+      "bbox_normalized": [
+        0.760547,
+        0.679566,
+        0.772342,
+        0.691788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-vibration-critical",
+      "text": "6.4",
+      "bbox_normalized": [
+        0.775814,
+        0.679566,
+        0.787609,
+        0.691788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-current-warning",
+      "text": "59.7",
+      "bbox_normalized": [
+        0.93036,
+        0.679566,
+        0.946083,
+        0.691788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-current-critical",
+      "text": "66.0",
+      "bbox_normalized": [
+        0.949555,
+        0.679566,
+        0.965278,
+        0.691788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-power-warning",
+      "text": "41.0",
+      "bbox_normalized": [
+        0.753277,
+        0.699566,
+        0.769,
+        0.711788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-power-critical",
+      "text": "47.0",
+      "bbox_normalized": [
+        0.772472,
+        0.699566,
+        0.788194,
+        0.711788
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    }
+  ],
+  "image_sha256": "040a40ec00b860776ab144ef69cfe4112196a9e29d5f20347d21681b00315803",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0034\\image.png",
+  "renderer_version": "1.0.0"
+}

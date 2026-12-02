@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0015-T03",
+  "scenario_id": "OPS-0015",
+  "correct_answer": "36.1",
+  "canonical_answer": "36.1",
+  "calculation_trace": [
+    "Alarm panel lists C-351 at CRITICAL severity.",
+    "Equipment panel shows C-351 temperature 36.1 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

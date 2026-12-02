@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0038-T03",
+  "scenario_id": "OPS-0038",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.733333,
+        0.171111,
+        0.776389,
+        0.185556
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-C-317-line",
+      "bbox_normalized": [
+        0.345486,
+        0.21,
+        0.484201,
+        0.223333
+      ],
+      "description": "C-317 production line"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-C-317-line"
+  ]
+}

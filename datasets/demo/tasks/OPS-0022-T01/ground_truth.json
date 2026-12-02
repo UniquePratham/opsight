@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0022-T01",
+  "scenario_id": "OPS-0022",
+  "correct_answer": "P-329",
+  "canonical_answer": "p-329",
+  "calculation_trace": [
+    "Read Pressure for all 4 equipment items.",
+    "Maximum is 6.7 bar on P-329."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

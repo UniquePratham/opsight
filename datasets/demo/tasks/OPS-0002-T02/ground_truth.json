@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0002-T02",
+  "scenario_id": "OPS-0002",
+  "correct_answer": "1.9",
+  "canonical_answer": "1.9",
+  "calculation_trace": [
+    "M-122 Vibration reads 1.9 mm/s."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

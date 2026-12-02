@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0037-T03",
+  "scenario_id": "OPS-0037",
+  "evidence_regions": [
+    {
+      "element_id": "equip-B-115-status",
+      "bbox_normalized": [
+        0.948447,
+        0.581111,
+        0.979375,
+        0.597778
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.60916,
+        0.822222,
+        0.9925,
+        0.902222
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-B-115-status",
+    "panel-thresholds"
+  ]
+}

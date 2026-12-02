@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0019-T03",
+  "scenario_id": "OPS-0019",
+  "correct_answer": "H-263",
+  "canonical_answer": "h-263",
+  "calculation_trace": [
+    "Read Pressure for all 5 equipment items.",
+    "Maximum is 7.4 bar on H-263."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

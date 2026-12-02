@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0014-T03",
+  "scenario_id": "OPS-0014",
+  "correct_answer": "P-154",
+  "canonical_answer": "p-154",
+  "calculation_trace": [
+    "Schematic order is T-197 -> M-329 -> C-267 -> F-171 -> V-308 -> P-154 -> B-428.",
+    "B-428 is at position 7; the node before it is P-154."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

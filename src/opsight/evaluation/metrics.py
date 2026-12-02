@@ -1,0 +1,180 @@
+"""Metrics with explicit sample counts and Wilson confidence intervals.
+
+Every metric reports ``n`` alongside its value.  A metric computed from three tasks is
+labelled as such rather than presented as a result, and no metric is computed from zero
+scorable predictions.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from ..schemas import Prediction, PredictionStatus, TaskPackage
+
+
+@dataclass(frozen=True)
+class Rate:
+    """A proportion with its sample size and Wilson score interval."""
+
+    successes: int
+    n: int
+    low: float | None = None
+    high: float | None = None
+
+    @property
+    def value(self) -> float | None:
+        return self.successes / self.n if self.n else None
+
+    def as_dict(self) -> dict:
+        return {
+            "value": self.value,
+            "successes": self.successes,
+            "n": self.n,
+            "ci_low": self.low,
+            "ci_high": self.high,
+        }
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
+    """Wilson score interval for a binomial proportion.
+
+    Chosen over the normal approximation because it stays inside [0, 1] and behaves
+    sensibly for small n, which is the common case in a hackathon-sized benchmark.
+    """
+    if n == 0:
+        return None, None
+    p = successes / n
+    denominator = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denominator
+    margin = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denominator
+    return max(0.0, centre - margin), min(1.0, centre + margin)
+
+
+def rate(successes: int, n: int) -> Rate:
+    low, high = wilson_interval(successes, n)
+    return Rate(successes=successes, n=n, low=low, high=high)
+
+
+@dataclass
+class ModelMetrics:
+    model: str
+    total_tasks: int = 0
+    scorable: int = 0
+    correct: int = 0
+    status_counts: dict[str, int] = field(default_factory=dict)
+    latencies_ms: list[float] = field(default_factory=list)
+    costs_usd: list[float] = field(default_factory=list)
+    by_family: dict[str, list[bool]] = field(default_factory=dict)
+    by_difficulty: dict[str, list[bool]] = field(default_factory=dict)
+    by_layout: dict[str, list[bool]] = field(default_factory=dict)
+    by_resolution: dict[str, list[bool]] = field(default_factory=dict)
+    by_complexity: dict[str, list[bool]] = field(default_factory=dict)
+    by_cross_panel: dict[str, list[bool]] = field(default_factory=dict)
+    confusion: dict[str, dict[str, int]] = field(default_factory=dict)
+
+    @property
+    def accuracy(self) -> Rate:
+        return rate(self.correct, self.scorable)
+
+    @property
+    def invalid_output_rate(self) -> Rate:
+        invalid = self.status_counts.get(PredictionStatus.UNPARSEABLE.value, 0)
+        return rate(invalid, self.total_tasks)
+
+    @property
+    def failure_rate(self) -> Rate:
+        failures = sum(
+            self.status_counts.get(status.value, 0)
+            for status in (PredictionStatus.TIMEOUT, PredictionStatus.PROVIDER_ERROR)
+        )
+        return rate(failures, self.total_tasks)
+
+    @property
+    def unsupported_rate(self) -> Rate:
+        return rate(self.status_counts.get(PredictionStatus.UNSUPPORTED.value, 0), self.total_tasks)
+
+    def latency_stats(self) -> dict:
+        if not self.latencies_ms:
+            return {"n": 0, "mean_ms": None, "median_ms": None, "p95_ms": None}
+        values = np.array(self.latencies_ms, dtype=float)
+        return {
+            "n": len(values),
+            "mean_ms": float(values.mean()),
+            "median_ms": float(np.median(values)),
+            "p95_ms": float(np.percentile(values, 95)),
+        }
+
+    def cost_stats(self) -> dict:
+        if not self.costs_usd:
+            return {"n": 0, "total_usd": None, "mean_usd": None}
+        values = np.array(self.costs_usd, dtype=float)
+        return {"n": len(values), "total_usd": float(values.sum()), "mean_usd": float(values.mean())}
+
+    def as_dict(self) -> dict:
+        return {
+            "model": self.model,
+            "total_tasks": self.total_tasks,
+            "scorable": self.scorable,
+            "correct": self.correct,
+            "accuracy": self.accuracy.as_dict(),
+            "status_counts": dict(self.status_counts),
+            "invalid_output_rate": self.invalid_output_rate.as_dict(),
+            "failure_rate": self.failure_rate.as_dict(),
+            "unsupported_rate": self.unsupported_rate.as_dict(),
+            "latency": self.latency_stats(),
+            "cost": self.cost_stats(),
+            "by_family": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_family.items())},
+            "by_difficulty": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_difficulty.items())},
+            "by_layout": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_layout.items())},
+            "by_resolution": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_resolution.items())},
+            "by_complexity": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_complexity.items())},
+            "by_cross_panel": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_cross_panel.items())},
+            "confusion": self.confusion,
+        }
+
+
+def compute_metrics(
+    model: str,
+    packages: list[TaskPackage],
+    predictions: list[Prediction],
+) -> ModelMetrics:
+    """Aggregate predictions into metrics, keyed by the task they belong to."""
+    by_task = {package.task.task_id: package for package in packages}
+    metrics = ModelMetrics(model=model, total_tasks=len(predictions))
+
+    for prediction in predictions:
+        package = by_task.get(prediction.task_id)
+        if package is None:
+            continue
+        status = prediction.status.value
+        metrics.status_counts[status] = metrics.status_counts.get(status, 0) + 1
+
+        if prediction.latency_ms is not None:
+            metrics.latencies_ms.append(prediction.latency_ms)
+        if prediction.cost_usd is not None:
+            metrics.costs_usd.append(prediction.cost_usd)
+
+        if prediction.status not in (PredictionStatus.CORRECT, PredictionStatus.INCORRECT):
+            continue
+
+        correct = prediction.status is PredictionStatus.CORRECT
+        metrics.scorable += 1
+        metrics.correct += int(correct)
+
+        task = package.task
+        metrics.by_family.setdefault(task.family.value, []).append(correct)
+        metrics.by_difficulty.setdefault(task.difficulty.value, []).append(correct)
+        metrics.by_layout.setdefault(task.layout.value, []).append(correct)
+        metrics.by_resolution.setdefault(task.resolution.label, []).append(correct)
+        metrics.by_complexity.setdefault(task.complexity.value, []).append(correct)
+        metrics.by_cross_panel.setdefault("cross_panel" if task.requires_cross_panel else "single_panel", []).append(correct)
+
+        expected = package.ground_truth.correct_answer
+        predicted = prediction.predicted_answer or ""
+        metrics.confusion.setdefault(expected, {})
+        metrics.confusion[expected][predicted] = metrics.confusion[expected].get(predicted, 0) + 1
+
+    return metrics

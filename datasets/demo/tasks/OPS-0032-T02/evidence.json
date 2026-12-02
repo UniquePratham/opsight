@@ -1,0 +1,107 @@
+{
+  "task_id": "OPS-0032-T02",
+  "scenario_id": "OPS-0032",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-vibration-warning",
+      "bbox_normalized": [
+        0.112903,
+        0.906944,
+        0.126172,
+        0.922222
+      ],
+      "description": "Warning vibration threshold"
+    },
+    {
+      "element_id": "threshold-vibration-critical",
+      "bbox_normalized": [
+        0.130078,
+        0.906944,
+        0.143347,
+        0.922222
+      ],
+      "description": "Critical vibration threshold"
+    },
+    {
+      "element_id": "equip-M-419-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.329167,
+        0.06571,
+        0.348611
+      ],
+      "description": "M-419 vibration reading"
+    },
+    {
+      "element_id": "equip-T-378-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.329167,
+        0.167444,
+        0.348611
+      ],
+      "description": "T-378 vibration reading"
+    },
+    {
+      "element_id": "equip-H-207-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.329167,
+        0.269177,
+        0.348611
+      ],
+      "description": "H-207 vibration reading"
+    },
+    {
+      "element_id": "equip-P-202-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.531944,
+        0.06571,
+        0.551389
+      ],
+      "description": "P-202 vibration reading"
+    },
+    {
+      "element_id": "equip-V-427-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.531944,
+        0.167444,
+        0.551389
+      ],
+      "description": "V-427 vibration reading"
+    },
+    {
+      "element_id": "equip-B-464-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.531944,
+        0.269177,
+        0.551389
+      ],
+      "description": "B-464 vibration reading"
+    },
+    {
+      "element_id": "equip-F-121-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.734722,
+        0.06571,
+        0.754167
+      ],
+      "description": "F-121 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-vibration-warning",
+    "threshold-vibration-critical",
+    "equip-M-419-vibration",
+    "equip-T-378-vibration",
+    "equip-H-207-vibration",
+    "equip-P-202-vibration",
+    "equip-V-427-vibration",
+    "equip-B-464-vibration",
+    "equip-F-121-vibration"
+  ]
+}

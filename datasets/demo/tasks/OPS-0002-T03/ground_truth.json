@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0002-T03",
+  "scenario_id": "OPS-0002",
+  "correct_answer": "M-122",
+  "canonical_answer": "m-122",
+  "calculation_trace": [
+    "M-122 falls by 1.0 mm/s across the chart."
+  ],
+  "difficulty": "medium",
+  "family": "chart_trend",
+  "template": "decreasing_series",
+  "validated": false,
+  "validation_notes": []
+}

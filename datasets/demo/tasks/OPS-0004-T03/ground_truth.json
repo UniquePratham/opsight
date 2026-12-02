@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0004-T03",
+  "scenario_id": "OPS-0004",
+  "correct_answer": "H-254",
+  "canonical_answer": "h-254",
+  "calculation_trace": [
+    "Compare first and last plotted point of each Pressure series.",
+    "H-254 rises by 0.2 bar, the largest increase."
+  ],
+  "difficulty": "hard",
+  "family": "chart_trend",
+  "template": "largest_trend",
+  "validated": false,
+  "validation_notes": []
+}

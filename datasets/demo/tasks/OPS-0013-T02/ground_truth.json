@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0013-T02",
+  "scenario_id": "OPS-0013",
+  "correct_answer": "F-302",
+  "canonical_answer": "f-302",
+  "calculation_trace": [
+    "Recorded anomaly: F-302 displays status CRITICAL while its readings imply NORMAL.",
+    "The equipment is F-302."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}

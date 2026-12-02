@@ -1,0 +1,378 @@
+{
+  "scenario_id": "OPS-0002",
+  "seed": 308355639,
+  "facility": "North Production Facility",
+  "area": "Utilities Block",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "equipment": [
+    {
+      "id": "V-371",
+      "type": "Compressor",
+      "line": "Line D",
+      "readings": {
+        "temperature": 63.7,
+        "pressure": 6.9,
+        "vibration": 8.3,
+        "current": 47.6,
+        "power": 30.3
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "C-482",
+      "type": "Cooling Unit",
+      "line": "Line C",
+      "readings": {
+        "temperature": 33.3,
+        "pressure": 10.3,
+        "vibration": 5.3,
+        "current": 64.0,
+        "power": 17.7
+      },
+      "status": "CRITICAL",
+      "status_source": "injected",
+      "schematic_index": 1
+    },
+    {
+      "id": "M-122",
+      "type": "Main Motor",
+      "line": "Line B",
+      "readings": {
+        "temperature": 64.8,
+        "pressure": 4.5,
+        "vibration": 1.9,
+        "current": 51.3,
+        "power": 53.1
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "B-489",
+      "type": "Conveyor Belt",
+      "line": "Line D",
+      "readings": {
+        "temperature": 76.1,
+        "pressure": 4.5,
+        "vibration": 2.2,
+        "current": 17.6,
+        "power": 9.6
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 3
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 74.6,
+      "critical": 87.6,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 9.2,
+      "critical": 10.8,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 4.7,
+      "critical": 6.1,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 62.1,
+      "critical": 72.0,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 43.4,
+      "critical": 52.4,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "M-122",
+      "severity": "CRITICAL",
+      "message": "Power draw exceeded critical threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "V-371",
+      "severity": "CRITICAL",
+      "message": "Vibration exceeded critical threshold",
+      "metric": "vibration"
+    },
+    {
+      "equipment_id": "B-489",
+      "severity": "WARNING",
+      "message": "Temperature exceeded warning threshold",
+      "metric": "temperature"
+    },
+    {
+      "equipment_id": "C-482",
+      "severity": "WARNING",
+      "message": "Pressure exceeded warning threshold",
+      "metric": "pressure"
+    }
+  ],
+  "history": {
+    "V-371": {
+      "temperature": [
+        46.9,
+        48.5,
+        50.2,
+        51.1,
+        52.8,
+        54.8,
+        56.0,
+        58.2,
+        60.2,
+        61.2,
+        62.9,
+        63.7
+      ],
+      "pressure": [
+        4.8,
+        5.0,
+        5.2,
+        5.4,
+        5.6,
+        5.8,
+        6.0,
+        6.2,
+        6.4,
+        6.5,
+        6.7,
+        6.9
+      ],
+      "vibration": [
+        7.1,
+        7.1,
+        7.2,
+        7.3,
+        7.4,
+        7.5,
+        7.7,
+        7.9,
+        8.0,
+        8.2,
+        8.2,
+        8.3
+      ]
+    },
+    "C-482": {
+      "temperature": [
+        23.7,
+        24.5,
+        25.6,
+        26.5,
+        27.5,
+        28.0,
+        28.7,
+        29.5,
+        30.6,
+        31.3,
+        32.2,
+        33.3
+      ],
+      "pressure": [
+        10.5,
+        10.7,
+        11.0,
+        10.8,
+        10.8,
+        10.3,
+        10.2,
+        10.3,
+        10.0,
+        10.0,
+        10.2,
+        10.3
+      ],
+      "vibration": [
+        4.1,
+        4.2,
+        4.3,
+        4.4,
+        4.5,
+        4.6,
+        4.8,
+        4.9,
+        5.0,
+        5.1,
+        5.2,
+        5.3
+      ]
+    },
+    "M-122": {
+      "temperature": [
+        82.6,
+        80.9,
+        79.7,
+        77.8,
+        76.6,
+        75.2,
+        73.3,
+        71.7,
+        69.9,
+        68.7,
+        66.6,
+        64.8
+      ],
+      "pressure": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.8,
+        3.9,
+        3.9,
+        4.0,
+        4.1,
+        4.3,
+        4.4,
+        4.5
+      ],
+      "vibration": [
+        2.9,
+        2.8,
+        2.7,
+        2.6,
+        2.5,
+        2.4,
+        2.3,
+        2.2,
+        2.1,
+        2.1,
+        2.0,
+        1.9
+      ]
+    },
+    "B-489": {
+      "temperature": [
+        81.8,
+        80.7,
+        77.6,
+        77.5,
+        76.6,
+        75.9,
+        74.9,
+        74.5,
+        73.5,
+        75.1,
+        77.5,
+        76.1
+      ],
+      "pressure": [
+        5.6,
+        5.5,
+        5.3,
+        5.3,
+        5.2,
+        5.1,
+        5.0,
+        4.9,
+        4.8,
+        4.7,
+        4.6,
+        4.5
+      ],
+      "vibration": [
+        1.2,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.5,
+        1.6,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.2
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 7978,
+      "efficiency_pct": 93.0,
+      "rate_series": [
+        380.0,
+        378.5,
+        378.0,
+        378.7,
+        379.6,
+        378.6,
+        376.4,
+        376.5,
+        374.7,
+        374.0,
+        373.9,
+        373.8
+      ],
+      "target_rate": 365.3
+    },
+    {
+      "line": "Line B",
+      "units_produced": 10407,
+      "efficiency_pct": 83.6,
+      "rate_series": [
+        366.7,
+        367.8,
+        369.6,
+        368.6,
+        369.6,
+        369.7,
+        367.6,
+        366.7,
+        366.9,
+        367.4,
+        366.8,
+        367.3
+      ],
+      "target_rate": 380.8
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "B-489",
+      "note": "Filter cartridge replacement due",
+      "due_in_days": 15,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "V-371",
+      "note": "Bearing inspection overdue",
+      "due_in_days": 16,
+      "severity": "INFO"
+    }
+  ],
+  "timestamp": "2026-11-24 15:23:00",
+  "anomalies": [
+    {
+      "kind": "status_mismatch",
+      "equipment_id": "C-482",
+      "description": "C-482 displays status CRITICAL while its readings imply WARNING",
+      "displayed": "CRITICAL",
+      "implied": "WARNING"
+    }
+  ],
+  "generator_version": "1.0.0"
+}

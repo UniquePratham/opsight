@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0024-T02",
+  "scenario_id": "OPS-0024",
+  "evidence_regions": [
+    {
+      "element_id": "equip-H-150-status",
+      "bbox_normalized": [
+        0.21327,
+        0.336667,
+        0.247635,
+        0.353333
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.630556,
+        0.572899,
+        0.991667,
+        0.699948
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-H-150-status",
+    "panel-thresholds"
+  ]
+}

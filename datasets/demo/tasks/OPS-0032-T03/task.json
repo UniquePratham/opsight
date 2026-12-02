@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0032-T03",
+  "scenario_id": "OPS-0032",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+  "options": [
+    "86.1",
+    "86.3",
+    "86.4",
+    "85.9"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0032\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": true,
+  "distractor_count": 3
+}

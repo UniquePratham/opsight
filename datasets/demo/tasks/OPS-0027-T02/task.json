@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0027-T02",
+  "scenario_id": "OPS-0027",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "question": "In the process schematic, which equipment appears immediately before P-204?",
+  "options": [
+    "H-431",
+    "V-133",
+    "T-495",
+    "C-499"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0027\\image.png",
+  "layout": "multi_column",
+  "theme": "light",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

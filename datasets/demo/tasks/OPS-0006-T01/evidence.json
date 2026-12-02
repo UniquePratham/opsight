@@ -1,0 +1,96 @@
+{
+  "task_id": "OPS-0006-T01",
+  "scenario_id": "OPS-0006",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-pressure-critical",
+      "bbox_normalized": [
+        0.809531,
+        0.526024,
+        0.910264,
+        0.552691
+      ],
+      "description": "Critical pressure threshold"
+    },
+    {
+      "element_id": "equip-H-462-pressure",
+      "bbox_normalized": [
+        0.171416,
+        0.258889,
+        0.209092,
+        0.276667
+      ],
+      "description": "H-462 pressure reading"
+    },
+    {
+      "element_id": "equip-P-281-pressure",
+      "bbox_normalized": [
+        0.316309,
+        0.258889,
+        0.353984,
+        0.276667
+      ],
+      "description": "P-281 pressure reading"
+    },
+    {
+      "element_id": "equip-C-480-pressure",
+      "bbox_normalized": [
+        0.461201,
+        0.258889,
+        0.498877,
+        0.276667
+      ],
+      "description": "C-480 pressure reading"
+    },
+    {
+      "element_id": "equip-M-470-pressure",
+      "bbox_normalized": [
+        0.606104,
+        0.258889,
+        0.643779,
+        0.276667
+      ],
+      "description": "M-470 pressure reading"
+    },
+    {
+      "element_id": "equip-T-189-pressure",
+      "bbox_normalized": [
+        0.750996,
+        0.258889,
+        0.788672,
+        0.276667
+      ],
+      "description": "T-189 pressure reading"
+    },
+    {
+      "element_id": "equip-V-490-pressure",
+      "bbox_normalized": [
+        0.895889,
+        0.258889,
+        0.933564,
+        0.276667
+      ],
+      "description": "V-490 pressure reading"
+    },
+    {
+      "element_id": "equip-B-231-pressure",
+      "bbox_normalized": [
+        0.171416,
+        0.418889,
+        0.209092,
+        0.436667
+      ],
+      "description": "B-231 pressure reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-pressure-critical",
+    "equip-H-462-pressure",
+    "equip-P-281-pressure",
+    "equip-C-480-pressure",
+    "equip-M-470-pressure",
+    "equip-T-189-pressure",
+    "equip-V-490-pressure",
+    "equip-B-231-pressure"
+  ]
+}

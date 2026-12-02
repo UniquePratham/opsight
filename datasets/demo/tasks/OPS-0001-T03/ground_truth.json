@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0001-T03",
+  "scenario_id": "OPS-0001",
+  "correct_answer": "F-453",
+  "canonical_answer": "f-453",
+  "calculation_trace": [
+    "Compare first and last plotted point of each Vibration series.",
+    "F-453 rises by 0.9 mm/s, the largest increase."
+  ],
+  "difficulty": "hard",
+  "family": "chart_trend",
+  "template": "largest_trend",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0039-T02",
+  "scenario_id": "OPS-0039",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "question": "What is the exact displayed temperature for M-208? Answer in \u00b0C.",
+  "options": [
+    "57.9",
+    "58.5",
+    "58.3",
+    "57.8"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0039\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

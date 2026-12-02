@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0039-T03",
+  "scenario_id": "OPS-0039",
+  "correct_answer": "V-403",
+  "canonical_answer": "v-403",
+  "calculation_trace": [
+    "Maintenance queue names ['M-208', 'V-403'].",
+    "Of those, V-403 has the highest vibration at 3.6 mm/s."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "validated": false,
+  "validation_notes": []
+}

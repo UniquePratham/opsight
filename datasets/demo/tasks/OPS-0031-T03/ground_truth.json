@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0031-T03",
+  "scenario_id": "OPS-0031",
+  "correct_answer": "P-165",
+  "canonical_answer": "p-165",
+  "calculation_trace": [
+    "Schematic order is C-142 -> B-409 -> F-338 -> P-165 -> T-363; position 4 is P-165."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

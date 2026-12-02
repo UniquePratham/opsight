@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0027-T03",
+  "scenario_id": "OPS-0027",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "H-431",
+    "M-164",
+    "T-495",
+    "V-133"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0027\\image.png",
+  "layout": "multi_column",
+  "theme": "light",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,567 @@
+{
+  "scenario_id": "OPS-0006",
+  "seed": 382236774,
+  "facility": "Harbour Point Refinery",
+  "area": "Thermal Processing",
+  "layout": "sidebar",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "equipment": [
+    {
+      "id": "H-462",
+      "type": "Heat Exchanger",
+      "line": "Line D",
+      "readings": {
+        "temperature": 106.6,
+        "pressure": 9.4,
+        "vibration": 1.3,
+        "current": 20.5,
+        "power": 13.0
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "P-281",
+      "type": "Hydraulic Pump",
+      "line": "Line C",
+      "readings": {
+        "temperature": 63.2,
+        "pressure": 7.8,
+        "vibration": 4.5,
+        "current": 38.8,
+        "power": 42.3
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 1
+    },
+    {
+      "id": "C-480",
+      "type": "Cooling Unit",
+      "line": "Line C",
+      "readings": {
+        "temperature": 34.2,
+        "pressure": 11.1,
+        "vibration": 1.8,
+        "current": 23.1,
+        "power": 15.6
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "M-470",
+      "type": "Main Motor",
+      "line": "Line A",
+      "readings": {
+        "temperature": 65.3,
+        "pressure": 5.8,
+        "vibration": 2.8,
+        "current": 41.1,
+        "power": 29.3
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 3
+    },
+    {
+      "id": "T-189",
+      "type": "Storage Tank",
+      "line": "Line C",
+      "readings": {
+        "temperature": 96.7,
+        "pressure": 5.9,
+        "vibration": 1.5,
+        "current": 15.5,
+        "power": 6.9
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 4
+    },
+    {
+      "id": "V-490",
+      "type": "Compressor",
+      "line": "Line D",
+      "readings": {
+        "temperature": 70.4,
+        "pressure": 9.9,
+        "vibration": 2.3,
+        "current": 51.9,
+        "power": 34.4
+      },
+      "status": "CRITICAL",
+      "status_source": "injected",
+      "schematic_index": 5
+    },
+    {
+      "id": "B-231",
+      "type": "Conveyor Belt",
+      "line": "Line B",
+      "readings": {
+        "temperature": 90.2,
+        "pressure": 3.6,
+        "vibration": 7.4,
+        "current": 23.4,
+        "power": 10.5
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 6
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 81.7,
+      "critical": 95.6,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 8.9,
+      "critical": 10.4,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 5.0,
+      "critical": 6.1,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 62.9,
+      "critical": 72.0,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 41.9,
+      "critical": 49.4,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "B-231",
+      "severity": "CRITICAL",
+      "message": "Vibration exceeded critical threshold",
+      "metric": "vibration"
+    },
+    {
+      "equipment_id": "C-480",
+      "severity": "CRITICAL",
+      "message": "Pressure exceeded critical threshold",
+      "metric": "pressure"
+    },
+    {
+      "equipment_id": "H-462",
+      "severity": "CRITICAL",
+      "message": "Temperature exceeded critical threshold",
+      "metric": "temperature"
+    },
+    {
+      "equipment_id": "T-189",
+      "severity": "CRITICAL",
+      "message": "Temperature exceeded critical threshold",
+      "metric": "temperature"
+    },
+    {
+      "equipment_id": "P-281",
+      "severity": "WARNING",
+      "message": "Power draw exceeded warning threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "V-490",
+      "severity": "WARNING",
+      "message": "Pressure exceeded warning threshold",
+      "metric": "pressure"
+    }
+  ],
+  "history": {
+    "H-462": {
+      "temperature": [
+        132.3,
+        129.0,
+        127.2,
+        124.3,
+        122.4,
+        120.3,
+        118.4,
+        115.7,
+        113.1,
+        110.9,
+        108.6,
+        106.6
+      ],
+      "pressure": [
+        6.7,
+        6.9,
+        7.1,
+        7.4,
+        7.7,
+        7.9,
+        8.1,
+        8.3,
+        8.6,
+        8.8,
+        9.1,
+        9.4
+      ],
+      "vibration": [
+        2.4,
+        2.3,
+        2.2,
+        2.1,
+        2.0,
+        2.0,
+        1.8,
+        1.8,
+        1.7,
+        1.5,
+        1.4,
+        1.3
+      ]
+    },
+    "P-281": {
+      "temperature": [
+        79.1,
+        76.9,
+        76.0,
+        74.4,
+        73.5,
+        72.7,
+        71.5,
+        70.4,
+        68.2,
+        66.3,
+        64.4,
+        63.2
+      ],
+      "pressure": [
+        7.8,
+        7.7,
+        7.8,
+        7.8,
+        7.8,
+        7.9,
+        7.8,
+        8.0,
+        8.1,
+        8.0,
+        7.8,
+        7.8
+      ],
+      "vibration": [
+        3.4,
+        3.5,
+        3.6,
+        3.6,
+        3.8,
+        3.9,
+        3.9,
+        4.1,
+        4.1,
+        4.3,
+        4.4,
+        4.5
+      ]
+    },
+    "C-480": {
+      "temperature": [
+        43.7,
+        43.1,
+        42.2,
+        41.5,
+        40.7,
+        39.7,
+        38.9,
+        38.0,
+        37.1,
+        35.9,
+        35.4,
+        34.2
+      ],
+      "pressure": [
+        13.2,
+        12.9,
+        12.7,
+        12.5,
+        12.4,
+        12.2,
+        12.0,
+        11.8,
+        11.7,
+        11.4,
+        11.3,
+        11.1
+      ],
+      "vibration": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.7,
+        1.8
+      ]
+    },
+    "M-470": {
+      "temperature": [
+        45.7,
+        47.4,
+        49.6,
+        51.5,
+        53.4,
+        55.1,
+        56.4,
+        58.1,
+        59.9,
+        61.3,
+        63.2,
+        65.3
+      ],
+      "pressure": [
+        5.2,
+        5.2,
+        5.1,
+        5.3,
+        5.4,
+        5.6,
+        5.7,
+        5.5,
+        5.5,
+        5.6,
+        5.6,
+        5.8
+      ],
+      "vibration": [
+        3.9,
+        3.8,
+        3.7,
+        3.6,
+        3.5,
+        3.4,
+        3.3,
+        3.2,
+        3.1,
+        3.0,
+        2.9,
+        2.8
+      ]
+    },
+    "T-189": {
+      "temperature": [
+        122.6,
+        119.7,
+        118.0,
+        116.4,
+        114.9,
+        112.5,
+        109.7,
+        107.6,
+        105.2,
+        102.4,
+        99.6,
+        96.7
+      ],
+      "pressure": [
+        4.3,
+        4.4,
+        4.5,
+        4.6,
+        4.8,
+        5.0,
+        5.2,
+        5.3,
+        5.5,
+        5.6,
+        5.8,
+        5.9
+      ],
+      "vibration": [
+        0.2,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.7,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.4,
+        1.5
+      ]
+    },
+    "V-490": {
+      "temperature": [
+        88.6,
+        87.6,
+        85.3,
+        84.1,
+        82.4,
+        81.0,
+        79.7,
+        78.1,
+        75.9,
+        73.8,
+        72.6,
+        70.4
+      ],
+      "pressure": [
+        12.5,
+        12.2,
+        12.0,
+        11.9,
+        11.5,
+        11.3,
+        11.1,
+        10.8,
+        10.6,
+        10.4,
+        10.0,
+        9.9
+      ],
+      "vibration": [
+        3.3,
+        3.2,
+        3.0,
+        3.0,
+        2.9,
+        2.8,
+        2.7,
+        2.6,
+        2.5,
+        2.5,
+        2.4,
+        2.3
+      ]
+    },
+    "B-231": {
+      "temperature": [
+        111.3,
+        109.8,
+        108.6,
+        107.3,
+        104.3,
+        101.1,
+        98.2,
+        96.8,
+        94.9,
+        93.7,
+        91.7,
+        90.2
+      ],
+      "pressure": [
+        5.0,
+        4.8,
+        4.8,
+        4.6,
+        4.5,
+        4.4,
+        4.2,
+        4.1,
+        4.0,
+        3.9,
+        3.7,
+        3.6
+      ],
+      "vibration": [
+        5.6,
+        5.8,
+        5.9,
+        6.0,
+        6.3,
+        6.5,
+        6.6,
+        6.7,
+        6.9,
+        7.1,
+        7.3,
+        7.4
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 13365,
+      "efficiency_pct": 90.3,
+      "rate_series": [
+        269.1,
+        268.3,
+        267.5,
+        265.9,
+        265.0,
+        264.3,
+        263.1,
+        262.1,
+        260.4,
+        259.1,
+        258.3,
+        257.5
+      ],
+      "target_rate": 261.4
+    },
+    {
+      "line": "Line B",
+      "units_produced": 25876,
+      "efficiency_pct": 90.2,
+      "rate_series": [
+        253.2,
+        252.2,
+        250.5,
+        249.6,
+        248.8,
+        248.1,
+        246.5,
+        245.4,
+        244.0,
+        242.9,
+        241.6,
+        240.9
+      ],
+      "target_rate": 222.1
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "B-231",
+      "note": "Lubrication service scheduled",
+      "due_in_days": 14,
+      "severity": "WARNING"
+    },
+    {
+      "equipment_id": "T-189",
+      "note": "Lubrication service scheduled",
+      "due_in_days": 9,
+      "severity": "WARNING"
+    }
+  ],
+  "timestamp": "2026-11-24 17:24:00",
+  "anomalies": [
+    {
+      "kind": "status_mismatch",
+      "equipment_id": "V-490",
+      "description": "V-490 displays status CRITICAL while its readings imply WARNING",
+      "displayed": "CRITICAL",
+      "implied": "WARNING"
+    }
+  ],
+  "generator_version": "1.0.0"
+}

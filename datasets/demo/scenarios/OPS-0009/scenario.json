@@ -1,0 +1,366 @@
+{
+  "scenario_id": "OPS-0009",
+  "seed": 279796151,
+  "facility": "North Production Facility",
+  "area": "Thermal Processing",
+  "layout": "chart_heavy",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "equipment": [
+    {
+      "id": "M-366",
+      "type": "Main Motor",
+      "line": "Line D",
+      "readings": {
+        "temperature": 85.9,
+        "pressure": 4.3,
+        "vibration": 2.1,
+        "current": 62.2,
+        "power": 57.3
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "H-107",
+      "type": "Heat Exchanger",
+      "line": "Line D",
+      "readings": {
+        "temperature": 68.7,
+        "pressure": 9.7,
+        "vibration": 5.4,
+        "current": 22.6,
+        "power": 11.2
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 1
+    },
+    {
+      "id": "F-295",
+      "type": "Centrifugal Fan",
+      "line": "Line C",
+      "readings": {
+        "temperature": 67.8,
+        "pressure": 2.8,
+        "vibration": 3.6,
+        "current": 34.6,
+        "power": 19.8
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "T-150",
+      "type": "Storage Tank",
+      "line": "Line D",
+      "readings": {
+        "temperature": 40.5,
+        "pressure": 7.7,
+        "vibration": 0.7,
+        "current": 16.0,
+        "power": 5.8
+      },
+      "status": "CRITICAL",
+      "status_source": "injected",
+      "schematic_index": 3
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 75.0,
+      "critical": 87.5,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 8.7,
+      "critical": 10.6,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 4.5,
+      "critical": 6.5,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 62.7,
+      "critical": 74.4,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 39.7,
+      "critical": 48.9,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "M-366",
+      "severity": "CRITICAL",
+      "message": "Power draw exceeded critical threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "H-107",
+      "severity": "WARNING",
+      "message": "Pressure exceeded warning threshold",
+      "metric": "pressure"
+    }
+  ],
+  "history": {
+    "M-366": {
+      "temperature": [
+        86.5,
+        84.5,
+        87.4,
+        88.4,
+        90.0,
+        88.8,
+        89.9,
+        89.5,
+        87.3,
+        85.6,
+        85.9,
+        85.9
+      ],
+      "pressure": [
+        5.5,
+        5.4,
+        5.3,
+        5.1,
+        5.0,
+        4.9,
+        4.8,
+        4.7,
+        4.6,
+        4.5,
+        4.4,
+        4.3
+      ],
+      "vibration": [
+        0.8,
+        1.0,
+        1.1,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.1
+      ]
+    },
+    "H-107": {
+      "temperature": [
+        70.0,
+        67.0,
+        66.9,
+        64.0,
+        63.1,
+        63.9,
+        64.2,
+        64.3,
+        63.4,
+        64.0,
+        65.8,
+        68.7
+      ],
+      "pressure": [
+        6.9,
+        7.1,
+        7.4,
+        7.8,
+        8.0,
+        8.3,
+        8.5,
+        8.7,
+        9.0,
+        9.2,
+        9.5,
+        9.7
+      ],
+      "vibration": [
+        3.7,
+        3.8,
+        4.0,
+        4.1,
+        4.3,
+        4.5,
+        4.7,
+        4.8,
+        5.0,
+        5.1,
+        5.3,
+        5.4
+      ]
+    },
+    "F-295": {
+      "temperature": [
+        50.6,
+        51.6,
+        53.5,
+        54.9,
+        56.4,
+        58.3,
+        60.1,
+        61.3,
+        63.4,
+        64.9,
+        66.3,
+        67.8
+      ],
+      "pressure": [
+        1.6,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.1,
+        2.3,
+        2.4,
+        2.4,
+        2.5,
+        2.7,
+        2.8
+      ],
+      "vibration": [
+        2.7,
+        2.8,
+        2.9,
+        3.0,
+        3.1,
+        3.2,
+        3.2,
+        3.3,
+        3.4,
+        3.4,
+        3.5,
+        3.6
+      ]
+    },
+    "T-150": {
+      "temperature": [
+        36.9,
+        38.8,
+        38.7,
+        39.0,
+        38.8,
+        38.9,
+        40.3,
+        41.5,
+        42.3,
+        41.0,
+        40.3,
+        40.5
+      ],
+      "pressure": [
+        9.6,
+        9.3,
+        9.2,
+        9.1,
+        9.0,
+        8.8,
+        8.5,
+        8.4,
+        8.3,
+        8.1,
+        7.8,
+        7.7
+      ],
+      "vibration": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 17040,
+      "efficiency_pct": 76.0,
+      "rate_series": [
+        258.3,
+        258.1,
+        258.3,
+        258.2,
+        258.2,
+        257.2,
+        258.8,
+        257.7,
+        258.4,
+        256.2,
+        255.5,
+        257.2
+      ],
+      "target_rate": 261.2
+    },
+    {
+      "line": "Line B",
+      "units_produced": 22234,
+      "efficiency_pct": 74.2,
+      "rate_series": [
+        368.4,
+        366.8,
+        366.1,
+        365.2,
+        364.0,
+        362.6,
+        361.8,
+        360.4,
+        358.8,
+        357.9,
+        356.9,
+        355.4
+      ],
+      "target_rate": 344.1
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "F-295",
+      "note": "Coolant top-up required",
+      "due_in_days": 1,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "T-150",
+      "note": "Bearing inspection overdue",
+      "due_in_days": 4,
+      "severity": "INFO"
+    }
+  ],
+  "timestamp": "2026-11-24 11:00:00",
+  "anomalies": [
+    {
+      "kind": "status_mismatch",
+      "equipment_id": "T-150",
+      "description": "T-150 displays status CRITICAL while its readings imply NORMAL",
+      "displayed": "CRITICAL",
+      "implied": "NORMAL"
+    }
+  ],
+  "generator_version": "1.0.0"
+}

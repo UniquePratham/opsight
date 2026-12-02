@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0005-T03",
+  "scenario_id": "OPS-0005",
+  "correct_answer": "51.9",
+  "canonical_answer": "51.9",
+  "calculation_trace": [
+    "Alarm panel lists P-445 at CRITICAL severity.",
+    "Equipment panel shows P-445 temperature 51.9 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

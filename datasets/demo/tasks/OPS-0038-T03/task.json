@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0038-T03",
+  "scenario_id": "OPS-0038",
+  "family": "cross_panel",
+  "template": "alarm_line",
+  "question": "The equipment named in the critical alarm belongs to which production line?",
+  "options": [
+    "Line D",
+    "Line A",
+    "Line C",
+    "Line B"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0038\\image.png",
+  "layout": "grid",
+  "theme": "dark",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": true,
+  "distractor_count": 3
+}

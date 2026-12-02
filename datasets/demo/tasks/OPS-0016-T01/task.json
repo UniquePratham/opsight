@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0016-T01",
+  "scenario_id": "OPS-0016",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "question": "What is the exact displayed vibration for C-159? Answer in mm/s.",
+  "options": [
+    "2.3",
+    "2.9",
+    "2.4",
+    "2.6"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0016\\image.png",
+  "layout": "sidebar",
+  "theme": "high_contrast",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

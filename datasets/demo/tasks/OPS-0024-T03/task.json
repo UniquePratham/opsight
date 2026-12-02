@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0024-T03",
+  "scenario_id": "OPS-0024",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "question": "Which equipment identifier shows the highest pressure reading?",
+  "options": [
+    "F-353",
+    "H-150",
+    "M-419",
+    "P-143"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0024\\image.png",
+  "layout": "alarm_focused",
+  "theme": "light",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

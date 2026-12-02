@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0015-T01",
+  "scenario_id": "OPS-0015",
+  "correct_answer": "C-351",
+  "canonical_answer": "c-351",
+  "calculation_trace": [
+    "First CRITICAL alarm names C-351: 'Pressure exceeded critical threshold'."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "validated": false,
+  "validation_notes": []
+}

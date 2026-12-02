@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0004-T01",
+  "scenario_id": "OPS-0004",
+  "correct_answer": "0.7",
+  "canonical_answer": "0.7",
+  "calculation_trace": [
+    "T-476 Vibration reads 0.7 mm/s."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

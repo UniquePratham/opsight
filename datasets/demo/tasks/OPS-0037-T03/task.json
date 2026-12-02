@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0037-T03",
+  "scenario_id": "OPS-0037",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+  "options": [
+    "H-454",
+    "B-115",
+    "T-102",
+    "M-222"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0037\\image.png",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

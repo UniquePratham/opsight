@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0037-T03",
+  "scenario_id": "OPS-0037",
+  "correct_answer": "B-115",
+  "canonical_answer": "b-115",
+  "calculation_trace": [
+    "Recorded anomaly: B-115 displays status CRITICAL while its readings imply WARNING.",
+    "The equipment is B-115."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}

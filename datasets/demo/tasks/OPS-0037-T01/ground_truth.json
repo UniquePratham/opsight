@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0037-T01",
+  "scenario_id": "OPS-0037",
+  "correct_answer": "F-139",
+  "canonical_answer": "f-139",
+  "calculation_trace": [
+    "Schematic order is H-454 -> F-139 -> M-222 -> P-136 -> V-205 -> T-102 -> B-115.",
+    "H-454 and M-222 are separated by exactly one node: F-139."
+  ],
+  "difficulty": "hard",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "validated": false,
+  "validation_notes": []
+}

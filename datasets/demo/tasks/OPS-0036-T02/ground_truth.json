@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0036-T02",
+  "scenario_id": "OPS-0036",
+  "correct_answer": "T-213",
+  "canonical_answer": "t-213",
+  "calculation_trace": [
+    "Schematic order is T-213 -> P-345 -> M-434 -> B-415.",
+    "P-345 is at position 2; the node before it is T-213."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

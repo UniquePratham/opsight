@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0010-T02",
+  "scenario_id": "OPS-0010",
+  "correct_answer": "H-494",
+  "canonical_answer": "h-494",
+  "calculation_trace": [
+    "Schematic order is B-468 -> V-199 -> H-494 -> F-103; position 3 is H-494."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,272 @@
+# OpsSight
+
+**Build the benchmark that tests whether AI can actually see what operators see.**
+
+OpsSight is a reproducible **Visual Task Factory** for industrial operational dashboards. It
+generates synthetic monitoring interfaces, derives visual-reasoning questions from the same
+structured scenario that produced them, computes reference answers with deterministic Python,
+and validates that every answer is actually visible in the rendered screenshot.
+
+The core idea is a strict separation of five stages:
+
+```
+scenario generation  ->  rendering  ->  question generation  ->  reference calculation  ->  validation
+```
+
+No stage may invent a value the previous stage did not produce, and the evaluated model only
+ever receives the screenshot and the question.
+
+---
+
+## Why this matters
+
+An operator reads a dashboard to decide whether a machine is safe. A multimodal model that
+can describe an image is not necessarily able to:
+
+- read a temperature correctly,
+- associate an alarm with the right machine,
+- interpret a chart's trend,
+- distinguish a warning from a critical state,
+- join information across panels.
+
+OpsSight measures those specific capabilities with tasks whose answers are known
+independently of any model.
+
+---
+
+## Quick start
+
+```bash
+# 1. Install
+python -m pip install -e .
+python -m playwright install chromium
+
+# 2. Generate a dataset (scenarios + screenshots + tasks + validation)
+opssight generate --count 40 --seed 42 --output datasets/demo
+
+# 3. Inspect one task
+opssight preview --task OPS-0001-T01 --dataset datasets/demo
+
+# 4. Re-validate the whole dataset
+opssight validate --dataset datasets/demo
+
+# 5. Evaluate the local Mirage baseline
+pip install -U cactus-compute
+opssight evaluate --dataset datasets/demo --models mirage,mirage-ocr --output runs/latest
+
+# 6. Build the report
+opssight report --run runs/latest --dataset datasets/demo --output reports/latest
+```
+
+Or run the whole pipeline in one command:
+
+```bash
+opssight demo --count 12 --seed 42 --models mirage
+```
+
+---
+
+## What gets generated
+
+Each scenario produces a self-contained task package:
+
+```
+datasets/demo/
+  scenarios/OPS-0001/
+    scenario.json        # authoritative ground truth (never shown to a model)
+    image.png            # the rendered dashboard
+    dashboard.html       # the exact HTML that was screenshotted
+  tasks/OPS-0001-T01/
+    task.json            # public: question + options only
+    ground_truth.json    # hidden: answer + calculation trace
+    evidence.json        # hidden: evidence regions and bounding boxes
+    manifest.json        # hidden: seed, versions, image hash
+    render_manifest.json # hidden: every painted element and its geometry
+  generation_report.json
+```
+
+`task.json` contains no answer field. `ground_truth.json` is never passed to an adapter.
+
+---
+
+## Six reasoning families
+
+| Family | What it tests | Example |
+|---|---|---|
+| `ocr_identification` | Read labels and exact values | "Which equipment shows the highest pressure reading?" |
+| `threshold_reasoning` | Compare readings against displayed limits | "Which equipment is above its warning threshold but below critical?" |
+| `chart_trend` | Interpret plotted geometry | "Which series shows the largest increase from first to last point?" |
+| `cross_panel` | Join information across panels | "The critical alarm names one machine. What is its temperature?" |
+| `spatial_layout` | Read the process schematic | "Which equipment appears between H-454 and M-222?" |
+| `anomaly_detection` | Find a deliberate inconsistency | "Which equipment's status label contradicts its readings?" |
+
+---
+
+## Six layouts, four themes, three resolutions
+
+Layouts are materially different information architectures, not re-skins:
+
+`grid` · `sidebar` · `multi_column` · `equipment_centric` · `alarm_focused` · `chart_heavy`
+
+Themes: `dark` · `light` · `high_contrast` · `compact`
+Resolutions: `1280x720` · `1440x900` · `1600x900`
+
+Every layout paints the panels the validator depends on (thresholds, equipment readings,
+schematic). A layout that omits one raises `LayoutInvariantError` at render time rather than
+silently producing unverifiable tasks.
+
+---
+
+## Validation: how "the answer is visible" is measured
+
+A task is valid only when all of these hold:
+
+1. **Option integrity** — four unique options, exactly one correct.
+2. **No answer leakage** — the question text does not contain the answer.
+3. **Evidence exists** — every declared region was rendered, is visible, and lies inside the image.
+4. **Independent re-derivation** — the answer is recomputed from the *rendered DOM* and must match.
+5. **Image integrity** — the screenshot exists and its SHA-256 matches the manifest.
+
+Check 4 is the important one. `view_from_manifest()` rebuilds a scenario view using only what
+was painted: text read from the DOM, chart values recovered by inverting the published SVG
+y-axis mapping, and schematic order derived from painted geometry. The same oracle then runs
+over both views. If they disagree, the question depends on something the screenshot does not
+show, and the task is rejected.
+
+### Mutation testing
+
+Seven deliberate breaks are applied to a task copy, and the validator must catch each one:
+
+| Mutation | Detected by |
+|---|---|
+| `answer_swapped` | DOM re-derivation |
+| `option_duplicated` | option integrity |
+| `answer_leaked` | leakage check |
+| `evidence_dropped` | evidence check |
+| `evidence_degenerate` | bounding-box check |
+| `image_hash_corrupted` | hash check |
+| `rendered_value_corrupted` | DOM re-derivation (template-aware) |
+
+Current coverage on the demo dataset: **840/840 mutations detected (100%)**.
+
+### Counterfactual sensitivity
+
+Each sampled task is re-rendered with the evidence its own question depends on deliberately
+altered — the metric leader swapped, the schematic reversed, the maintenance note moved. The
+reference answer must change. A pair whose answer does not change means the question was
+answerable without the image.
+
+---
+
+## Model adapters
+
+| Adapter | Provider | Question-conditioned | Notes |
+|---|---|---|---|
+| `mirage` | Cactus Compute (local) | **No** | Decision form: `extract()` with an enum of the four options |
+| `mirage-ocr` | Cactus Compute (local) | **No** | Separate perception-only experiment: OCR text matched against options |
+| `openai` | Any OpenAI-compatible endpoint | Yes | OpenAI, Azure-compatible gateways, OpenRouter, vLLM, Ollama |
+| `gemini` | Google Generative Language API | Yes | REST, no extra SDK |
+| `mock` | none | n/a | Deterministic, for tests and offline demos |
+
+### An honest note on Mirage
+
+Mirage's documented interface is `describe(image)` and `extract(image, form)`. Neither accepts
+a question. The decision form scores the four options against the image, so it measures
+**option discrimination**, not question-conditioned reasoning. The adapter records
+`question_conditioned: false` in every prediction and the report states the limitation.
+
+The OCR mode is a separate experiment and is reported separately. It can only succeed when
+exactly one option appears in the image; on a dashboard that shows every machine identifier,
+several options are always present, so abstention is the honest outcome.
+
+---
+
+## Evaluation status taxonomy
+
+An infrastructure failure is never counted as a wrong answer:
+
+`correct` · `incorrect` · `unparseable` · `timeout` · `unsupported` · `provider_error` · `skipped`
+
+Accuracy is computed over `correct + incorrect` only. Every metric reports its sample size and
+a Wilson score interval.
+
+---
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill in only what you need:
+
+```bash
+CACTUS_TELEMETRY=0          # disable anonymous Cactus telemetry
+OPENAI_API_KEY=             # optional
+OPENAI_MODEL=               # optional
+OPENAI_BASE_URL=            # optional, for non-OpenAI gateways
+GEMINI_API_KEY=             # optional
+GEMINI_MODEL=               # optional
+```
+
+Model registry: [`configs/models.yaml`](configs/models.yaml)
+Generation defaults: [`configs/default.yaml`](configs/default.yaml)
+
+---
+
+## Docker
+
+```bash
+docker build -t opsight .
+docker run --rm -v "$PWD/datasets:/app/datasets" opsight generate --count 20 --seed 42
+```
+
+The default image runs generation, validation and reporting without any API key. Mirage is an
+optional extra (`pip install -e ".[mirage]"`) and is never downloaded during the build.
+
+---
+
+## Tests
+
+```bash
+pytest -q                    # full suite
+pytest -q -m "not slow"      # skip browser-dependent tests
+```
+
+The suite covers the generator, renderer, question factory, oracle, evidence validation,
+adapters (with mocked HTTP), evaluation metrics, regression round-trips and mutation testing.
+No test requires a paid API or a model download.
+
+---
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module map and data flow
+- [docs/METHODOLOGY.md](docs/METHODOLOGY.md) — generation, rendering and question design
+- [docs/VALIDATION.md](docs/VALIDATION.md) — the validation and mutation methodology
+- [docs/MODEL_LIMITATIONS.md](docs/MODEL_LIMITATIONS.md) — what the results do and do not show
+
+## Submission deck
+
+[OpsSight_Submission.pptx](OpsSight_Submission.pptx) — 13 slides built from the Innodata
+hackathon template, with speaker notes on every slide and entrance animations that play on
+slide entry.
+
+Rebuild it after changing any figure:
+
+```bash
+python scripts/build_deck.py
+```
+
+The script extracts the template's branding images itself, so it needs no manual step. It
+reads the real screenshots from `datasets/demo/scenarios/` and the real chart from
+`reports/latest/charts/`, so the deck cannot drift from the measured results.
+
+Two fields are placeholders until the team fills them in: `[TEAM NAME]` and
+`[TEAM LEADER]` on slide 1.
+
+---
+
+## Limitations
+
+- Dashboards are synthetic. They are plausible operational interfaces, not real plant data.
+- Rendering depends on host fonts. A host without Inter falls back to Segoe UI or Arial, which
+  changes glyph metrics but not the scenario, question or reference answer.
+- Mirage is a 51M-parameter local model; its results are a baseline, not a frontier comparison.
+- Wilson intervals are wide at small n. The report always shows `n` next to every figure.

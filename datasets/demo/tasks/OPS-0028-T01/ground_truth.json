@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0028-T01",
+  "scenario_id": "OPS-0028",
+  "correct_answer": "F-179",
+  "canonical_answer": "f-179",
+  "calculation_trace": [
+    "Schematic order is C-101 -> T-205 -> V-468 -> P-175 -> H-193 -> F-179 -> B-393.",
+    "H-193 and B-393 are separated by exactly one node: F-179."
+  ],
+  "difficulty": "hard",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "validated": false,
+  "validation_notes": []
+}

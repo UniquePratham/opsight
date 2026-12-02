@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0019-T02",
+  "scenario_id": "OPS-0019",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.17,
+        0.401111,
+        0.20875,
+        0.415556
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-B-310-temperature",
+      "bbox_normalized": [
+        0.1275,
+        0.258889,
+        0.165166,
+        0.276667
+      ],
+      "description": "B-310 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-B-310-temperature"
+  ]
+}

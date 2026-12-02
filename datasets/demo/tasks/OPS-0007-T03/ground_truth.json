@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0007-T03",
+  "scenario_id": "OPS-0007",
+  "correct_answer": "C-253",
+  "canonical_answer": "c-253",
+  "calculation_trace": [
+    "Schematic order is P-304 -> B-424 -> M-147 -> T-122 -> H-274 -> C-253 -> F-478.",
+    "F-478 is at position 7; the node before it is C-253."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

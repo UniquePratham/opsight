@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0038-T02",
+  "scenario_id": "OPS-0038",
+  "correct_answer": "C-317",
+  "canonical_answer": "c-317",
+  "calculation_trace": [
+    "Schematic order is T-236 -> V-373 -> C-317 -> F-264 -> M-261 -> H-459; position 3 is C-317."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

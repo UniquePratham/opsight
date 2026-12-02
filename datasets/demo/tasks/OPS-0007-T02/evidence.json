@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0007-T02",
+  "scenario_id": "OPS-0007",
+  "evidence_regions": [
+    {
+      "element_id": "equip-M-147-vibration",
+      "bbox_normalized": [
+        0.561806,
+        0.258889,
+        0.593956,
+        0.276667
+      ],
+      "description": "M-147 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "equip-M-147-vibration"
+  ]
+}

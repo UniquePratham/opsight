@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0025-T02",
+  "scenario_id": "OPS-0025",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "question": "Which equipment identifier shows the highest vibration reading?",
+  "options": [
+    "M-226",
+    "F-207",
+    "C-138",
+    "P-136"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0025\\image.png",
+  "layout": "grid",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

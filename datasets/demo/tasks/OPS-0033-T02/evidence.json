@@ -1,0 +1,63 @@
+{
+  "task_id": "OPS-0033-T02",
+  "scenario_id": "OPS-0033",
+  "evidence_regions": [
+    {
+      "element_id": "equip-B-496-status",
+      "bbox_normalized": [
+        0.763027,
+        0.376667,
+        0.793955,
+        0.393333
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "equip-B-496-temperature",
+      "bbox_normalized": [
+        0.622285,
+        0.437778,
+        0.653613,
+        0.453333
+      ],
+      "description": "B-496 temperature reading"
+    },
+    {
+      "element_id": "equip-B-496-pressure",
+      "bbox_normalized": [
+        0.657363,
+        0.437778,
+        0.688701,
+        0.453333
+      ],
+      "description": "B-496 pressure reading"
+    },
+    {
+      "element_id": "equip-B-496-vibration",
+      "bbox_normalized": [
+        0.692451,
+        0.437778,
+        0.723779,
+        0.453333
+      ],
+      "description": "B-496 vibration reading"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.60916,
+        0.617778,
+        0.9925,
+        0.697778
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-B-496-status",
+    "equip-B-496-temperature",
+    "equip-B-496-pressure",
+    "equip-B-496-vibration",
+    "panel-thresholds"
+  ]
+}

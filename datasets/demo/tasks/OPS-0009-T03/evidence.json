@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0009-T03",
+  "scenario_id": "OPS-0009",
+  "evidence_regions": [
+    {
+      "element_id": "chart-multi-pressure",
+      "bbox_normalized": [
+        0.405625,
+        0.103333,
+        0.789375,
+        0.414236
+      ],
+      "description": "pressure history chart"
+    }
+  ],
+  "required_elements": [
+    "chart-multi-pressure"
+  ]
+}

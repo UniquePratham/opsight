@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0007-T02",
+  "scenario_id": "OPS-0007",
+  "correct_answer": "3.0",
+  "canonical_answer": "3.0",
+  "calculation_trace": [
+    "M-147 Vibration reads 3.0 mm/s."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

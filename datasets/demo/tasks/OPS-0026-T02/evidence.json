@@ -1,0 +1,85 @@
+{
+  "task_id": "OPS-0026-T02",
+  "scenario_id": "OPS-0026",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-temperature-critical",
+      "bbox_normalized": [
+        0.2371,
+        0.888698,
+        0.25125,
+        0.90092
+      ],
+      "description": "Critical temperature threshold"
+    },
+    {
+      "element_id": "equip-P-209-temperature",
+      "bbox_normalized": [
+        0.818125,
+        0.171111,
+        0.853125,
+        0.186667
+      ],
+      "description": "P-209 temperature reading"
+    },
+    {
+      "element_id": "equip-B-415-temperature",
+      "bbox_normalized": [
+        0.905625,
+        0.171111,
+        0.940625,
+        0.186667
+      ],
+      "description": "B-415 temperature reading"
+    },
+    {
+      "element_id": "equip-C-104-temperature",
+      "bbox_normalized": [
+        0.818125,
+        0.333333,
+        0.853125,
+        0.348889
+      ],
+      "description": "C-104 temperature reading"
+    },
+    {
+      "element_id": "equip-T-368-temperature",
+      "bbox_normalized": [
+        0.905625,
+        0.333333,
+        0.940625,
+        0.348889
+      ],
+      "description": "T-368 temperature reading"
+    },
+    {
+      "element_id": "equip-H-247-temperature",
+      "bbox_normalized": [
+        0.818125,
+        0.495556,
+        0.853125,
+        0.511111
+      ],
+      "description": "H-247 temperature reading"
+    },
+    {
+      "element_id": "equip-M-218-temperature",
+      "bbox_normalized": [
+        0.905625,
+        0.495556,
+        0.940625,
+        0.511111
+      ],
+      "description": "M-218 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-temperature-critical",
+    "equip-P-209-temperature",
+    "equip-B-415-temperature",
+    "equip-C-104-temperature",
+    "equip-T-368-temperature",
+    "equip-H-247-temperature",
+    "equip-M-218-temperature"
+  ]
+}

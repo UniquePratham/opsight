@@ -1,0 +1,8 @@
+rendering:
+  device_scale_factor: 1
+  settle_ms: 120
+  # Fonts are resolved from the host.  Documented in docs/METHODOLOGY.md: a host without
+  # Inter falls back to Segoe UI / Roboto / Arial, which changes glyph metrics but not the
+  # scenario, question or reference answer.
+  font_stack: "Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  mono_stack: "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"

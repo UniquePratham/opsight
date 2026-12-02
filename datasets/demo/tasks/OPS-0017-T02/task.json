@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0017-T02",
+  "scenario_id": "OPS-0017",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "question": "In the process schematic, which equipment appears between F-200 and P-105?",
+  "options": [
+    "V-338",
+    "H-224",
+    "P-105",
+    "F-200"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0017\\image.png",
+  "layout": "multi_column",
+  "theme": "high_contrast",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0008-T03",
+  "scenario_id": "OPS-0008",
+  "correct_answer": "V-123",
+  "canonical_answer": "v-123",
+  "calculation_trace": [
+    "Recorded anomaly: V-123 displays status CRITICAL while its readings imply NORMAL.",
+    "The equipment is V-123."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0040-T02",
+  "scenario_id": "OPS-0040",
+  "correct_answer": "70.9",
+  "canonical_answer": "70.9",
+  "calculation_trace": [
+    "M-173 Temperature reads 70.9 \u00b0C."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

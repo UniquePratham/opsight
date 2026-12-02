@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0026-T02",
+  "scenario_id": "OPS-0026",
+  "correct_answer": "P-209",
+  "canonical_answer": "p-209",
+  "calculation_trace": [
+    "Critical Temperature threshold is 85.1 \u00b0C.",
+    "P-209 reads 91.8, which is at or above the threshold."
+  ],
+  "difficulty": "medium",
+  "family": "threshold_reasoning",
+  "template": "exceeds_critical",
+  "validated": false,
+  "validation_notes": []
+}

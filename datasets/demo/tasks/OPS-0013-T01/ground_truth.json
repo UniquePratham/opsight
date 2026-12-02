@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0013-T01",
+  "scenario_id": "OPS-0013",
+  "correct_answer": "M-245",
+  "canonical_answer": "m-245",
+  "calculation_trace": [
+    "Schematic order is C-485 -> M-245 -> V-172 -> F-302 -> B-442 -> H-354; position 2 is M-245."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

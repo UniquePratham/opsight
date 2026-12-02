@@ -1,0 +1,37 @@
+generation:
+  layouts:
+    - grid
+    - sidebar
+    - multi_column
+    - equipment_centric
+    - alarm_focused
+    - chart_heavy
+  themes:
+    - dark
+    - light
+    - high_contrast
+    - compact
+  complexities:
+    - simple
+    - moderate
+    - dense
+  resolutions:
+    - [1280, 720]
+    - [1440, 900]
+    - [1600, 900]
+  equipment_min: 4
+  equipment_max: 7
+  anomaly_rate: 0.25
+  tasks_per_scenario: 3
+  history_points: 12
+
+rendering:
+  device_scale_factor: 1
+  font_stack: "Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  mono_stack: "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
+  settle_ms: 120
+
+validation:
+  min_evidence_contrast: 3.0
+  min_bbox_area: 0.00005
+  require_counterfactual: true

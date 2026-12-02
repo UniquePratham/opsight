@@ -1,0 +1,85 @@
+{
+  "task_id": "OPS-0027-T01",
+  "scenario_id": "OPS-0027",
+  "evidence_regions": [
+    {
+      "element_id": "panel-maintenance",
+      "bbox_normalized": [
+        0.339575,
+        0.358333,
+        0.660413,
+        0.501389
+      ],
+      "description": "Maintenance queue"
+    },
+    {
+      "element_id": "equip-T-495-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.329167,
+        0.06571,
+        0.348611
+      ],
+      "description": "T-495 vibration reading"
+    },
+    {
+      "element_id": "equip-P-204-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.329167,
+        0.167444,
+        0.348611
+      ],
+      "description": "P-204 vibration reading"
+    },
+    {
+      "element_id": "equip-H-431-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.329167,
+        0.269177,
+        0.348611
+      ],
+      "description": "H-431 vibration reading"
+    },
+    {
+      "element_id": "equip-C-499-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.531944,
+        0.06571,
+        0.551389
+      ],
+      "description": "C-499 vibration reading"
+    },
+    {
+      "element_id": "equip-V-133-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.531944,
+        0.167444,
+        0.551389
+      ],
+      "description": "V-133 vibration reading"
+    },
+    {
+      "element_id": "equip-M-164-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.531944,
+        0.269177,
+        0.551389
+      ],
+      "description": "M-164 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "panel-maintenance",
+    "equip-T-495-vibration",
+    "equip-P-204-vibration",
+    "equip-H-431-vibration",
+    "equip-C-499-vibration",
+    "equip-V-133-vibration",
+    "equip-M-164-vibration"
+  ]
+}

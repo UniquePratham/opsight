@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0001-T01",
+  "scenario_id": "OPS-0001",
+  "correct_answer": "H-451",
+  "canonical_answer": "h-451",
+  "calculation_trace": [
+    "Maintenance queue names ['H-451', 'V-278'].",
+    "Of those, H-451 has the highest vibration at 4.8 mm/s."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "validated": false,
+  "validation_notes": []
+}

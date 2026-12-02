@@ -1,0 +1,107 @@
+{
+  "task_id": "OPS-0014-T02",
+  "scenario_id": "OPS-0014",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-pressure-warning",
+      "bbox_normalized": [
+        0.484609,
+        0.888698,
+        0.495225,
+        0.90092
+      ],
+      "description": "Warning pressure threshold"
+    },
+    {
+      "element_id": "threshold-pressure-critical",
+      "bbox_normalized": [
+        0.49835,
+        0.888698,
+        0.5125,
+        0.90092
+      ],
+      "description": "Critical pressure threshold"
+    },
+    {
+      "element_id": "equip-T-197-pressure",
+      "bbox_normalized": [
+        0.856875,
+        0.171111,
+        0.891875,
+        0.186667
+      ],
+      "description": "T-197 pressure reading"
+    },
+    {
+      "element_id": "equip-M-329-pressure",
+      "bbox_normalized": [
+        0.944375,
+        0.171111,
+        0.979375,
+        0.186667
+      ],
+      "description": "M-329 pressure reading"
+    },
+    {
+      "element_id": "equip-C-267-pressure",
+      "bbox_normalized": [
+        0.856875,
+        0.333333,
+        0.891875,
+        0.348889
+      ],
+      "description": "C-267 pressure reading"
+    },
+    {
+      "element_id": "equip-F-171-pressure",
+      "bbox_normalized": [
+        0.944375,
+        0.333333,
+        0.979375,
+        0.348889
+      ],
+      "description": "F-171 pressure reading"
+    },
+    {
+      "element_id": "equip-V-308-pressure",
+      "bbox_normalized": [
+        0.856875,
+        0.495556,
+        0.891875,
+        0.511111
+      ],
+      "description": "V-308 pressure reading"
+    },
+    {
+      "element_id": "equip-P-154-pressure",
+      "bbox_normalized": [
+        0.944375,
+        0.495556,
+        0.979375,
+        0.511111
+      ],
+      "description": "P-154 pressure reading"
+    },
+    {
+      "element_id": "equip-B-428-pressure",
+      "bbox_normalized": [
+        0.856875,
+        0.657778,
+        0.891875,
+        0.673333
+      ],
+      "description": "B-428 pressure reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-pressure-warning",
+    "threshold-pressure-critical",
+    "equip-T-197-pressure",
+    "equip-M-329-pressure",
+    "equip-C-267-pressure",
+    "equip-F-171-pressure",
+    "equip-V-308-pressure",
+    "equip-P-154-pressure",
+    "equip-B-428-pressure"
+  ]
+}

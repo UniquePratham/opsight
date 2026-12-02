@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0024-T01",
+  "scenario_id": "OPS-0024",
+  "correct_answer": "H-150",
+  "canonical_answer": "h-150",
+  "calculation_trace": [
+    "Maintenance queue names ['F-353', 'H-150', 'M-419'].",
+    "Of those, H-150 has the highest vibration at 6.1 mm/s."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0016-T01",
+  "scenario_id": "OPS-0016",
+  "correct_answer": "2.6",
+  "canonical_answer": "2.6",
+  "calculation_trace": [
+    "C-159 Vibration reads 2.6 mm/s."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

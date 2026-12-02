@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0020-T03",
+  "scenario_id": "OPS-0020",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "question": "In the process schematic, which equipment appears immediately before H-118?",
+  "options": [
+    "F-409",
+    "T-168",
+    "C-334",
+    "H-118"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0020\\image.png",
+  "layout": "sidebar",
+  "theme": "dark",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

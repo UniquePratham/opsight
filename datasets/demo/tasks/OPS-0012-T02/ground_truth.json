@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0012-T02",
+  "scenario_id": "OPS-0012",
+  "correct_answer": "V-430",
+  "canonical_answer": "v-430",
+  "calculation_trace": [
+    "Read Temperature for all 6 equipment items.",
+    "Maximum is 75.5 \u00b0C on V-430."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

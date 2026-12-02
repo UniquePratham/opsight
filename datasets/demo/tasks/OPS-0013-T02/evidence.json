@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0013-T02",
+  "scenario_id": "OPS-0013",
+  "evidence_regions": [
+    {
+      "element_id": "equip-F-302-status",
+      "bbox_normalized": [
+        0.171313,
+        0.416667,
+        0.216492,
+        0.441667
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.009375,
+        0.505686,
+        0.3302,
+        0.764019
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-F-302-status",
+    "panel-thresholds"
+  ]
+}

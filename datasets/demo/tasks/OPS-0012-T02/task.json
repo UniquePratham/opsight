@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0012-T02",
+  "scenario_id": "OPS-0012",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "question": "Which equipment identifier shows the highest temperature reading?",
+  "options": [
+    "T-205",
+    "V-430",
+    "F-454",
+    "B-368"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0012\\image.png",
+  "layout": "alarm_focused",
+  "theme": "light",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

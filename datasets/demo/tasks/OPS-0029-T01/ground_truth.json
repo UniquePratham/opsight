@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0029-T01",
+  "scenario_id": "OPS-0029",
+  "correct_answer": "F-283",
+  "canonical_answer": "f-283",
+  "calculation_trace": [
+    "F-283 displays CRITICAL.",
+    "Its readings imply NORMAL against the displayed thresholds."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "status_inconsistent",
+  "validated": false,
+  "validation_notes": []
+}

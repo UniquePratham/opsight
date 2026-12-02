@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0011-T01",
+  "scenario_id": "OPS-0011",
+  "correct_answer": "M-200",
+  "canonical_answer": "m-200",
+  "calculation_trace": [
+    "Schematic order is H-199 -> F-499 -> V-388 -> M-200 -> C-436 -> T-263 -> P-281; position 4 is M-200."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

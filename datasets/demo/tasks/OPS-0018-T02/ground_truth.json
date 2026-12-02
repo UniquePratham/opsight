@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0018-T02",
+  "scenario_id": "OPS-0018",
+  "correct_answer": "F-494",
+  "canonical_answer": "f-494",
+  "calculation_trace": [
+    "Compare first and last plotted point of each Temperature series.",
+    "F-494 rises by 23.2 \u00b0C, the largest increase."
+  ],
+  "difficulty": "hard",
+  "family": "chart_trend",
+  "template": "largest_trend",
+  "validated": false,
+  "validation_notes": []
+}

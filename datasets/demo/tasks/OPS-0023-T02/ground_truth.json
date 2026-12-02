@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0023-T02",
+  "scenario_id": "OPS-0023",
+  "correct_answer": "88.7",
+  "canonical_answer": "88.7",
+  "calculation_trace": [
+    "Alarm panel lists V-148 at CRITICAL severity.",
+    "Equipment panel shows V-148 temperature 88.7 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

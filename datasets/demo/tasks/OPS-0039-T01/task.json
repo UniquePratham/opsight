@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0039-T01",
+  "scenario_id": "OPS-0039",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "question": "In the process schematic, which equipment appears between C-442 and V-403?",
+  "options": [
+    "H-193",
+    "M-208",
+    "V-403",
+    "P-105"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0039\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

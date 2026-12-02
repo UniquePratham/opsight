@@ -1,0 +1,52 @@
+{
+  "task_id": "OPS-0022-T01",
+  "scenario_id": "OPS-0022",
+  "evidence_regions": [
+    {
+      "element_id": "equip-M-118-pressure",
+      "bbox_normalized": [
+        0.07915,
+        0.463889,
+        0.127844,
+        0.483333
+      ],
+      "description": "M-118 pressure reading"
+    },
+    {
+      "element_id": "equip-C-316-pressure",
+      "bbox_normalized": [
+        0.198413,
+        0.463889,
+        0.247107,
+        0.483333
+      ],
+      "description": "C-316 pressure reading"
+    },
+    {
+      "element_id": "equip-P-329-pressure",
+      "bbox_normalized": [
+        0.317664,
+        0.463889,
+        0.366357,
+        0.483333
+      ],
+      "description": "P-329 pressure reading"
+    },
+    {
+      "element_id": "equip-F-423-pressure",
+      "bbox_normalized": [
+        0.436926,
+        0.463889,
+        0.48562,
+        0.483333
+      ],
+      "description": "F-423 pressure reading"
+    }
+  ],
+  "required_elements": [
+    "equip-M-118-pressure",
+    "equip-C-316-pressure",
+    "equip-P-329-pressure",
+    "equip-F-423-pressure"
+  ]
+}

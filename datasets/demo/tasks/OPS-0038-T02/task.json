@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0038-T02",
+  "scenario_id": "OPS-0038",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 3 in the process schematic, counting from the left?",
+  "options": [
+    "T-236",
+    "C-317",
+    "V-373",
+    "M-261"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0038\\image.png",
+  "layout": "grid",
+  "theme": "dark",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

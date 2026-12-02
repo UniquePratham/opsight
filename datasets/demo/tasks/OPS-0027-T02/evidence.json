@@ -1,0 +1,41 @@
+{
+  "task_id": "OPS-0027-T02",
+  "scenario_id": "OPS-0027",
+  "evidence_regions": [
+    {
+      "element_id": "schematic",
+      "bbox_normalized": [
+        0.349731,
+        0.566667,
+        0.650256,
+        0.968056
+      ],
+      "description": "Process schematic"
+    },
+    {
+      "element_id": "schematic-node-P-204",
+      "bbox_normalized": [
+        0.459779,
+        0.683978,
+        0.540296,
+        0.755008
+      ],
+      "description": "P-204 node"
+    },
+    {
+      "element_id": "schematic-node-T-495",
+      "bbox_normalized": [
+        0.349731,
+        0.683978,
+        0.430248,
+        0.755008
+      ],
+      "description": "T-495 node"
+    }
+  ],
+  "required_elements": [
+    "schematic",
+    "schematic-node-P-204",
+    "schematic-node-T-495"
+  ]
+}

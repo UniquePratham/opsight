@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0001-T03",
+  "scenario_id": "OPS-0001",
+  "family": "chart_trend",
+  "template": "largest_trend",
+  "question": "In the vibration history chart, which equipment shows the largest increase from the first plotted point to the last?",
+  "options": [
+    "F-453",
+    "P-127",
+    "V-278",
+    "H-451"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0001\\image.png",
+  "layout": "multi_column",
+  "theme": "compact",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0039-T01",
+  "scenario_id": "OPS-0039",
+  "correct_answer": "P-105",
+  "canonical_answer": "p-105",
+  "calculation_trace": [
+    "Schematic order is M-208 -> C-442 -> P-105 -> V-403 -> H-193.",
+    "C-442 and V-403 are separated by exactly one node: P-105."
+  ],
+  "difficulty": "hard",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "validated": false,
+  "validation_notes": []
+}

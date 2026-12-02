@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0037-T01",
+  "scenario_id": "OPS-0037",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "question": "In the process schematic, which equipment appears between H-454 and M-222?",
+  "options": [
+    "T-102",
+    "P-136",
+    "F-139",
+    "B-115"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0037\\image.png",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

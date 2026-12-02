@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0012-T03",
+  "scenario_id": "OPS-0012",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "question": "In the process schematic, which equipment appears immediately before P-408?",
+  "options": [
+    "T-205",
+    "B-368",
+    "V-430",
+    "M-298"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0012\\image.png",
+  "layout": "alarm_focused",
+  "theme": "light",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

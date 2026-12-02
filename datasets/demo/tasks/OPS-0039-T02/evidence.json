@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0039-T02",
+  "scenario_id": "OPS-0039",
+  "evidence_regions": [
+    {
+      "element_id": "equip-M-208-temperature",
+      "bbox_normalized": [
+        0.022917,
+        0.231111,
+        0.054514,
+        0.246667
+      ],
+      "description": "M-208 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "equip-M-208-temperature"
+  ]
+}

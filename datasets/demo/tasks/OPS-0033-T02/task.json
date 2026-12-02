@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0033-T02",
+  "scenario_id": "OPS-0033",
+  "family": "threshold_reasoning",
+  "template": "status_inconsistent",
+  "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+  "options": [
+    "F-213",
+    "T-341",
+    "B-496",
+    "P-265"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0033\\image.png",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

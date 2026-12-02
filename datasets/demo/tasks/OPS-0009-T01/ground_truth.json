@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0009-T01",
+  "scenario_id": "OPS-0009",
+  "correct_answer": "T-150",
+  "canonical_answer": "t-150",
+  "calculation_trace": [
+    "Schematic order is M-366 -> H-107 -> F-295 -> T-150; position 4 is T-150."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

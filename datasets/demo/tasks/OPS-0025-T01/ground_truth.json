@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0025-T01",
+  "scenario_id": "OPS-0025",
+  "correct_answer": "59.7",
+  "canonical_answer": "59.7",
+  "calculation_trace": [
+    "Alarm panel lists F-207 at CRITICAL severity.",
+    "Equipment panel shows F-207 temperature 59.7 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

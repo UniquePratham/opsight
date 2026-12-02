@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0003-T03",
+  "scenario_id": "OPS-0003",
+  "correct_answer": "H-256",
+  "canonical_answer": "h-256",
+  "calculation_trace": [
+    "Read Pressure for all 4 equipment items.",
+    "Maximum is 14.0 bar on H-256."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

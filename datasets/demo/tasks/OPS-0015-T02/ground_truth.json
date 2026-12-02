@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0015-T02",
+  "scenario_id": "OPS-0015",
+  "correct_answer": "B-211",
+  "canonical_answer": "b-211",
+  "calculation_trace": [
+    "Schematic order is T-130 -> B-211 -> H-136 -> C-351 -> F-303; position 2 is B-211."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

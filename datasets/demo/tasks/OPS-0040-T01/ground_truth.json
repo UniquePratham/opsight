@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0040-T01",
+  "scenario_id": "OPS-0040",
+  "correct_answer": "F-218",
+  "canonical_answer": "f-218",
+  "calculation_trace": [
+    "Schematic order is T-318 -> F-218 -> B-140 -> M-173; position 2 is F-218."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0006-T02",
+  "scenario_id": "OPS-0006",
+  "correct_answer": "V-490",
+  "canonical_answer": "v-490",
+  "calculation_trace": [
+    "Recorded anomaly: V-490 displays status CRITICAL while its readings imply WARNING.",
+    "The equipment is V-490."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0033-T01",
+  "scenario_id": "OPS-0033",
+  "evidence_regions": [
+    {
+      "element_id": "equip-B-496-status",
+      "bbox_normalized": [
+        0.763027,
+        0.376667,
+        0.793955,
+        0.393333
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.60916,
+        0.617778,
+        0.9925,
+        0.697778
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-B-496-status",
+    "panel-thresholds"
+  ]
+}

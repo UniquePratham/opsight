@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0026-T03",
+  "scenario_id": "OPS-0026",
+  "correct_answer": "91.8",
+  "canonical_answer": "91.8",
+  "calculation_trace": [
+    "Alarm panel lists P-209 at CRITICAL severity.",
+    "Equipment panel shows P-209 temperature 91.8 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

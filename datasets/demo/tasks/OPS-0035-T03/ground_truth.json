@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0035-T03",
+  "scenario_id": "OPS-0035",
+  "correct_answer": "M-122",
+  "canonical_answer": "m-122",
+  "calculation_trace": [
+    "First CRITICAL alarm names M-122: 'Motor current exceeded critical threshold'."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "validated": false,
+  "validation_notes": []
+}

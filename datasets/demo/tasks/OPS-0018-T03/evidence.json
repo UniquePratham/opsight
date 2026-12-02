@@ -1,0 +1,85 @@
+{
+  "task_id": "OPS-0018-T03",
+  "scenario_id": "OPS-0018",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-pressure-warning",
+      "bbox_normalized": [
+        0.273177,
+        0.608889,
+        0.284972,
+        0.621111
+      ],
+      "description": "Warning pressure threshold"
+    },
+    {
+      "element_id": "threshold-pressure-critical",
+      "bbox_normalized": [
+        0.288444,
+        0.608889,
+        0.304167,
+        0.621111
+      ],
+      "description": "Critical pressure threshold"
+    },
+    {
+      "element_id": "equip-B-276-pressure",
+      "bbox_normalized": [
+        0.058681,
+        0.231111,
+        0.090278,
+        0.246667
+      ],
+      "description": "B-276 pressure reading"
+    },
+    {
+      "element_id": "equip-F-494-pressure",
+      "bbox_normalized": [
+        0.212847,
+        0.231111,
+        0.244444,
+        0.246667
+      ],
+      "description": "F-494 pressure reading"
+    },
+    {
+      "element_id": "equip-V-247-pressure",
+      "bbox_normalized": [
+        0.058681,
+        0.361111,
+        0.090278,
+        0.376667
+      ],
+      "description": "V-247 pressure reading"
+    },
+    {
+      "element_id": "equip-P-388-pressure",
+      "bbox_normalized": [
+        0.212847,
+        0.361111,
+        0.244444,
+        0.376667
+      ],
+      "description": "P-388 pressure reading"
+    },
+    {
+      "element_id": "equip-C-348-pressure",
+      "bbox_normalized": [
+        0.058681,
+        0.491111,
+        0.090278,
+        0.506667
+      ],
+      "description": "C-348 pressure reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-pressure-warning",
+    "threshold-pressure-critical",
+    "equip-B-276-pressure",
+    "equip-F-494-pressure",
+    "equip-V-247-pressure",
+    "equip-P-388-pressure",
+    "equip-C-348-pressure"
+  ]
+}

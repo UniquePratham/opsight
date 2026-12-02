@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0008-T02",
+  "scenario_id": "OPS-0008",
+  "evidence_regions": [
+    {
+      "element_id": "schematic",
+      "bbox_normalized": [
+        0.150781,
+        0.89605,
+        0.980469,
+        0.965278
+      ],
+      "description": "Process schematic"
+    },
+    {
+      "element_id": "schematic-node-F-484",
+      "bbox_normalized": [
+        0.463195,
+        0.89605,
+        0.551234,
+        0.965278
+      ],
+      "description": "F-484 node"
+    }
+  ],
+  "required_elements": [
+    "schematic",
+    "schematic-node-F-484"
+  ]
+}

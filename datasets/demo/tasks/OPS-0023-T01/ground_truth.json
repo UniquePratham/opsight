@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0023-T01",
+  "scenario_id": "OPS-0023",
+  "correct_answer": "P-324",
+  "canonical_answer": "p-324",
+  "calculation_trace": [
+    "Schematic order is V-148 -> P-324 -> H-107 -> F-103 -> C-487 -> M-488; position 2 is P-324."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

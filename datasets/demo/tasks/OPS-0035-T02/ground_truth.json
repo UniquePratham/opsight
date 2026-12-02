@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0035-T02",
+  "scenario_id": "OPS-0035",
+  "correct_answer": "55.1",
+  "canonical_answer": "55.1",
+  "calculation_trace": [
+    "Alarm panel lists M-122 at CRITICAL severity.",
+    "Equipment panel shows M-122 temperature 55.1 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

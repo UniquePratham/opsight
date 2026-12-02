@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0016-T01",
+  "scenario_id": "OPS-0016",
+  "evidence_regions": [
+    {
+      "element_id": "equip-C-159-vibration",
+      "bbox_normalized": [
+        0.219857,
+        0.258889,
+        0.252007,
+        0.276667
+      ],
+      "description": "C-159 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "equip-C-159-vibration"
+  ]
+}

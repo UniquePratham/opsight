@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0018-T02",
+  "scenario_id": "OPS-0018",
+  "family": "chart_trend",
+  "template": "largest_trend",
+  "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+  "options": [
+    "F-494",
+    "C-348",
+    "P-388",
+    "V-247"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0018\\image.png",
+  "layout": "multi_column",
+  "theme": "compact",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

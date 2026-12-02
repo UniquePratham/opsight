@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0017-T03",
+  "scenario_id": "OPS-0017",
+  "family": "threshold_reasoning",
+  "template": "exceeds_critical",
+  "question": "Using the displayed alarm thresholds, which equipment is at or above the critical vibration threshold?",
+  "options": [
+    "P-105",
+    "C-269",
+    "T-312",
+    "V-338"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0017\\image.png",
+  "layout": "multi_column",
+  "theme": "high_contrast",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0020-T03",
+  "scenario_id": "OPS-0020",
+  "correct_answer": "C-334",
+  "canonical_answer": "c-334",
+  "calculation_trace": [
+    "Schematic order is C-334 -> H-118 -> T-168 -> P-187 -> F-409.",
+    "H-118 is at position 2; the node before it is C-334."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

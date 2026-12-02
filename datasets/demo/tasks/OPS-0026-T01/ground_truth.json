@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0026-T01",
+  "scenario_id": "OPS-0026",
+  "correct_answer": "P-209",
+  "canonical_answer": "p-209",
+  "calculation_trace": [
+    "Read the rightmost point of each Temperature series.",
+    "P-209 ends at 91.8 \u00b0C, the highest."
+  ],
+  "difficulty": "medium",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "validated": false,
+  "validation_notes": []
+}

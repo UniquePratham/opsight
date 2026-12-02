@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0032-T02",
+  "scenario_id": "OPS-0032",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "question": "Which equipment is above its warning vibration threshold but below its critical threshold?",
+  "options": [
+    "T-378",
+    "V-427",
+    "M-419",
+    "F-121"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0032\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

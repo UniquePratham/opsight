@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0033-T02",
+  "scenario_id": "OPS-0033",
+  "correct_answer": "B-496",
+  "canonical_answer": "b-496",
+  "calculation_trace": [
+    "B-496 displays CRITICAL.",
+    "Its readings imply NORMAL against the displayed thresholds."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "status_inconsistent",
+  "validated": false,
+  "validation_notes": []
+}

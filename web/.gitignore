@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+src/data/dataset.json
+public/tasks/
+public/scenarios/
+public/charts/
+_shots/
+*.tsbuildinfo
+next-env.d.ts
+.vercel

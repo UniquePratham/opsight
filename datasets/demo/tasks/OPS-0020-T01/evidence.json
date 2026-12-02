@@ -1,0 +1,85 @@
+{
+  "task_id": "OPS-0020-T01",
+  "scenario_id": "OPS-0020",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-temperature-warning",
+      "bbox_normalized": [
+        0.700098,
+        0.413889,
+        0.809531,
+        0.440556
+      ],
+      "description": "Warning temperature threshold"
+    },
+    {
+      "element_id": "threshold-temperature-critical",
+      "bbox_normalized": [
+        0.809531,
+        0.413889,
+        0.910264,
+        0.440556
+      ],
+      "description": "Critical temperature threshold"
+    },
+    {
+      "element_id": "equip-C-334-temperature",
+      "bbox_normalized": [
+        0.1275,
+        0.258889,
+        0.165166,
+        0.276667
+      ],
+      "description": "C-334 temperature reading"
+    },
+    {
+      "element_id": "equip-H-118-temperature",
+      "bbox_normalized": [
+        0.272393,
+        0.258889,
+        0.310059,
+        0.276667
+      ],
+      "description": "H-118 temperature reading"
+    },
+    {
+      "element_id": "equip-T-168-temperature",
+      "bbox_normalized": [
+        0.417285,
+        0.258889,
+        0.454951,
+        0.276667
+      ],
+      "description": "T-168 temperature reading"
+    },
+    {
+      "element_id": "equip-P-187-temperature",
+      "bbox_normalized": [
+        0.562178,
+        0.258889,
+        0.599854,
+        0.276667
+      ],
+      "description": "P-187 temperature reading"
+    },
+    {
+      "element_id": "equip-F-409-temperature",
+      "bbox_normalized": [
+        0.70708,
+        0.258889,
+        0.744746,
+        0.276667
+      ],
+      "description": "F-409 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-temperature-warning",
+    "threshold-temperature-critical",
+    "equip-C-334-temperature",
+    "equip-H-118-temperature",
+    "equip-T-168-temperature",
+    "equip-P-187-temperature",
+    "equip-F-409-temperature"
+  ]
+}

@@ -1,0 +1,1529 @@
+{
+  "scenario_id": "OPS-0008",
+  "layout": "sidebar",
+  "theme": "dark",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "elements": [
+    {
+      "element_id": "header",
+      "text": "OPSIGHT Delta Fabrication Site Compression Bay 2026-11-24 19:38:00 LIVE",
+      "bbox_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        0.063889
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "facility",
+      "text": "Delta Fabrication Site Compression Bay",
+      "bbox_normalized": [
+        0.092944,
+        0.019444,
+        0.264209,
+        0.043056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "area",
+      "text": "Compression Bay",
+      "bbox_normalized": [
+        0.198828,
+        0.022222,
+        0.264209,
+        0.043056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "timestamp",
+      "text": "2026-11-24 19:38:00",
+      "bbox_normalized": [
+        0.860498,
+        0.022222,
+        0.950281,
+        0.040278
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "nav-rail",
+      "text": "Overview Equipment Alarms Trends Maintenance Reports Shift B Operator: J. Okafor",
+      "bbox_normalized": [
+        0.0,
+        0.063889,
+        0.13125,
+        1.0
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-strip",
+      "text": "EQUIPMENT 6 CRITICAL 2 WARNING 2 NORMAL 2 AVG EFFICIENCY 84.5%",
+      "bbox_normalized": [
+        0.140625,
+        0.080556,
+        0.990625,
+        0.155556
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-equipment-count",
+      "text": "6",
+      "bbox_normalized": [
+        0.151562,
+        0.113889,
+        0.29906,
+        0.143056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-critical-count",
+      "text": "2",
+      "bbox_normalized": [
+        0.321716,
+        0.113889,
+        0.469214,
+        0.143056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-warning-count",
+      "text": "2",
+      "bbox_normalized": [
+        0.49187,
+        0.113889,
+        0.639368,
+        0.143056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-normal-count",
+      "text": "2",
+      "bbox_normalized": [
+        0.662024,
+        0.113889,
+        0.809521,
+        0.143056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "kpi-avg-efficiency",
+      "text": "84.5%",
+      "bbox_normalized": [
+        0.832178,
+        0.113889,
+        0.979688,
+        0.143056
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-equipment",
+      "text": "EQUIPMENT OVERVIEW C-335 CRITICAL Cooling Unit LINE D TEMPERATURE 34.7\u00b0C PRESSURE 10.8bar VIBRATION 8.2mm/s CURRENT 22.3A POWER 13.0kW M-426 WARNING Main Motor LINE A TEMPERATURE 54.9\u00b0C PRESSURE 6.0bar VIBRATION 2.1mm/s CURRENT 65.3A POWER 24.3kW F-484 WARNING Centrifugal Fan LINE B TEMPERATURE 59.4\u00b0C PRESSURE 3.7bar VIBRATION 2.1mm/s CURRENT 33.5A POWER 48.8kW H-114 NORMAL Heat Exchanger LINE D TEMPERATURE 65.0\u00b0C PRESSURE 8.1bar VIBRATION 2.4mm/s CURRENT 19.2A POWER 12.9kW V-123 CRITICAL Compressor LINE D TEMPERATURE 60.0\u00b0C PRESSURE 8.2bar VIBRATION 1.6mm/s CURRENT 50.7A POWER 36.6kW B-405 NORMAL Conveyor Belt LINE B TEMPERATURE 57.8\u00b0C PRESSURE 4.2bar VIBRATION 3.0mm/s CURRENT 16.5A POWER 9.3kW",
+      "bbox_normalized": [
+        0.140625,
+        0.172222,
+        0.990625,
+        0.555773
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-card",
+      "text": "C-335 CRITICAL Cooling Unit LINE D TEMPERATURE 34.7\u00b0C PRESSURE 10.8bar VIBRATION 8.2mm/s CURRENT 22.3A POWER 13.0kW",
+      "bbox_normalized": [
+        0.150781,
+        0.220833,
+        0.35293,
+        0.408333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-id",
+      "text": "C-335",
+      "bbox_normalized": [
+        0.159375,
+        0.234028,
+        0.188525,
+        0.257639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.299158,
+        0.233333,
+        0.344336,
+        0.258333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-type",
+      "text": "Cooling Unit",
+      "bbox_normalized": [
+        0.159375,
+        0.259722,
+        0.344336,
+        0.279167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-line",
+      "text": "LINE D",
+      "bbox_normalized": [
+        0.159375,
+        0.279167,
+        0.344336,
+        0.295833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-temperature",
+      "text": "34.7\u00b0C",
+      "bbox_normalized": [
+        0.159375,
+        0.323611,
+        0.199756,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-pressure",
+      "text": "10.8bar",
+      "bbox_normalized": [
+        0.207568,
+        0.323611,
+        0.247949,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-vibration",
+      "text": "8.2mm/s",
+      "bbox_normalized": [
+        0.255762,
+        0.323611,
+        0.296143,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-current",
+      "text": "22.3A",
+      "bbox_normalized": [
+        0.303955,
+        0.323611,
+        0.344336,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-C-335-power",
+      "text": "13.0kW",
+      "bbox_normalized": [
+        0.159375,
+        0.372222,
+        0.344336,
+        0.394444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-card",
+      "text": "M-426 WARNING Main Motor LINE A TEMPERATURE 54.9\u00b0C PRESSURE 6.0bar VIBRATION 2.1mm/s CURRENT 65.3A POWER 24.3kW",
+      "bbox_normalized": [
+        0.359961,
+        0.220833,
+        0.562109,
+        0.408333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-id",
+      "text": "M-426",
+      "bbox_normalized": [
+        0.368555,
+        0.234028,
+        0.401086,
+        0.257639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.504602,
+        0.233333,
+        0.553516,
+        0.258333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-type",
+      "text": "Main Motor",
+      "bbox_normalized": [
+        0.368555,
+        0.259722,
+        0.553516,
+        0.279167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-line",
+      "text": "LINE A",
+      "bbox_normalized": [
+        0.368555,
+        0.279167,
+        0.553516,
+        0.295833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-temperature",
+      "text": "54.9\u00b0C",
+      "bbox_normalized": [
+        0.368555,
+        0.323611,
+        0.408936,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-pressure",
+      "text": "6.0bar",
+      "bbox_normalized": [
+        0.416748,
+        0.323611,
+        0.457129,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-vibration",
+      "text": "2.1mm/s",
+      "bbox_normalized": [
+        0.464941,
+        0.323611,
+        0.505322,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-current",
+      "text": "65.3A",
+      "bbox_normalized": [
+        0.513135,
+        0.323611,
+        0.553516,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-M-426-power",
+      "text": "24.3kW",
+      "bbox_normalized": [
+        0.368555,
+        0.372222,
+        0.553516,
+        0.394444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-card",
+      "text": "F-484 WARNING Centrifugal Fan LINE B TEMPERATURE 59.4\u00b0C PRESSURE 3.7bar VIBRATION 2.1mm/s CURRENT 33.5A POWER 48.8kW",
+      "bbox_normalized": [
+        0.569141,
+        0.220833,
+        0.771289,
+        0.408333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-id",
+      "text": "F-484",
+      "bbox_normalized": [
+        0.577734,
+        0.234028,
+        0.605823,
+        0.257639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-status",
+      "text": "WARNING",
+      "bbox_normalized": [
+        0.713782,
+        0.233333,
+        0.762695,
+        0.258333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-type",
+      "text": "Centrifugal Fan",
+      "bbox_normalized": [
+        0.577734,
+        0.259722,
+        0.762695,
+        0.279167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-line",
+      "text": "LINE B",
+      "bbox_normalized": [
+        0.577734,
+        0.279167,
+        0.762695,
+        0.295833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-temperature",
+      "text": "59.4\u00b0C",
+      "bbox_normalized": [
+        0.577734,
+        0.323611,
+        0.618115,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-pressure",
+      "text": "3.7bar",
+      "bbox_normalized": [
+        0.625928,
+        0.323611,
+        0.666309,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-vibration",
+      "text": "2.1mm/s",
+      "bbox_normalized": [
+        0.674121,
+        0.323611,
+        0.714502,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-current",
+      "text": "33.5A",
+      "bbox_normalized": [
+        0.722314,
+        0.323611,
+        0.762695,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-F-484-power",
+      "text": "48.8kW",
+      "bbox_normalized": [
+        0.577734,
+        0.372222,
+        0.762695,
+        0.394444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-card",
+      "text": "H-114 NORMAL Heat Exchanger LINE D TEMPERATURE 65.0\u00b0C PRESSURE 8.1bar VIBRATION 2.4mm/s CURRENT 19.2A POWER 12.9kW",
+      "bbox_normalized": [
+        0.77832,
+        0.220833,
+        0.980469,
+        0.408333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-id",
+      "text": "H-114",
+      "bbox_normalized": [
+        0.786914,
+        0.234028,
+        0.817505,
+        0.257639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-status",
+      "text": "NORMAL",
+      "bbox_normalized": [
+        0.92738,
+        0.233333,
+        0.971875,
+        0.258333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-type",
+      "text": "Heat Exchanger",
+      "bbox_normalized": [
+        0.786914,
+        0.259722,
+        0.971875,
+        0.279167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-line",
+      "text": "LINE D",
+      "bbox_normalized": [
+        0.786914,
+        0.279167,
+        0.971875,
+        0.295833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-temperature",
+      "text": "65.0\u00b0C",
+      "bbox_normalized": [
+        0.786914,
+        0.323611,
+        0.827295,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-pressure",
+      "text": "8.1bar",
+      "bbox_normalized": [
+        0.835107,
+        0.323611,
+        0.875488,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-vibration",
+      "text": "2.4mm/s",
+      "bbox_normalized": [
+        0.883301,
+        0.323611,
+        0.923682,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-current",
+      "text": "19.2A",
+      "bbox_normalized": [
+        0.931494,
+        0.323611,
+        0.971875,
+        0.345833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-H-114-power",
+      "text": "12.9kW",
+      "bbox_normalized": [
+        0.786914,
+        0.372222,
+        0.971875,
+        0.394444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-card",
+      "text": "V-123 CRITICAL Compressor LINE D TEMPERATURE 60.0\u00b0C PRESSURE 8.2bar VIBRATION 1.6mm/s CURRENT 50.7A POWER 36.6kW",
+      "bbox_normalized": [
+        0.150781,
+        0.420833,
+        0.35293,
+        0.608333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-id",
+      "text": "V-123",
+      "bbox_normalized": [
+        0.159375,
+        0.434028,
+        0.188953,
+        0.457639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-status",
+      "text": "CRITICAL",
+      "bbox_normalized": [
+        0.299158,
+        0.433333,
+        0.344336,
+        0.458333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-type",
+      "text": "Compressor",
+      "bbox_normalized": [
+        0.159375,
+        0.459722,
+        0.344336,
+        0.479167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-line",
+      "text": "LINE D",
+      "bbox_normalized": [
+        0.159375,
+        0.479167,
+        0.344336,
+        0.495833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-temperature",
+      "text": "60.0\u00b0C",
+      "bbox_normalized": [
+        0.159375,
+        0.523611,
+        0.199756,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-pressure",
+      "text": "8.2bar",
+      "bbox_normalized": [
+        0.207568,
+        0.523611,
+        0.247949,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-vibration",
+      "text": "1.6mm/s",
+      "bbox_normalized": [
+        0.255762,
+        0.523611,
+        0.296143,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-current",
+      "text": "50.7A",
+      "bbox_normalized": [
+        0.303955,
+        0.523611,
+        0.344336,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-V-123-power",
+      "text": "36.6kW",
+      "bbox_normalized": [
+        0.159375,
+        0.572222,
+        0.344336,
+        0.594444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-card",
+      "text": "B-405 NORMAL Conveyor Belt LINE B TEMPERATURE 57.8\u00b0C PRESSURE 4.2bar VIBRATION 3.0mm/s CURRENT 16.5A POWER 9.3kW",
+      "bbox_normalized": [
+        0.359961,
+        0.420833,
+        0.562109,
+        0.608333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-id",
+      "text": "B-405",
+      "bbox_normalized": [
+        0.368555,
+        0.434028,
+        0.397876,
+        0.457639
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-status",
+      "text": "NORMAL",
+      "bbox_normalized": [
+        0.509021,
+        0.433333,
+        0.553516,
+        0.458333
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-type",
+      "text": "Conveyor Belt",
+      "bbox_normalized": [
+        0.368555,
+        0.459722,
+        0.553516,
+        0.479167
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-line",
+      "text": "LINE B",
+      "bbox_normalized": [
+        0.368555,
+        0.479167,
+        0.553516,
+        0.495833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-temperature",
+      "text": "57.8\u00b0C",
+      "bbox_normalized": [
+        0.368555,
+        0.523611,
+        0.408936,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-pressure",
+      "text": "4.2bar",
+      "bbox_normalized": [
+        0.416748,
+        0.523611,
+        0.457129,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-vibration",
+      "text": "3.0mm/s",
+      "bbox_normalized": [
+        0.464941,
+        0.523611,
+        0.505322,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-current",
+      "text": "16.5A",
+      "bbox_normalized": [
+        0.513135,
+        0.523611,
+        0.553516,
+        0.545833
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "equip-B-405-power",
+      "text": "9.3kW",
+      "bbox_normalized": [
+        0.368555,
+        0.572222,
+        0.553516,
+        0.594444
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-alarms",
+      "text": "ACTIVE ALARMS 3 CRITICAL C-335 Pressure exceeded critical threshold WARNING F-484 Power draw exceeded warning threshold WARNING M-426 Motor current exceeded warning threshold",
+      "bbox_normalized": [
+        0.140625,
+        0.572439,
+        0.560937,
+        0.830773
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0",
+      "text": "CRITICAL C-335 Pressure exceeded critical threshold",
+      "bbox_normalized": [
+        0.150781,
+        0.622439,
+        0.550781,
+        0.657161
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0-equipment",
+      "text": "C-335",
+      "bbox_normalized": [
+        0.2125,
+        0.630773,
+        0.260937,
+        0.648828
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-0-message",
+      "text": "Pressure exceeded critical threshold",
+      "bbox_normalized": [
+        0.267188,
+        0.629384,
+        0.545312,
+        0.650217
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1",
+      "text": "WARNING F-484 Power draw exceeded warning threshold",
+      "bbox_normalized": [
+        0.150781,
+        0.664106,
+        0.550781,
+        0.698828
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1-equipment",
+      "text": "F-484",
+      "bbox_normalized": [
+        0.2125,
+        0.672439,
+        0.260937,
+        0.690495
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-1-message",
+      "text": "Power draw exceeded warning threshold",
+      "bbox_normalized": [
+        0.267188,
+        0.67105,
+        0.545312,
+        0.691884
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2",
+      "text": "WARNING M-426 Motor current exceeded warning threshold",
+      "bbox_normalized": [
+        0.150781,
+        0.705773,
+        0.550781,
+        0.740495
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2-equipment",
+      "text": "M-426",
+      "bbox_normalized": [
+        0.2125,
+        0.714106,
+        0.260937,
+        0.732161
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "alarm-2-message",
+      "text": "Motor current exceeded warning threshold",
+      "bbox_normalized": [
+        0.267188,
+        0.712717,
+        0.545312,
+        0.73355
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-thresholds",
+      "text": "ALARM THRESHOLDS METRIC WARNING CRITICAL UNIT Temperature 73.8 86.8 \u00b0C Pressure 8.9 10.5 bar Vibration 5.0 6.9 mm/s Current 57.4 68.9 A Power 41.4 50.4 kW",
+      "bbox_normalized": [
+        0.570312,
+        0.572439,
+        0.990625,
+        0.830773
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-temperature-warning",
+      "text": "73.8",
+      "bbox_normalized": [
+        0.709729,
+        0.646745,
+        0.813953,
+        0.680078
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-temperature-critical",
+      "text": "86.8",
+      "bbox_normalized": [
+        0.813953,
+        0.646745,
+        0.909888,
+        0.680078
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-pressure-warning",
+      "text": "8.9",
+      "bbox_normalized": [
+        0.709729,
+        0.680078,
+        0.813953,
+        0.713411
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-pressure-critical",
+      "text": "10.5",
+      "bbox_normalized": [
+        0.813953,
+        0.680078,
+        0.909888,
+        0.713411
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-vibration-warning",
+      "text": "5.0",
+      "bbox_normalized": [
+        0.709729,
+        0.713411,
+        0.813953,
+        0.746745
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-vibration-critical",
+      "text": "6.9",
+      "bbox_normalized": [
+        0.813953,
+        0.713411,
+        0.909888,
+        0.746745
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-current-warning",
+      "text": "57.4",
+      "bbox_normalized": [
+        0.709729,
+        0.746745,
+        0.813953,
+        0.780078
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-current-critical",
+      "text": "68.9",
+      "bbox_normalized": [
+        0.813953,
+        0.746745,
+        0.909888,
+        0.780078
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-power-warning",
+      "text": "41.4",
+      "bbox_normalized": [
+        0.709729,
+        0.780078,
+        0.813953,
+        0.812717
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "threshold-power-critical",
+      "text": "50.4",
+      "bbox_normalized": [
+        0.813953,
+        0.780078,
+        0.909888,
+        0.812717
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "panel-schematic",
+      "text": "PROCESS SCHEMATIC C-335 Cooling Unit M-426 Main Motor F-484 Centrifugal Fan H-114 Heat Exchanger V-123 Compressor B-405 Conveyor Belt",
+      "bbox_normalized": [
+        0.140625,
+        0.847439,
+        0.990625,
+        0.983333
+      ],
+      "visible": true,
+      "kind": "panel",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic",
+      "text": "C-335Cooling UnitM-426Main MotorF-484Centrifugal FanH-114Heat ExchangerV-123CompressorB-405Conveyor Belt",
+      "bbox_normalized": [
+        0.150781,
+        0.89605,
+        0.980469,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "text",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-C-335",
+      "text": "C-335Cooling Unit",
+      "bbox_normalized": [
+        0.229552,
+        0.89605,
+        0.317591,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-M-426",
+      "text": "M-426Main Motor",
+      "bbox_normalized": [
+        0.346373,
+        0.89605,
+        0.434413,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-F-484",
+      "text": "F-484Centrifugal Fan",
+      "bbox_normalized": [
+        0.463195,
+        0.89605,
+        0.551234,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-H-114",
+      "text": "H-114Heat Exchanger",
+      "bbox_normalized": [
+        0.580016,
+        0.89605,
+        0.668055,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-V-123",
+      "text": "V-123Compressor",
+      "bbox_normalized": [
+        0.696837,
+        0.89605,
+        0.784877,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    },
+    {
+      "element_id": "schematic-node-B-405",
+      "text": "B-405Conveyor Belt",
+      "bbox_normalized": [
+        0.813659,
+        0.89605,
+        0.901698,
+        0.965278
+      ],
+      "visible": true,
+      "kind": "node",
+      "chart_series": [],
+      "chart_axis": null,
+      "chart_kind": null
+    }
+  ],
+  "image_sha256": "841f0b880f3f5c1d84bcaa7041ad62b601ce069cb79fe46daa23c9d6a0b4380c",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0008\\image.png",
+  "renderer_version": "1.0.0"
+}

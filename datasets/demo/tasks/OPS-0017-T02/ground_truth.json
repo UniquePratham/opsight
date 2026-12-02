@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0017-T02",
+  "scenario_id": "OPS-0017",
+  "correct_answer": "H-224",
+  "canonical_answer": "h-224",
+  "calculation_trace": [
+    "Schematic order is C-269 -> F-200 -> H-224 -> P-105 -> V-338 -> T-312.",
+    "F-200 and P-105 are separated by exactly one node: H-224."
+  ],
+  "difficulty": "hard",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "validated": false,
+  "validation_notes": []
+}

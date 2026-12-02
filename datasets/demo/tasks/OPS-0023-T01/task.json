@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0023-T01",
+  "scenario_id": "OPS-0023",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 2 in the process schematic, counting from the left?",
+  "options": [
+    "H-107",
+    "V-148",
+    "M-488",
+    "P-324"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0023\\image.png",
+  "layout": "sidebar",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

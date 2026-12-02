@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0026-T02",
+  "scenario_id": "OPS-0026",
+  "family": "threshold_reasoning",
+  "template": "exceeds_critical",
+  "question": "Using the displayed alarm thresholds, which equipment is at or above the critical temperature threshold?",
+  "options": [
+    "M-218",
+    "T-368",
+    "H-247",
+    "P-209"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0026\\image.png",
+  "layout": "chart_heavy",
+  "theme": "light",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

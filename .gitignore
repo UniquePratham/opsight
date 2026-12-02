@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+runs/
+.cactus/
+
+# Generated datasets are large. The demo dataset is committed because the deployed
+# site is built from it; the HTML source of each dashboard is not needed.
+datasets/*
+!datasets/demo/
+datasets/demo/scenarios/*/dashboard.html
+
+# Reports are regenerated, but the latest one is committed for the same reason.
+reports/*
+!reports/latest/
+reports/latest/counterfactuals/
+
+# Deck build scratch
+_tpl/
+_deck_assets/
+_deckcheck/
+_dc/
+_shots/
+web/_shots/

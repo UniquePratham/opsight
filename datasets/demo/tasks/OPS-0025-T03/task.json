@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0025-T03",
+  "scenario_id": "OPS-0025",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "question": "In the process schematic, which equipment appears between T-396 and P-136?",
+  "options": [
+    "M-226",
+    "B-444",
+    "C-138",
+    "F-207"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0025\\image.png",
+  "layout": "grid",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

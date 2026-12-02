@@ -1,0 +1,74 @@
+{
+  "task_id": "OPS-0012-T02",
+  "scenario_id": "OPS-0012",
+  "evidence_regions": [
+    {
+      "element_id": "equip-B-368-temperature",
+      "bbox_normalized": [
+        0.022917,
+        0.397778,
+        0.055046,
+        0.413333
+      ],
+      "description": "B-368 temperature reading"
+    },
+    {
+      "element_id": "equip-F-454-temperature",
+      "bbox_normalized": [
+        0.142914,
+        0.397778,
+        0.175043,
+        0.413333
+      ],
+      "description": "F-454 temperature reading"
+    },
+    {
+      "element_id": "equip-T-205-temperature",
+      "bbox_normalized": [
+        0.262912,
+        0.397778,
+        0.295041,
+        0.413333
+      ],
+      "description": "T-205 temperature reading"
+    },
+    {
+      "element_id": "equip-P-408-temperature",
+      "bbox_normalized": [
+        0.38291,
+        0.397778,
+        0.415039,
+        0.413333
+      ],
+      "description": "P-408 temperature reading"
+    },
+    {
+      "element_id": "equip-M-298-temperature",
+      "bbox_normalized": [
+        0.502908,
+        0.397778,
+        0.535037,
+        0.413333
+      ],
+      "description": "M-298 temperature reading"
+    },
+    {
+      "element_id": "equip-V-430-temperature",
+      "bbox_normalized": [
+        0.022917,
+        0.527778,
+        0.055046,
+        0.543333
+      ],
+      "description": "V-430 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "equip-B-368-temperature",
+    "equip-F-454-temperature",
+    "equip-T-205-temperature",
+    "equip-P-408-temperature",
+    "equip-M-298-temperature",
+    "equip-V-430-temperature"
+  ]
+}

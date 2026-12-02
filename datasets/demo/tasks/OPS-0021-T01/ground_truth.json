@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0021-T01",
+  "scenario_id": "OPS-0021",
+  "correct_answer": "H-388",
+  "canonical_answer": "h-388",
+  "calculation_trace": [
+    "First CRITICAL alarm names H-388: 'Vibration exceeded critical threshold'."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "validated": false,
+  "validation_notes": []
+}

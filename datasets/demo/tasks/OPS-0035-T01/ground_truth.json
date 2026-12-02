@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0035-T01",
+  "scenario_id": "OPS-0035",
+  "correct_answer": "H-233",
+  "canonical_answer": "h-233",
+  "calculation_trace": [
+    "Schematic order is V-343 -> H-233 -> M-122 -> T-123 -> F-156 -> C-461 -> P-268.",
+    "M-122 is at position 3; the node before it is H-233."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0016-T02",
+  "scenario_id": "OPS-0016",
+  "evidence_regions": [
+    {
+      "element_id": "schematic",
+      "bbox_normalized": [
+        0.134028,
+        0.833559,
+        0.982639,
+        0.888333
+      ],
+      "description": "Process schematic"
+    },
+    {
+      "element_id": "schematic-node-T-197",
+      "bbox_normalized": [
+        0.468283,
+        0.833559,
+        0.545682,
+        0.888333
+      ],
+      "description": "T-197 node"
+    }
+  ],
+  "required_elements": [
+    "schematic",
+    "schematic-node-T-197"
+  ]
+}

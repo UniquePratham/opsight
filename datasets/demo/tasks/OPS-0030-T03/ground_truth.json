@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0030-T03",
+  "scenario_id": "OPS-0030",
+  "correct_answer": "C-214",
+  "canonical_answer": "c-214",
+  "calculation_trace": [
+    "Schematic order is F-106 -> P-476 -> H-110 -> C-214 -> B-261 -> M-358; position 4 is C-214."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

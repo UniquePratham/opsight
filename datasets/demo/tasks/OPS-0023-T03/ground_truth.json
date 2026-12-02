@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0023-T03",
+  "scenario_id": "OPS-0023",
+  "correct_answer": "P-324",
+  "canonical_answer": "p-324",
+  "calculation_trace": [
+    "Read Vibration for all 6 equipment items.",
+    "Maximum is 3.8 mm/s on P-324."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "highest_metric",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0027-T02",
+  "scenario_id": "OPS-0027",
+  "correct_answer": "T-495",
+  "canonical_answer": "t-495",
+  "calculation_trace": [
+    "Schematic order is T-495 -> P-204 -> H-431 -> C-499 -> V-133 -> M-164.",
+    "P-204 is at position 2; the node before it is T-495."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

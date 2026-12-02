@@ -1,0 +1,48 @@
+# Model registry.  Every entry is optional; a model whose credentials are absent is
+# reported as "skipped" rather than scored as a failure.
+models:
+  mirage:
+    provider: mirage
+    model_id: Cactus-Compute/mirage
+    timeout: 180
+    max_retries: 0
+    requests_per_minute: 600
+    extra:
+      mode: decision
+
+  # Separate, clearly-labelled perception-only experiment: OCR the image and match the
+  # option text. Reported independently; never mixed into the decision-form score.
+  mirage-ocr:
+    provider: mirage
+    model_id: Cactus-Compute/mirage
+    timeout: 180
+    max_retries: 0
+    requests_per_minute: 600
+    extra:
+      mode: ocr
+
+  openai:
+    provider: openai_compatible
+    model_id_env: OPENAI_MODEL
+    base_url_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    timeout: 60
+    max_retries: 2
+    requests_per_minute: 60
+
+  gemini:
+    provider: gemini
+    model_id_env: GEMINI_MODEL
+    api_key_env: GEMINI_API_KEY
+    timeout: 60
+    max_retries: 2
+    requests_per_minute: 60
+
+  # Deterministic offline adapter used by the test suite and for pipeline demonstrations.
+  mock:
+    provider: mock
+    timeout: 5
+    max_retries: 0
+    requests_per_minute: 0
+    extra:
+      strategy: correct

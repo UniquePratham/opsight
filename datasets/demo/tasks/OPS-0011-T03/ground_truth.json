@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0011-T03",
+  "scenario_id": "OPS-0011",
+  "correct_answer": "Line B",
+  "canonical_answer": "line b",
+  "calculation_trace": [
+    "CRITICAL alarm names H-199.",
+    "H-199 is assigned to Line B."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_line",
+  "validated": false,
+  "validation_notes": []
+}

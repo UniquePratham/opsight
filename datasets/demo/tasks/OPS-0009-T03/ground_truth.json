@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0009-T03",
+  "scenario_id": "OPS-0009",
+  "correct_answer": "H-107",
+  "canonical_answer": "h-107",
+  "calculation_trace": [
+    "Read the rightmost point of each Pressure series.",
+    "H-107 ends at 9.7 bar, the highest."
+  ],
+  "difficulty": "medium",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "validated": false,
+  "validation_notes": []
+}

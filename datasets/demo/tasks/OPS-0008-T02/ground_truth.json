@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0008-T02",
+  "scenario_id": "OPS-0008",
+  "correct_answer": "F-484",
+  "canonical_answer": "f-484",
+  "calculation_trace": [
+    "Schematic order is C-335 -> M-426 -> F-484 -> H-114 -> V-123 -> B-405; position 3 is F-484."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

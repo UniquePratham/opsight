@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0029-T02",
+  "scenario_id": "OPS-0029",
+  "seed": 889466943,
+  "generator_version": "1.0.0",
+  "renderer_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "image_sha256": "20b04b9f30291e613b0805a36fdcefb7390963ab0b012599fcc081d0f0060b19",
+  "config_hash": "9afa5bd41041b187",
+  "timestamp": "2026-11-24 19:06:00",
+  "split": "test",
+  "counterfactual_of": null
+}

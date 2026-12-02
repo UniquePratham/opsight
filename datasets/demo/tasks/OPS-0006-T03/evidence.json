@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0006-T03",
+  "scenario_id": "OPS-0006",
+  "evidence_regions": [
+    {
+      "element_id": "equip-T-189-temperature",
+      "bbox_normalized": [
+        0.70708,
+        0.258889,
+        0.744746,
+        0.276667
+      ],
+      "description": "T-189 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "equip-T-189-temperature"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0010-T01",
+  "scenario_id": "OPS-0010",
+  "correct_answer": "47.8",
+  "canonical_answer": "47.8",
+  "calculation_trace": [
+    "Alarm panel lists B-468 at CRITICAL severity.",
+    "Equipment panel shows B-468 temperature 47.8 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

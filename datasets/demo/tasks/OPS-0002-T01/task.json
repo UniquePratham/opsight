@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0002-T01",
+  "scenario_id": "OPS-0002",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "question": "Which equipment appears in the maintenance queue and also has the highest vibration reading?",
+  "options": [
+    "V-371",
+    "C-482",
+    "B-489",
+    "M-122"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0002\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": true,
+  "distractor_count": 3
+}

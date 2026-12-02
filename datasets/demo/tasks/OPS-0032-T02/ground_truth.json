@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0032-T02",
+  "scenario_id": "OPS-0032",
+  "correct_answer": "V-427",
+  "canonical_answer": "v-427",
+  "calculation_trace": [
+    "Warning band is 4.7 to below 6.5 mm/s.",
+    "V-427 reads 5.2, inside that band."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "validated": false,
+  "validation_notes": []
+}

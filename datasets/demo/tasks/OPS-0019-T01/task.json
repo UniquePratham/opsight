@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0019-T01",
+  "scenario_id": "OPS-0019",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 3 in the process schematic, counting from the left?",
+  "options": [
+    "T-368",
+    "V-491",
+    "H-263",
+    "M-117"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0019\\image.png",
+  "layout": "sidebar",
+  "theme": "light",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

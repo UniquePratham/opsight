@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0030-T02",
+  "scenario_id": "OPS-0030",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "question": "Which equipment is above its warning temperature threshold but below its critical threshold?",
+  "options": [
+    "M-358",
+    "C-214",
+    "P-476",
+    "B-261"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0030\\image.png",
+  "layout": "sidebar",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

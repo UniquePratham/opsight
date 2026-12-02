@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0032-T01",
+  "scenario_id": "OPS-0032",
+  "correct_answer": "P-202",
+  "canonical_answer": "p-202",
+  "calculation_trace": [
+    "Schematic order is M-419 -> T-378 -> H-207 -> P-202 -> V-427 -> B-464 -> F-121.",
+    "V-427 is at position 5; the node before it is P-202."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

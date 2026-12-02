@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0023-T02",
+  "scenario_id": "OPS-0023",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.188889,
+        0.485,
+        0.231944,
+        0.499444
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-V-148-temperature",
+      "bbox_normalized": [
+        0.141667,
+        0.258889,
+        0.173817,
+        0.276667
+      ],
+      "description": "V-148 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-V-148-temperature"
+  ]
+}

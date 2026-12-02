@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0029-T01",
+  "scenario_id": "OPS-0029",
+  "family": "threshold_reasoning",
+  "template": "status_inconsistent",
+  "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+  "options": [
+    "P-363",
+    "F-283",
+    "V-138",
+    "B-266"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "hard",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0029\\image.png",
+  "layout": "grid",
+  "theme": "high_contrast",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0007-T01",
+  "scenario_id": "OPS-0007",
+  "correct_answer": "50.1",
+  "canonical_answer": "50.1",
+  "calculation_trace": [
+    "Alarm panel lists C-253 at CRITICAL severity.",
+    "Equipment panel shows C-253 temperature 50.1 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

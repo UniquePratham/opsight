@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0002-T02",
+  "scenario_id": "OPS-0002",
+  "evidence_regions": [
+    {
+      "element_id": "equip-M-122-vibration",
+      "bbox_normalized": [
+        0.09333,
+        0.361111,
+        0.125928,
+        0.376667
+      ],
+      "description": "M-122 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "equip-M-122-vibration"
+  ]
+}

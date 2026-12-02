@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0020-T01",
+  "scenario_id": "OPS-0020",
+  "correct_answer": "P-187",
+  "canonical_answer": "p-187",
+  "calculation_trace": [
+    "Warning band is 74.7 to below 83.2 \u00b0C.",
+    "P-187 reads 75.3, inside that band."
+  ],
+  "difficulty": "hard",
+  "family": "threshold_reasoning",
+  "template": "warning_band",
+  "validated": false,
+  "validation_notes": []
+}

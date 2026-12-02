@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0030-T03",
+  "scenario_id": "OPS-0030",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "question": "Which equipment occupies position 4 in the process schematic, counting from the left?",
+  "options": [
+    "C-214",
+    "H-110",
+    "F-106",
+    "M-358"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0030\\image.png",
+  "layout": "sidebar",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

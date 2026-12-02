@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0037-T02",
+  "scenario_id": "OPS-0037",
+  "correct_answer": "H-454",
+  "canonical_answer": "h-454",
+  "calculation_trace": [
+    "First CRITICAL alarm names H-454: 'Pressure exceeded critical threshold'."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "validated": false,
+  "validation_notes": []
+}

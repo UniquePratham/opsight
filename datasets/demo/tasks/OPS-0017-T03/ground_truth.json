@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0017-T03",
+  "scenario_id": "OPS-0017",
+  "correct_answer": "C-269",
+  "canonical_answer": "c-269",
+  "calculation_trace": [
+    "Critical Vibration threshold is 6.8 mm/s.",
+    "C-269 reads 7.8, which is at or above the threshold."
+  ],
+  "difficulty": "medium",
+  "family": "threshold_reasoning",
+  "template": "exceeds_critical",
+  "validated": false,
+  "validation_notes": []
+}

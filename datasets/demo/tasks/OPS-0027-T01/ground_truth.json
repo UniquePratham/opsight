@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0027-T01",
+  "scenario_id": "OPS-0027",
+  "correct_answer": "P-204",
+  "canonical_answer": "p-204",
+  "calculation_trace": [
+    "Maintenance queue names ['C-499', 'P-204'].",
+    "Of those, P-204 has the highest vibration at 4.0 mm/s."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "validated": false,
+  "validation_notes": []
+}

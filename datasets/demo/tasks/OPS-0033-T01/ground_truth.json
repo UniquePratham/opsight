@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0033-T01",
+  "scenario_id": "OPS-0033",
+  "correct_answer": "B-496",
+  "canonical_answer": "b-496",
+  "calculation_trace": [
+    "Recorded anomaly: B-496 displays status CRITICAL while its readings imply NORMAL.",
+    "The equipment is B-496."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}

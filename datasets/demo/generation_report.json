@@ -1,0 +1,58 @@
+{
+  "requested": 40,
+  "scenarios": 40,
+  "tasks": 120,
+  "valid_tasks": 120,
+  "invalid_tasks": 0,
+  "render_failures": 0,
+  "rejected_templates": {
+    "production_leader": 24,
+    "largest_trend": 23,
+    "decreasing_series": 23,
+    "anomaly_displayed": 22,
+    "anomaly_implied": 21,
+    "highest_chart_current": 19,
+    "anomaly_equipment": 18,
+    "exceeds_critical": 16,
+    "status_inconsistent": 13,
+    "warning_band": 11,
+    "alarm_line": 10,
+    "vibration_with_maintenance": 6,
+    "between_equipment": 3,
+    "exact_reading": 1
+  },
+  "family_counts": {
+    "anomaly_detection": 7,
+    "chart_trend": 10,
+    "cross_panel": 31,
+    "ocr_identification": 27,
+    "spatial_layout": 32,
+    "threshold_reasoning": 13
+  },
+  "layout_counts": {
+    "alarm_focused": 12,
+    "chart_heavy": 15,
+    "equipment_centric": 12,
+    "grid": 15,
+    "multi_column": 30,
+    "sidebar": 36
+  },
+  "theme_counts": {
+    "compact": 21,
+    "dark": 48,
+    "high_contrast": 21,
+    "light": 30
+  },
+  "resolution_counts": {
+    "1280x720": 36,
+    "1440x900": 39,
+    "1600x900": 45
+  },
+  "difficulty_counts": {
+    "easy": 27,
+    "hard": 57,
+    "medium": 36
+  },
+  "validation_issues": {},
+  "duration_s": 46.35561400000006
+}

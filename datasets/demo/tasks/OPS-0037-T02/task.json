@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0037-T02",
+  "scenario_id": "OPS-0037",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "P-136",
+    "M-222",
+    "V-205",
+    "H-454"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0037\\image.png",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

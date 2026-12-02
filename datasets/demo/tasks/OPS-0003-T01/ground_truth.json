@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0003-T01",
+  "scenario_id": "OPS-0003",
+  "correct_answer": "61.2",
+  "canonical_answer": "61.2",
+  "calculation_trace": [
+    "Alarm panel lists H-256 at CRITICAL severity.",
+    "Equipment panel shows H-256 temperature 61.2 \u00b0C."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_temperature",
+  "validated": false,
+  "validation_notes": []
+}

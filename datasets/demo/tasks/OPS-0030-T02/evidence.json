@@ -1,0 +1,96 @@
+{
+  "task_id": "OPS-0030-T02",
+  "scenario_id": "OPS-0030",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-temperature-warning",
+      "bbox_normalized": [
+        0.700098,
+        0.413889,
+        0.809531,
+        0.440556
+      ],
+      "description": "Warning temperature threshold"
+    },
+    {
+      "element_id": "threshold-temperature-critical",
+      "bbox_normalized": [
+        0.809531,
+        0.413889,
+        0.910264,
+        0.440556
+      ],
+      "description": "Critical temperature threshold"
+    },
+    {
+      "element_id": "equip-F-106-temperature",
+      "bbox_normalized": [
+        0.1275,
+        0.258889,
+        0.165166,
+        0.276667
+      ],
+      "description": "F-106 temperature reading"
+    },
+    {
+      "element_id": "equip-P-476-temperature",
+      "bbox_normalized": [
+        0.272393,
+        0.258889,
+        0.310059,
+        0.276667
+      ],
+      "description": "P-476 temperature reading"
+    },
+    {
+      "element_id": "equip-H-110-temperature",
+      "bbox_normalized": [
+        0.417285,
+        0.258889,
+        0.454951,
+        0.276667
+      ],
+      "description": "H-110 temperature reading"
+    },
+    {
+      "element_id": "equip-C-214-temperature",
+      "bbox_normalized": [
+        0.562178,
+        0.258889,
+        0.599854,
+        0.276667
+      ],
+      "description": "C-214 temperature reading"
+    },
+    {
+      "element_id": "equip-B-261-temperature",
+      "bbox_normalized": [
+        0.70708,
+        0.258889,
+        0.744746,
+        0.276667
+      ],
+      "description": "B-261 temperature reading"
+    },
+    {
+      "element_id": "equip-M-358-temperature",
+      "bbox_normalized": [
+        0.851973,
+        0.258889,
+        0.889639,
+        0.276667
+      ],
+      "description": "M-358 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-temperature-warning",
+    "threshold-temperature-critical",
+    "equip-F-106-temperature",
+    "equip-P-476-temperature",
+    "equip-H-110-temperature",
+    "equip-C-214-temperature",
+    "equip-B-261-temperature",
+    "equip-M-358-temperature"
+  ]
+}

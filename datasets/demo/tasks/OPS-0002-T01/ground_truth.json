@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0002-T01",
+  "scenario_id": "OPS-0002",
+  "correct_answer": "V-371",
+  "canonical_answer": "v-371",
+  "calculation_trace": [
+    "Maintenance queue names ['B-489', 'V-371'].",
+    "Of those, V-371 has the highest vibration at 8.3 mm/s."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "vibration_with_maintenance",
+  "validated": false,
+  "validation_notes": []
+}

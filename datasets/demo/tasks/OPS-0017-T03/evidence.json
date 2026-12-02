@@ -1,0 +1,85 @@
+{
+  "task_id": "OPS-0017-T03",
+  "scenario_id": "OPS-0017",
+  "evidence_regions": [
+    {
+      "element_id": "threshold-vibration-critical",
+      "bbox_normalized": [
+        0.130078,
+        0.704167,
+        0.143347,
+        0.719444
+      ],
+      "description": "Critical vibration threshold"
+    },
+    {
+      "element_id": "equip-C-269-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.329167,
+        0.06571,
+        0.348611
+      ],
+      "description": "C-269 vibration reading"
+    },
+    {
+      "element_id": "equip-F-200-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.329167,
+        0.167444,
+        0.348611
+      ],
+      "description": "F-200 vibration reading"
+    },
+    {
+      "element_id": "equip-H-224-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.329167,
+        0.269177,
+        0.348611
+      ],
+      "description": "H-224 vibration reading"
+    },
+    {
+      "element_id": "equip-P-105-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.531944,
+        0.06571,
+        0.551389
+      ],
+      "description": "P-105 vibration reading"
+    },
+    {
+      "element_id": "equip-V-338-vibration",
+      "bbox_normalized": [
+        0.127515,
+        0.531944,
+        0.167444,
+        0.551389
+      ],
+      "description": "V-338 vibration reading"
+    },
+    {
+      "element_id": "equip-T-312-vibration",
+      "bbox_normalized": [
+        0.229248,
+        0.531944,
+        0.269177,
+        0.551389
+      ],
+      "description": "T-312 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "threshold-vibration-critical",
+    "equip-C-269-vibration",
+    "equip-F-200-vibration",
+    "equip-H-224-vibration",
+    "equip-P-105-vibration",
+    "equip-V-338-vibration",
+    "equip-T-312-vibration"
+  ]
+}

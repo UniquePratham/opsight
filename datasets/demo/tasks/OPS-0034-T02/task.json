@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0034-T02",
+  "scenario_id": "OPS-0034",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "question": "In the temperature history chart, which equipment has the highest current value at the rightmost plotted point?",
+  "options": [
+    "M-184",
+    "V-107",
+    "C-355",
+    "T-161"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0034\\image.png",
+  "layout": "alarm_focused",
+  "theme": "light",
+  "complexity": "moderate",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

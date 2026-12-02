@@ -1,0 +1,180 @@
+/**
+ * Prepare the site's data from the real OpsSight dataset.
+ *
+ * Nothing here is hand-written: every number the site shows comes from
+ * datasets/demo and reports/latest. If the dataset changes, re-running this
+ * script changes the site.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const webRoot = join(here, "..");
+const repoRoot = join(webRoot, "..");
+const datasetDir = join(repoRoot, "datasets", "demo");
+const reportDir = join(repoRoot, "reports", "latest");
+const outDir = join(webRoot, "src", "data");
+const publicDir = join(webRoot, "public");
+
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+const ensure = (dir) => mkdirSync(dir, { recursive: true });
+
+function fail(message) {
+  console.error(`prepare-data: ${message}`);
+  process.exit(1);
+}
+
+if (!existsSync(datasetDir)) {
+  fail(`dataset not found at ${datasetDir}. Run: opssight generate --count 40 --seed 42 --output datasets/demo`);
+}
+if (!existsSync(reportDir)) {
+  fail(`report not found at ${reportDir}. Run: opssight report --run runs/latest --dataset datasets/demo --output reports/latest`);
+}
+
+function countBy(items, key) {
+  const out = {};
+  for (const item of items) {
+    const value = key(item);
+    out[value] = (out[value] ?? 0) + 1;
+  }
+  return Object.fromEntries(Object.entries(out).sort((a, b) => b[1] - a[1]));
+}
+
+// ---------------------------------------------------------------------------
+// Tasks
+// ---------------------------------------------------------------------------
+const tasksDir = join(datasetDir, "tasks");
+const taskIds = readdirSync(tasksDir).filter((name) => statSync(join(tasksDir, name)).isDirectory());
+
+const tasks = taskIds.map((taskId) => {
+  const dir = join(tasksDir, taskId);
+  const task = readJson(join(dir, "task.json"));
+  const truth = readJson(join(dir, "ground_truth.json"));
+  const evidence = readJson(join(dir, "evidence.json"));
+  const manifest = readJson(join(dir, "manifest.json"));
+  return {
+    taskId: task.task_id,
+    scenarioId: task.scenario_id,
+    family: task.family,
+    template: task.template,
+    question: task.question,
+    options: task.options,
+    difficulty: task.difficulty,
+    layout: task.layout,
+    theme: task.theme,
+    complexity: task.complexity,
+    resolution: `${task.resolution.width}x${task.resolution.height}`,
+    crossPanel: task.requires_cross_panel,
+    answer: truth.correct_answer,
+    trace: truth.calculation_trace,
+    evidence: evidence.evidence_regions.map((region) => ({
+      elementId: region.element_id,
+      description: region.description,
+      bbox: region.bbox_normalized,
+    })),
+    imageSha256: manifest.image_sha256,
+    seed: manifest.seed,
+  };
+});
+
+tasks.sort((a, b) => a.taskId.localeCompare(b.taskId));
+
+// ---------------------------------------------------------------------------
+// Scenarios
+// ---------------------------------------------------------------------------
+const scenariosDir = join(datasetDir, "scenarios");
+const scenarioIds = readdirSync(scenariosDir).filter((name) => statSync(join(scenariosDir, name)).isDirectory());
+
+const scenarios = scenarioIds.map((scenarioId) => {
+  const scenario = readJson(join(scenariosDir, scenarioId, "scenario.json"));
+  return {
+    scenarioId: scenario.scenario_id,
+    facility: scenario.facility,
+    area: scenario.area,
+    layout: scenario.layout,
+    theme: scenario.theme,
+    complexity: scenario.complexity,
+    resolution: `${scenario.resolution.width}x${scenario.resolution.height}`,
+    equipmentCount: scenario.equipment.length,
+    alarmCount: scenario.alarms.length,
+    anomalyCount: scenario.anomalies.length,
+    timestamp: scenario.timestamp,
+  };
+});
+
+scenarios.sort((a, b) => a.scenarioId.localeCompare(b.scenarioId));
+
+// ---------------------------------------------------------------------------
+// Report
+// ---------------------------------------------------------------------------
+const report = readJson(join(reportDir, "report.json"));
+const generationPath = join(datasetDir, "generation_report.json");
+const generation = existsSync(generationPath) ? readJson(generationPath) : null;
+
+const models = report.models.map((model) => ({
+  name: model.metadata.name,
+  provider: model.metadata.provider,
+  modelId: model.metadata.model_id,
+  questionConditioned: model.metadata.supports_question_conditioning,
+  notes: model.metadata.notes,
+  skipped: model.skipped,
+  skipReason: model.skip_reason,
+  metrics: model.metrics,
+}));
+
+const validation = report.validation?.validation ?? null;
+const mutations = report.validation?.mutations ?? null;
+const counterfactuals = report.validation?.counterfactuals ?? [];
+
+// ---------------------------------------------------------------------------
+// Copy images
+// ---------------------------------------------------------------------------
+ensure(join(publicDir, "tasks"));
+ensure(join(publicDir, "scenarios"));
+ensure(join(publicDir, "charts"));
+
+for (const task of tasks) {
+  const source = join(scenariosDir, task.scenarioId, "image.png");
+  if (existsSync(source)) copyFileSync(source, join(publicDir, "tasks", `${task.taskId}.png`));
+}
+
+for (const scenario of scenarios) {
+  const source = join(scenariosDir, scenario.scenarioId, "image.png");
+  if (existsSync(source)) copyFileSync(source, join(publicDir, "scenarios", `${scenario.scenarioId}.png`));
+}
+
+const chartsDir = join(reportDir, "charts");
+if (existsSync(chartsDir)) {
+  for (const name of readdirSync(chartsDir)) {
+    if (name.endsWith(".png")) copyFileSync(join(chartsDir, name), join(publicDir, "charts", name));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Write the data module
+// ---------------------------------------------------------------------------
+ensure(outDir);
+
+const summary = {
+  taskCount: tasks.length,
+  scenarioCount: scenarios.length,
+  families: countBy(tasks, (t) => t.family),
+  difficulties: countBy(tasks, (t) => t.difficulty),
+  layouts: countBy(tasks, (t) => t.layout),
+  themes: countBy(tasks, (t) => t.theme),
+  resolutions: countBy(tasks, (t) => t.resolution),
+  crossPanel: tasks.filter((t) => t.crossPanel).length,
+  singlePanel: tasks.filter((t) => !t.crossPanel).length,
+  generatedAt: new Date().toISOString(),
+};
+
+writeFileSync(
+  join(outDir, "dataset.json"),
+  JSON.stringify({ summary, tasks, scenarios, models, validation, mutations, counterfactuals, generation }, null, 2),
+);
+
+console.log(
+  `prepare-data: ${tasks.length} tasks, ${scenarios.length} scenarios, ${models.length} models, ` +
+    `${Object.keys(summary.families).length} families`,
+);

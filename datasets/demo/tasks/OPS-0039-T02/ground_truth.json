@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0039-T02",
+  "scenario_id": "OPS-0039",
+  "correct_answer": "58.3",
+  "canonical_answer": "58.3",
+  "calculation_trace": [
+    "M-208 Temperature reads 58.3 \u00b0C."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0035-T03",
+  "scenario_id": "OPS-0035",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "M-122",
+    "H-233",
+    "P-268",
+    "V-343"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0035\\image.png",
+  "layout": "equipment_centric",
+  "theme": "high_contrast",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

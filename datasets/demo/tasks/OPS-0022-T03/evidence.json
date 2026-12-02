@@ -1,0 +1,63 @@
+{
+  "task_id": "OPS-0022-T03",
+  "scenario_id": "OPS-0022",
+  "evidence_regions": [
+    {
+      "element_id": "panel-maintenance",
+      "bbox_normalized": [
+        0.630664,
+        0.361111,
+        0.990625,
+        0.504167
+      ],
+      "description": "Maintenance queue"
+    },
+    {
+      "element_id": "equip-M-118-vibration",
+      "bbox_normalized": [
+        0.025781,
+        0.504167,
+        0.074463,
+        0.523611
+      ],
+      "description": "M-118 vibration reading"
+    },
+    {
+      "element_id": "equip-C-316-vibration",
+      "bbox_normalized": [
+        0.145032,
+        0.504167,
+        0.193726,
+        0.523611
+      ],
+      "description": "C-316 vibration reading"
+    },
+    {
+      "element_id": "equip-P-329-vibration",
+      "bbox_normalized": [
+        0.264294,
+        0.504167,
+        0.312976,
+        0.523611
+      ],
+      "description": "P-329 vibration reading"
+    },
+    {
+      "element_id": "equip-F-423-vibration",
+      "bbox_normalized": [
+        0.383545,
+        0.504167,
+        0.432239,
+        0.523611
+      ],
+      "description": "F-423 vibration reading"
+    }
+  ],
+  "required_elements": [
+    "panel-maintenance",
+    "equip-M-118-vibration",
+    "equip-C-316-vibration",
+    "equip-P-329-vibration",
+    "equip-F-423-vibration"
+  ]
+}

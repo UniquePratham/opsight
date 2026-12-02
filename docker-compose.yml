@@ -1,0 +1,17 @@
+services:
+  opsight:
+    build: .
+    image: opsight:latest
+    environment:
+      CACTUS_TELEMETRY: "0"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+    volumes:
+      - ./datasets:/app/datasets
+      - ./reports:/app/reports
+      - ./runs:/app/runs
+    # Default: generate a small dataset and validate it.
+    command: ["generate", "--count", "20", "--seed", "42", "--output", "datasets/demo"]

@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0032-T01",
+  "scenario_id": "OPS-0032",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "question": "In the process schematic, which equipment appears immediately before V-427?",
+  "options": [
+    "P-202",
+    "B-464",
+    "T-378",
+    "H-207"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0032\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

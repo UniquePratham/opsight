@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0010-T01",
+  "scenario_id": "OPS-0010",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.72666,
+        0.171111,
+        0.76541,
+        0.185556
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-B-468-temperature",
+      "bbox_normalized": [
+        0.0225,
+        0.245556,
+        0.053184,
+        0.263333
+      ],
+      "description": "B-468 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-B-468-temperature"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0003-T02",
+  "scenario_id": "OPS-0003",
+  "correct_answer": "V-281",
+  "canonical_answer": "v-281",
+  "calculation_trace": [
+    "Schematic order is H-256 -> C-403 -> V-281 -> B-486; position 3 is V-281."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_position",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0002-T03",
+  "scenario_id": "OPS-0002",
+  "family": "chart_trend",
+  "template": "decreasing_series",
+  "question": "In the vibration history chart, which equipment's series is decreasing across the plotted window?",
+  "options": [
+    "B-489",
+    "M-122",
+    "V-371",
+    "C-482"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0002\\image.png",
+  "layout": "multi_column",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

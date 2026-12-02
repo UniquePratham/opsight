@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0025-T03",
+  "scenario_id": "OPS-0025",
+  "correct_answer": "B-444",
+  "canonical_answer": "b-444",
+  "calculation_trace": [
+    "Schematic order is M-226 -> C-138 -> F-207 -> T-396 -> B-444 -> P-136.",
+    "T-396 and P-136 are separated by exactly one node: B-444."
+  ],
+  "difficulty": "hard",
+  "family": "spatial_layout",
+  "template": "between_equipment",
+  "validated": false,
+  "validation_notes": []
+}

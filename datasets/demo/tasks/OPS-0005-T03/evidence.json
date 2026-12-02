@@ -1,0 +1,30 @@
+{
+  "task_id": "OPS-0005-T03",
+  "scenario_id": "OPS-0005",
+  "evidence_regions": [
+    {
+      "element_id": "alarm-0-equipment",
+      "bbox_normalized": [
+        0.39583,
+        0.171111,
+        0.43458,
+        0.185556
+      ],
+      "description": "Equipment named in the critical alarm"
+    },
+    {
+      "element_id": "equip-P-445-temperature",
+      "bbox_normalized": [
+        0.020625,
+        0.621111,
+        0.053223,
+        0.636667
+      ],
+      "description": "P-445 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "alarm-0-equipment",
+    "equip-P-445-temperature"
+  ]
+}

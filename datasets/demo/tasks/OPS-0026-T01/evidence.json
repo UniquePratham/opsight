@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0026-T01",
+  "scenario_id": "OPS-0026",
+  "evidence_regions": [
+    {
+      "element_id": "chart-multi-temperature",
+      "bbox_normalized": [
+        0.015625,
+        0.103333,
+        0.399375,
+        0.265538
+      ],
+      "description": "temperature history chart"
+    }
+  ],
+  "required_elements": [
+    "chart-multi-temperature"
+  ]
+}

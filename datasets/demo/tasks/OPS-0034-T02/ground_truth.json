@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0034-T02",
+  "scenario_id": "OPS-0034",
+  "correct_answer": "M-184",
+  "canonical_answer": "m-184",
+  "calculation_trace": [
+    "Read the rightmost point of each Temperature series.",
+    "M-184 ends at 73.1 \u00b0C, the highest."
+  ],
+  "difficulty": "medium",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "validated": false,
+  "validation_notes": []
+}

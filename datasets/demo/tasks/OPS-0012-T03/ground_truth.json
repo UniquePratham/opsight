@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0012-T03",
+  "scenario_id": "OPS-0012",
+  "correct_answer": "T-205",
+  "canonical_answer": "t-205",
+  "calculation_trace": [
+    "Schematic order is B-368 -> F-454 -> T-205 -> P-408 -> M-298 -> V-430.",
+    "P-408 is at position 4; the node before it is T-205."
+  ],
+  "difficulty": "medium",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "validated": false,
+  "validation_notes": []
+}

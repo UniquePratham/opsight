@@ -1,0 +1,52 @@
+{
+  "task_id": "OPS-0024-T03",
+  "scenario_id": "OPS-0024",
+  "evidence_regions": [
+    {
+      "element_id": "equip-P-143-pressure",
+      "bbox_normalized": [
+        0.059212,
+        0.397778,
+        0.091341,
+        0.413333
+      ],
+      "description": "P-143 pressure reading"
+    },
+    {
+      "element_id": "equip-H-150-pressure",
+      "bbox_normalized": [
+        0.17921,
+        0.397778,
+        0.211339,
+        0.413333
+      ],
+      "description": "H-150 pressure reading"
+    },
+    {
+      "element_id": "equip-F-353-pressure",
+      "bbox_normalized": [
+        0.299208,
+        0.397778,
+        0.331337,
+        0.413333
+      ],
+      "description": "F-353 pressure reading"
+    },
+    {
+      "element_id": "equip-M-419-pressure",
+      "bbox_normalized": [
+        0.419206,
+        0.397778,
+        0.451335,
+        0.413333
+      ],
+      "description": "M-419 pressure reading"
+    }
+  ],
+  "required_elements": [
+    "equip-P-143-pressure",
+    "equip-H-150-pressure",
+    "equip-F-353-pressure",
+    "equip-M-419-pressure"
+  ]
+}

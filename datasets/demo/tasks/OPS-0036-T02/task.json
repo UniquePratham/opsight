@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0036-T02",
+  "scenario_id": "OPS-0036",
+  "family": "spatial_layout",
+  "template": "schematic_neighbour",
+  "question": "In the process schematic, which equipment appears immediately before P-345?",
+  "options": [
+    "M-434",
+    "P-345",
+    "B-415",
+    "T-213"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "medium",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0036\\image.png",
+  "layout": "chart_heavy",
+  "theme": "dark",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1440,
+    "height": 900
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

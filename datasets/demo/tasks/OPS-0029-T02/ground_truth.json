@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0029-T02",
+  "scenario_id": "OPS-0029",
+  "correct_answer": "V-138",
+  "canonical_answer": "v-138",
+  "calculation_trace": [
+    "First CRITICAL alarm names V-138: 'Power draw exceeded critical threshold'."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "validated": false,
+  "validation_notes": []
+}

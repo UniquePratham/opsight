@@ -1,0 +1,25 @@
+{
+  "task_id": "OPS-0029-T02",
+  "scenario_id": "OPS-0029",
+  "family": "ocr_identification",
+  "template": "alarm_equipment",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "V-138",
+    "B-266",
+    "P-363",
+    "F-283"
+  ],
+  "answer_type": "multiple_choice",
+  "difficulty": "easy",
+  "image_path": "datasets\\demo\\scenarios\\OPS-0029\\image.png",
+  "layout": "grid",
+  "theme": "high_contrast",
+  "complexity": "simple",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "requires_cross_panel": false,
+  "distractor_count": 3
+}

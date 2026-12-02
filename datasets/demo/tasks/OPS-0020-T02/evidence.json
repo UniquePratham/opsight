@@ -1,0 +1,19 @@
+{
+  "task_id": "OPS-0020-T02",
+  "scenario_id": "OPS-0020",
+  "evidence_regions": [
+    {
+      "element_id": "equip-T-168-temperature",
+      "bbox_normalized": [
+        0.417285,
+        0.258889,
+        0.454951,
+        0.276667
+      ],
+      "description": "T-168 temperature reading"
+    }
+  ],
+  "required_elements": [
+    "equip-T-168-temperature"
+  ]
+}

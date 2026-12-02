@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0005-T02",
+  "scenario_id": "OPS-0005",
+  "correct_answer": "P-445",
+  "canonical_answer": "p-445",
+  "calculation_trace": [
+    "Read the rightmost point of each Vibration series.",
+    "P-445 ends at 4.2 mm/s, the highest."
+  ],
+  "difficulty": "medium",
+  "family": "chart_trend",
+  "template": "highest_chart_current",
+  "validated": false,
+  "validation_notes": []
+}

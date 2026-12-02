@@ -1,0 +1,561 @@
+{
+  "scenario_id": "OPS-0037",
+  "seed": 1601584504,
+  "facility": "Delta Fabrication Site",
+  "area": "Finishing Cell",
+  "layout": "equipment_centric",
+  "theme": "compact",
+  "complexity": "dense",
+  "resolution": {
+    "width": 1600,
+    "height": 900
+  },
+  "equipment": [
+    {
+      "id": "H-454",
+      "type": "Heat Exchanger",
+      "line": "Line D",
+      "readings": {
+        "temperature": 64.0,
+        "pressure": 12.6,
+        "vibration": 1.6,
+        "current": 28.7,
+        "power": 14.3
+      },
+      "status": "CRITICAL",
+      "status_source": "derived",
+      "schematic_index": 0
+    },
+    {
+      "id": "F-139",
+      "type": "Centrifugal Fan",
+      "line": "Line A",
+      "readings": {
+        "temperature": 69.9,
+        "pressure": 2.5,
+        "vibration": 2.6,
+        "current": 35.0,
+        "power": 40.9
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 1
+    },
+    {
+      "id": "M-222",
+      "type": "Main Motor",
+      "line": "Line A",
+      "readings": {
+        "temperature": 55.8,
+        "pressure": 10.5,
+        "vibration": 2.3,
+        "current": 42.9,
+        "power": 45.4
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 2
+    },
+    {
+      "id": "P-136",
+      "type": "Hydraulic Pump",
+      "line": "Line C",
+      "readings": {
+        "temperature": 57.1,
+        "pressure": 10.8,
+        "vibration": 4.3,
+        "current": 36.4,
+        "power": 19.8
+      },
+      "status": "WARNING",
+      "status_source": "derived",
+      "schematic_index": 3
+    },
+    {
+      "id": "V-205",
+      "type": "Compressor",
+      "line": "Line C",
+      "readings": {
+        "temperature": 63.7,
+        "pressure": 6.8,
+        "vibration": 2.5,
+        "current": 51.4,
+        "power": 29.8
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 4
+    },
+    {
+      "id": "T-102",
+      "type": "Storage Tank",
+      "line": "Line A",
+      "readings": {
+        "temperature": 37.3,
+        "pressure": 8.8,
+        "vibration": 1.3,
+        "current": 13.0,
+        "power": 6.0
+      },
+      "status": "NORMAL",
+      "status_source": "derived",
+      "schematic_index": 5
+    },
+    {
+      "id": "B-115",
+      "type": "Conveyor Belt",
+      "line": "Line B",
+      "readings": {
+        "temperature": 79.2,
+        "pressure": 3.4,
+        "vibration": 3.9,
+        "current": 60.4,
+        "power": 12.6
+      },
+      "status": "CRITICAL",
+      "status_source": "injected",
+      "schematic_index": 6
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "warning": 73.5,
+      "critical": 88.4,
+      "unit": "\u00b0C",
+      "higher_is_worse": true
+    },
+    "pressure": {
+      "warning": 9.3,
+      "critical": 11.2,
+      "unit": "bar",
+      "higher_is_worse": true
+    },
+    "vibration": {
+      "warning": 5.0,
+      "critical": 6.2,
+      "unit": "mm/s",
+      "higher_is_worse": true
+    },
+    "current": {
+      "warning": 59.9,
+      "critical": 66.0,
+      "unit": "A",
+      "higher_is_worse": true
+    },
+    "power": {
+      "warning": 40.0,
+      "critical": 48.8,
+      "unit": "kW",
+      "higher_is_worse": true
+    }
+  },
+  "alarms": [
+    {
+      "equipment_id": "H-454",
+      "severity": "CRITICAL",
+      "message": "Pressure exceeded critical threshold",
+      "metric": "pressure"
+    },
+    {
+      "equipment_id": "B-115",
+      "severity": "WARNING",
+      "message": "Temperature exceeded warning threshold",
+      "metric": "temperature"
+    },
+    {
+      "equipment_id": "F-139",
+      "severity": "WARNING",
+      "message": "Power draw exceeded warning threshold",
+      "metric": "power"
+    },
+    {
+      "equipment_id": "M-222",
+      "severity": "WARNING",
+      "message": "Pressure exceeded warning threshold",
+      "metric": "pressure"
+    },
+    {
+      "equipment_id": "P-136",
+      "severity": "WARNING",
+      "message": "Pressure exceeded warning threshold",
+      "metric": "pressure"
+    }
+  ],
+  "history": {
+    "H-454": {
+      "temperature": [
+        82.3,
+        81.0,
+        80.0,
+        77.8,
+        75.6,
+        74.0,
+        72.3,
+        71.2,
+        69.1,
+        68.0,
+        65.8,
+        64.0
+      ],
+      "pressure": [
+        9.2,
+        9.6,
+        9.9,
+        10.4,
+        10.5,
+        10.8,
+        11.1,
+        11.5,
+        11.7,
+        11.9,
+        12.3,
+        12.6
+      ],
+      "vibration": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.0,
+        1.1,
+        1.3,
+        1.3,
+        1.5,
+        1.6
+      ]
+    },
+    "F-139": {
+      "temperature": [
+        64.6,
+        66.4,
+        66.3,
+        64.6,
+        63.1,
+        62.6,
+        63.7,
+        64.8,
+        66.9,
+        67.9,
+        68.2,
+        69.9
+      ],
+      "pressure": [
+        3.6,
+        3.5,
+        3.4,
+        3.3,
+        3.2,
+        3.1,
+        3.0,
+        3.0,
+        2.8,
+        2.8,
+        2.6,
+        2.5
+      ],
+      "vibration": [
+        3.9,
+        3.7,
+        3.6,
+        3.5,
+        3.4,
+        3.3,
+        3.2,
+        3.1,
+        3.0,
+        2.8,
+        2.7,
+        2.6
+      ]
+    },
+    "M-222": {
+      "temperature": [
+        57.5,
+        57.4,
+        55.9,
+        56.8,
+        58.3,
+        58.4,
+        58.8,
+        58.4,
+        58.8,
+        57.0,
+        56.6,
+        55.8
+      ],
+      "pressure": [
+        13.6,
+        13.3,
+        13.0,
+        12.8,
+        12.5,
+        12.2,
+        12.1,
+        11.8,
+        11.5,
+        11.2,
+        10.9,
+        10.5
+      ],
+      "vibration": [
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.2,
+        2.3
+      ]
+    },
+    "P-136": {
+      "temperature": [
+        59.7,
+        58.3,
+        57.8,
+        57.4,
+        58.6,
+        57.5,
+        55.7,
+        56.2,
+        57.1,
+        57.1,
+        58.2,
+        57.1
+      ],
+      "pressure": [
+        8.1,
+        8.4,
+        8.7,
+        8.9,
+        9.2,
+        9.4,
+        9.6,
+        9.7,
+        10.0,
+        10.2,
+        10.6,
+        10.8
+      ],
+      "vibration": [
+        3.1,
+        3.2,
+        3.3,
+        3.4,
+        3.5,
+        3.7,
+        3.8,
+        3.9,
+        4.0,
+        4.1,
+        4.2,
+        4.3
+      ]
+    },
+    "V-205": {
+      "temperature": [
+        59.4,
+        61.5,
+        61.1,
+        61.2,
+        62.2,
+        61.1,
+        61.7,
+        61.2,
+        62.7,
+        62.8,
+        63.3,
+        63.7
+      ],
+      "pressure": [
+        6.8,
+        6.7,
+        6.7,
+        6.7,
+        6.7,
+        6.6,
+        6.7,
+        6.8,
+        6.6,
+        6.7,
+        6.6,
+        6.8
+      ],
+      "vibration": [
+        1.4,
+        1.5,
+        1.7,
+        1.7,
+        1.9,
+        2.0,
+        2.1,
+        2.1,
+        2.2,
+        2.3,
+        2.4,
+        2.5
+      ]
+    },
+    "T-102": {
+      "temperature": [
+        33.6,
+        32.9,
+        33.9,
+        34.6,
+        34.6,
+        36.6,
+        36.5,
+        37.1,
+        36.5,
+        37.0,
+        36.2,
+        37.3
+      ],
+      "pressure": [
+        9.4,
+        9.4,
+        9.3,
+        9.2,
+        9.4,
+        9.1,
+        9.0,
+        9.0,
+        9.1,
+        9.1,
+        8.9,
+        8.8
+      ],
+      "vibration": [
+        2.5,
+        2.4,
+        2.2,
+        2.1,
+        2.0,
+        1.9,
+        1.7,
+        1.6,
+        1.6,
+        1.5,
+        1.4,
+        1.3
+      ]
+    },
+    "B-115": {
+      "temperature": [
+        99.3,
+        97.8,
+        96.5,
+        95.4,
+        93.9,
+        92.1,
+        89.4,
+        87.3,
+        85.9,
+        83.6,
+        81.3,
+        79.2
+      ],
+      "pressure": [
+        4.4,
+        4.3,
+        4.3,
+        4.2,
+        4.1,
+        3.9,
+        3.9,
+        3.8,
+        3.6,
+        3.6,
+        3.5,
+        3.4
+      ],
+      "vibration": [
+        4.1,
+        4.0,
+        4.0,
+        4.1,
+        4.1,
+        3.9,
+        3.9,
+        3.8,
+        3.9,
+        3.9,
+        4.0,
+        3.9
+      ]
+    }
+  },
+  "production": [
+    {
+      "line": "Line A",
+      "units_produced": 4321,
+      "efficiency_pct": 90.9,
+      "rate_series": [
+        327.8,
+        326.7,
+        325.0,
+        323.6,
+        322.3,
+        320.9,
+        319.8,
+        318.8,
+        318.0,
+        316.9,
+        315.4,
+        313.9
+      ],
+      "target_rate": 304.4
+    },
+    {
+      "line": "Line B",
+      "units_produced": 20314,
+      "efficiency_pct": 81.0,
+      "rate_series": [
+        285.6,
+        287.1,
+        288.5,
+        289.8,
+        291.0,
+        291.8,
+        293.4,
+        294.1,
+        295.1,
+        296.8,
+        298.5,
+        299.4
+      ],
+      "target_rate": 299.0
+    }
+  ],
+  "maintenance": [
+    {
+      "equipment_id": "F-139",
+      "note": "Filter cartridge replacement due",
+      "due_in_days": 13,
+      "severity": "INFO"
+    },
+    {
+      "equipment_id": "M-222",
+      "note": "Filter cartridge replacement due",
+      "due_in_days": 3,
+      "severity": "WARNING"
+    }
+  ],
+  "timestamp": "2026-11-24 07:52:00",
+  "anomalies": [
+    {
+      "kind": "status_mismatch",
+      "equipment_id": "B-115",
+      "description": "B-115 displays status CRITICAL while its readings imply WARNING",
+      "displayed": "CRITICAL",
+      "implied": "WARNING"
+    }
+  ],
+  "generator_version": "1.0.0"
+}

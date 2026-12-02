@@ -1,0 +1,14 @@
+{
+  "task_id": "OPS-0020-T02",
+  "scenario_id": "OPS-0020",
+  "correct_answer": "30.7",
+  "canonical_answer": "30.7",
+  "calculation_trace": [
+    "T-168 Temperature reads 30.7 \u00b0C."
+  ],
+  "difficulty": "easy",
+  "family": "ocr_identification",
+  "template": "exact_reading",
+  "validated": false,
+  "validation_notes": []
+}

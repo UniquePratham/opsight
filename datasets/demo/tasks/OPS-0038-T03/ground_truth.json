@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0038-T03",
+  "scenario_id": "OPS-0038",
+  "correct_answer": "Line D",
+  "canonical_answer": "line d",
+  "calculation_trace": [
+    "CRITICAL alarm names C-317.",
+    "C-317 is assigned to Line D."
+  ],
+  "difficulty": "hard",
+  "family": "cross_panel",
+  "template": "alarm_line",
+  "validated": false,
+  "validation_notes": []
+}

@@ -1,0 +1,63 @@
+{
+  "task_id": "OPS-0029-T01",
+  "scenario_id": "OPS-0029",
+  "evidence_regions": [
+    {
+      "element_id": "equip-F-283-status",
+      "bbox_normalized": [
+        0.596484,
+        0.216667,
+        0.641663,
+        0.241667
+      ],
+      "description": "Displayed status label"
+    },
+    {
+      "element_id": "equip-F-283-temperature",
+      "bbox_normalized": [
+        0.453296,
+        0.306944,
+        0.494519,
+        0.329167
+      ],
+      "description": "F-283 temperature reading"
+    },
+    {
+      "element_id": "equip-F-283-pressure",
+      "bbox_normalized": [
+        0.502332,
+        0.306944,
+        0.543567,
+        0.329167
+      ],
+      "description": "F-283 pressure reading"
+    },
+    {
+      "element_id": "equip-F-283-vibration",
+      "bbox_normalized": [
+        0.551379,
+        0.306944,
+        0.592615,
+        0.329167
+      ],
+      "description": "F-283 vibration reading"
+    },
+    {
+      "element_id": "panel-thresholds",
+      "bbox_normalized": [
+        0.009375,
+        0.505686,
+        0.3302,
+        0.764019
+      ],
+      "description": "Alarm threshold table"
+    }
+  ],
+  "required_elements": [
+    "equip-F-283-status",
+    "equip-F-283-temperature",
+    "equip-F-283-pressure",
+    "equip-F-283-vibration",
+    "panel-thresholds"
+  ]
+}

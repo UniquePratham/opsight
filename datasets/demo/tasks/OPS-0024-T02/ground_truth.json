@@ -1,0 +1,15 @@
+{
+  "task_id": "OPS-0024-T02",
+  "scenario_id": "OPS-0024",
+  "correct_answer": "H-150",
+  "canonical_answer": "h-150",
+  "calculation_trace": [
+    "Recorded anomaly: H-150 displays status CRITICAL while its readings imply WARNING.",
+    "The equipment is H-150."
+  ],
+  "difficulty": "hard",
+  "family": "anomaly_detection",
+  "template": "anomaly_equipment",
+  "validated": false,
+  "validation_notes": []
+}
