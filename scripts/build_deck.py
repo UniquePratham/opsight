@@ -402,14 +402,28 @@ def blank_slide(prs):
 
     The template's `MAIN_POINT` layout injects an empty title placeholder, which
     PowerPoint renders as a "Click to add title" box. The `BLANK` layout has no
-    title placeholder, so nothing is inherited.
+    title placeholder of its own, but it still inherits the master's title and
+    body placeholders because `showMasterSp` defaults to true. Both are handled:
+    the layout is marked `showMasterSp="0"` and any placeholder on the slide is
+    removed.
     """
     layout = next((l for l in prs.slide_layouts if l.name == "BLANK"), prs.slide_layouts[6])
+    _hide_master_shapes(layout)
     slide = prs.slides.add_slide(layout)
-    # Belt and braces: drop any placeholder the layout still carries.
     for shape in list(slide.placeholders):
         shape._element.getparent().remove(shape._element)
     return slide
+
+
+def _hide_master_shapes(layout) -> None:
+    """Stop a layout from inheriting the master's placeholder shapes.
+
+    Without this, PowerPoint draws the master's empty title and body placeholders
+    on every slide that uses the layout, which is the "Click to add title" box.
+    """
+    element = layout._element
+    if element.get("showMasterSp") != "0":
+        element.set("showMasterSp", "0")
 
 
 # --------------------------------------------------------------------------------------

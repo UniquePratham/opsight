@@ -244,14 +244,9 @@ No test requires a paid API or a model download.
 
 ## Submission deck
 
-**[OpsSight_Submission_fixed.pptx](OpsSight_Submission_fixed.pptx)** — 13 slides built from the
-Innodata hackathon template, with speaker notes on every slide and entrance animations that
-play on slide entry.
-
-> `OpsSight_Submission.pptx` is an earlier build that still carries the template's empty title
-> placeholders (the "Click to add title" boxes). It was locked by an open editor when the fix
-> was made, so the corrected deck ships under the `_fixed` name. Delete the old file once it is
-> closed.
+**[OpsSight_Submission.pptx](OpsSight_Submission.pptx)** — 13 slides built from the Innodata
+hackathon template, with speaker notes on every slide and entrance animations that play on
+slide entry.
 
 Rebuild it after changing any figure:
 
@@ -263,8 +258,16 @@ The script extracts the template's branding images itself, so it needs no manual
 reads the real screenshots from `datasets/demo/scenarios/` and the real chart from
 `reports/latest/charts/`, so the deck cannot drift from the measured results.
 
-Every slide uses the template's `BLANK` layout and any inherited placeholder is removed, so no
-"Click to add title" box appears in the deck.
+### No "Click to add" boxes
+
+The template's master carries empty title and body placeholders, and a layout inherits them
+unless told otherwise — which is what draws the "Click to add title" box behind every slide.
+The build handles this in two places:
+
+- every slide uses the `BLANK` layout, and any placeholder on the slide is removed;
+- that layout is marked `showMasterSp="0"`, so the master's placeholders are not inherited.
+
+Verified: 0 placeholders on all 13 slides, and `showMasterSp="0"` on the layout they use.
 
 ## Dataset browser
 
