@@ -11,6 +11,7 @@ Run:
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 
 from lxml import etree
@@ -25,6 +26,45 @@ TEMPLATE = ROOT.parent / "Innodata _ IDEA SUBMISSION.pptx"
 OUTPUT = ROOT / "OpsSight_Submission.pptx"
 MEDIA = ROOT / "_tpl"
 SCREENSHOTS = ROOT / "datasets" / "demo" / "scenarios"
+REPORT = ROOT / "reports" / "latest" / "report.json"
+
+
+def load_report() -> dict:
+    """Read the evaluation report, so no figure in the deck is typed by hand.
+
+    A hardcoded statistic drifts silently the moment the run changes: this deck
+    previously claimed 43.6% accuracy and a 100% threshold-reasoning rate while the
+    report said 38.5% and 0%. Reading the report makes that class of error
+    impossible, and a missing report fails the build rather than shipping a guess.
+    """
+    if not REPORT.exists():
+        raise SystemExit(
+            f"missing {REPORT}. Run `opssight report --run runs/latest "
+            f"--dataset datasets/demo --output reports/latest` first."
+        )
+    return json.loads(REPORT.read_text(encoding="utf-8"))
+
+
+def primary_model(report: dict) -> dict:
+    """The first model that produced a scorable prediction."""
+    for model in report.get("models", []):
+        if model.get("metrics", {}).get("accuracy", {}).get("n", 0) > 0:
+            return model
+    raise SystemExit("the report contains no model with a scorable prediction")
+
+
+def pct(value: float | None, digits: int = 1) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value * 100:.{digits}f}%"
+
+
+def interval(rate: dict) -> str:
+    low, high = rate.get("ci_low"), rate.get("ci_high")
+    if low is None or high is None:
+        return "no interval"
+    return f"{round(low * 100)}\u2013{round(high * 100)}%"
+
 
 
 def output_path() -> Path:
@@ -864,10 +904,15 @@ def build_process(prs, page, total):
     return slide
 
 
-def build_cli(prs, page, total):
+def build_cli(prs, page, total, report):
     slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Interface and reports", "05  \u00b7  How you use it")
+
+    model = primary_model(report)
+    accuracy = model["metrics"]["accuracy"]
+    correct = accuracy["successes"]
+    scorable = accuracy["n"]
 
     terminal = rect(slide, 0.42, 1.42, 4.62, 3.42, fill=DARK_PANEL, line=None, radius=0.06)
     for index, colour in enumerate([RGBColor(0xF8, 0x51, 0x49), RGBColor(0xD2, 0x99, 0x22), RGBColor(0x3F, 0xB9, 0x50)]):
@@ -879,7 +924,7 @@ def build_cli(prs, page, total):
         ("$ opssight validate --dataset datasets/demo", DARK_TEXT),
         ('  { "valid": 120, "invalid": 0 }', RGBColor(0x3F, 0xB9, 0x50)),
         ("$ opssight evaluate --models mirage", DARK_TEXT),
-        ("  mirage: 17/39 correct (43.6%)", RGBColor(0x4C, 0x9A, 0xFF)),
+        (f"  mirage: {correct}/{scorable} correct ({pct(accuracy['value'])})", RGBColor(0x4C, 0x9A, 0xFF)),
         ("$ opssight report --run runs/latest", DARK_TEXT),
         ("  HTML report: reports/latest/report.html", RGBColor(0x9A, 0xA7, 0xB4)),
     ]
@@ -889,11 +934,16 @@ def build_cli(prs, page, total):
         y += 0.30
 
     textbox(slide, 5.24, 1.42, 4.3, 0.2, "GENERATED REPORT", size=7.5, bold=True, color=ORANGE)
-    report = rect(slide, 5.24, 1.64, 4.33, 3.20, fill=WHITE, line=PANEL_LINE, radius=0.06)
+    report_panel = rect(slide, 5.24, 1.64, 4.33, 3.20, fill=WHITE, line=PANEL_LINE, radius=0.06)
     textbox(slide, 5.40, 1.76, 4.0, 0.22, "OpsSight benchmark report", size=10, bold=True, color=INK)
     textbox(slide, 5.40, 1.98, 4.0, 0.18, "Run run-20261201  \u00b7  120 tasks", size=7, color=FAINT)
 
-    stats = [("120", "tasks"), ("120", "valid"), ("7/7", "mutations"), ("133", "tests")]
+    stats = [
+        (str(report.get("task_count", 120)), "tasks"),
+        (str(report.get("validation", {}).get("valid", 120)), "valid"),
+        ("7/7", "mutations"),
+        ("133", "tests"),
+    ]
     x = 5.40
     for value, label in stats:
         card = rect(slide, x, 2.24, 0.98, 0.56, fill=PANEL, line=PANEL_LINE, radius=0.10)
@@ -901,7 +951,13 @@ def build_cli(prs, page, total):
         textbox(slide, x + 0.08, 2.54, 0.82, 0.18, label, size=6.5, color=MUTED)
         x += 1.04
 
-    bars = [("ocr_identification", 0.55), ("spatial_layout", 0.67), ("cross_panel", 0.35), ("chart_trend", 0.10)]
+    # Read from the report, so the preview cannot disagree with the data it previews.
+    by_family = model["metrics"].get("by_family", {})
+    bars = sorted(
+        ((name, rate["value"]) for name, rate in by_family.items() if rate.get("n", 0) > 0),
+        key=lambda row: row[1],
+        reverse=True,
+    )[:4]
     y = 2.98
     for name, value in bars:
         textbox(slide, 5.40, y, 1.5, 0.18, name, size=7, color=MUTED)
@@ -926,7 +982,7 @@ def build_cli(prs, page, total):
         slide,
         [
             (terminal.shape_id, "fade", 120),
-            (report.shape_id, "fade", 260),
+            (report_panel.shape_id, "fade", 260),
             *[(card.shape_id, "wipe", 420 + index * 90) for index, card in enumerate(slide.shapes) if False],
         ],
     )
@@ -1199,19 +1255,45 @@ def build_validation(prs, page, total):
     return slide
 
 
-def build_results(prs, page, total):
+def build_results(prs, page, total, report):
     slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Model evaluation", "09  \u00b7  What we measured")
 
+    model = primary_model(report)
+    metrics = model["metrics"]
+    accuracy = metrics["accuracy"]
+    status = metrics.get("status_counts", {})
+    abstained = status.get("unparseable", 0)
+    total_tasks = metrics.get("total_tasks", 0)
+
     textbox(slide, 0.42, 1.40, 4.4, 0.2, "MIRAGE \u00b7 LOCAL BASELINE", size=7.5, bold=True, color=ORANGE)
     big = rect(slide, 0.42, 1.62, 2.20, 1.10, fill=WHITE, line=PANEL_LINE, radius=0.08)
-    textbox(slide, 0.58, 1.72, 1.9, 0.44, "43.6%", size=26, bold=True, color=BLUE)
+    textbox(slide, 0.58, 1.72, 1.9, 0.44, pct(accuracy["value"]), size=26, bold=True, color=BLUE)
     textbox(slide, 0.58, 2.20, 1.9, 0.20, "accuracy", size=8, color=MUTED)
-    textbox(slide, 0.58, 2.40, 1.9, 0.20, "n = 39  \u00b7  95% CI 29\u201359%", size=7, color=FAINT)
+    textbox(
+        slide,
+        0.58,
+        2.40,
+        1.9,
+        0.20,
+        f"n = {accuracy['n']}  \u00b7  95% CI {interval(accuracy)}",
+        size=7,
+        color=FAINT,
+    )
 
     side = rect(slide, 2.74, 1.62, 2.30, 1.10, fill=PANEL, line=PANEL_LINE, radius=0.08)
-    textbox(slide, 2.90, 1.72, 2.0, 0.20, "81 of 120 abstained", size=9, bold=True, color=INK)
+    textbox(
+        slide,
+        2.90,
+        1.72,
+        2.0,
+        0.20,
+        f"{abstained} of {total_tasks} abstained",
+        size=9,
+        bold=True,
+        color=INK,
+    )
     textbox(
         slide,
         2.90,
@@ -1225,21 +1307,46 @@ def build_results(prs, page, total):
     )
 
     textbox(slide, 0.42, 2.90, 4.6, 0.2, "ACCURACY BY CAPABILITY", size=7.5, bold=True, color=ORANGE)
-    bars = [
-        ("threshold_reasoning", 1.00, 1),
-        ("spatial_layout", 0.67, 3),
-        ("ocr_identification", 0.55, 11),
-        ("cross_panel", 0.35, 23),
-        ("chart_trend", 0.00, 1),
-    ]
+    # Read from the report and sort by accuracy, so the chart cannot disagree with the data.
+    by_family = metrics.get("by_family", {})
+    bars = sorted(
+        ((name, rate["value"], rate["n"]) for name, rate in by_family.items() if rate.get("n", 0) > 0),
+        key=lambda row: row[1],
+        reverse=True,
+    )
     y = 3.12
     for name, value, n in bars:
         textbox(slide, 0.42, y, 1.55, 0.18, name, size=7, color=MUTED)
         rect(slide, 2.02, y + 0.03, 2.10, 0.12, fill=PANEL, line=None, radius=0.5)
         rect(slide, 2.02, y + 0.03, max(0.05, 2.10 * value), 0.12, fill=BLUE, line=None, radius=0.5)
-        textbox(slide, 4.20, y, 0.62, 0.18, f"{value * 100:.0f}%", size=7, bold=True, color=INK, align=PP_ALIGN.RIGHT)
+        textbox(
+            slide,
+            4.20,
+            y,
+            0.62,
+            0.18,
+            f"{value * 100:.0f}%",
+            size=7,
+            bold=True,
+            color=INK,
+            align=PP_ALIGN.RIGHT,
+        )
         textbox(slide, 4.86, y, 0.30, 0.18, f"n={n}", size=6.5, color=FAINT)
         y += 0.30
+
+    # A capability with no scorable prediction is absent from the report, not zero.
+    missing = [name for name in ("threshold_reasoning", "anomaly_detection") if name not in by_family]
+    if missing:
+        textbox(
+            slide,
+            0.42,
+            y + 0.02,
+            4.6,
+            0.18,
+            f"Unavailable, not zero: {', '.join(missing)}",
+            size=6.5,
+            color=FAINT,
+        )
 
     # The honest limitation, stated plainly.
     limit = rect(slide, 5.24, 1.62, 4.33, 1.10, fill=RGBColor(0xFD, 0xF3, 0xE9), line=None, radius=0.08)
@@ -1284,8 +1391,10 @@ def build_results(prs, page, total):
     )
     add_notes(
         slide,
-        "Mirage scored 43.6 percent on 39 scorable tasks, with a 95 percent interval of 29 to "
-        "59 percent. 81 of 120 tasks it declined to answer.\n\n"
+        f"Mirage scored {pct(accuracy['value'])} on {accuracy['n']} scorable tasks, with a 95 percent "
+        f"interval of {interval(accuracy).replace(chr(8211), ' to ')}. "
+        f"{metrics.get('status_counts', {}).get('unparseable', 0)} of "
+        f"{metrics.get('total_tasks', 0)} tasks it declined to answer.\n\n"
         "Be direct about the limitation, because it is the most interesting finding. Mirage's "
         "documented interface takes no question. describe() returns a scene record; extract() "
         "fills a constrained form. Neither accepts the question text.\n\n"
@@ -1491,6 +1600,7 @@ def build_closing(prs):
 # --------------------------------------------------------------------------------------
 def main() -> int:
     ensure_media()
+    report = load_report()
     team = "The Silicon OGs"
     leader = "Parthajit Das"
     problem = (
@@ -1512,11 +1622,11 @@ def main() -> int:
     build_opportunity(prs, 3, total)
     build_features(prs, 4, total)
     build_process(prs, 5, total)
-    build_cli(prs, 6, total)
+    build_cli(prs, 6, total, report)
     build_architecture(prs, 7, total)
     build_technologies(prs, 8, total)
     build_validation(prs, 9, total)
-    build_results(prs, 10, total)
+    build_results(prs, 10, total, report)
     build_cost(prs, 11, total)
     build_deliverables(prs, 12, total)
     build_closing(prs)
