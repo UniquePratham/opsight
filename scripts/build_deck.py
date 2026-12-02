@@ -27,6 +27,30 @@ MEDIA = ROOT / "_tpl"
 SCREENSHOTS = ROOT / "datasets" / "demo" / "scenarios"
 
 
+def output_path() -> Path:
+    """Return a writable output path.
+
+    PowerPoint holds an exclusive lock on an open file, so fall back to a
+    versioned name rather than failing the build.
+    """
+    try:
+        if OUTPUT.exists():
+            with OUTPUT.open("r+b"):
+                pass
+        return OUTPUT
+    except OSError:
+        for index in range(2, 10):
+            candidate = OUTPUT.with_name(f"{OUTPUT.stem}_v{index}{OUTPUT.suffix}")
+            try:
+                if candidate.exists():
+                    with candidate.open("r+b"):
+                        pass
+                return candidate
+            except OSError:
+                continue
+        raise
+
+
 def ensure_media() -> None:
     """Extract the template's branding images, so the build needs no manual step."""
     if all((MEDIA / f"image{i}.png").exists() for i in (1, 2, 3)):
@@ -373,11 +397,26 @@ def add_notes(slide, text: str) -> None:
     frame.text = text
 
 
+def blank_slide(prs):
+    """Add a slide with no placeholders.
+
+    The template's `MAIN_POINT` layout injects an empty title placeholder, which
+    PowerPoint renders as a "Click to add title" box. The `BLANK` layout has no
+    title placeholder, so nothing is inherited.
+    """
+    layout = next((l for l in prs.slide_layouts if l.name == "BLANK"), prs.slide_layouts[6])
+    slide = prs.slides.add_slide(layout)
+    # Belt and braces: drop any placeholder the layout still carries.
+    for shape in list(slide.placeholders):
+        shape._element.getparent().remove(shape._element)
+    return slide
+
+
 # --------------------------------------------------------------------------------------
 # Slide builders
 # --------------------------------------------------------------------------------------
 def build_title(prs, team, leader, problem):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image2.png")
 
     # Product lockup in the white band beneath the hero artwork.
@@ -428,7 +467,7 @@ def build_title(prs, team, leader, problem):
 
 
 def build_idea(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Brief about the Idea", "01  \u00b7  What it is")
 
@@ -528,7 +567,7 @@ def build_idea(prs, page, total):
 
 
 def build_opportunity(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Opportunity and USP", "02  \u00b7  Why it is different")
 
@@ -626,7 +665,7 @@ def build_opportunity(prs, page, total):
 
 
 def build_features(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Features offered by the solution", "03  \u00b7  What it does")
 
@@ -725,7 +764,7 @@ def build_features(prs, page, total):
 
 
 def build_process(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Process flow", "04  \u00b7  How it runs")
 
@@ -812,7 +851,7 @@ def build_process(prs, page, total):
 
 
 def build_cli(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Interface and reports", "05  \u00b7  How you use it")
 
@@ -891,7 +930,7 @@ def build_cli(prs, page, total):
 
 
 def build_architecture(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Architecture", "06  \u00b7  How it is built")
 
@@ -967,7 +1006,7 @@ def build_architecture(prs, page, total):
 
 
 def build_technologies(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Technologies", "07  \u00b7  What it is built with")
 
@@ -1064,7 +1103,7 @@ def build_technologies(prs, page, total):
 
 
 def build_validation(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Validation evidence", "08  \u00b7  Why the numbers can be trusted")
 
@@ -1147,7 +1186,7 @@ def build_validation(prs, page, total):
 
 
 def build_results(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Model evaluation", "09  \u00b7  What we measured")
 
@@ -1248,7 +1287,7 @@ def build_results(prs, page, total):
 
 
 def build_cost(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Estimated implementation cost", "10  \u00b7  What it costs to run")
 
@@ -1334,7 +1373,7 @@ def build_cost(prs, page, total):
 
 
 def build_deliverables(prs, page, total):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image1.png")
     slide_title(slide, "Deliverables", "11  \u00b7  What is submitted")
 
@@ -1418,7 +1457,7 @@ def build_deliverables(prs, page, total):
 
 
 def build_closing(prs):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide = blank_slide(prs)
     picture(slide, MEDIA / "image3.png")
     add_notes(
         slide,
@@ -1468,8 +1507,9 @@ def main() -> int:
     build_deliverables(prs, 12, total)
     build_closing(prs)
 
-    prs.save(str(OUTPUT))
-    print(f"wrote {OUTPUT} ({len(prs.slides.__iter__.__self__._sldIdLst)} slides)")
+    target = output_path()
+    prs.save(str(target))
+    print(f"wrote {target} ({len(prs.slides.__iter__.__self__._sldIdLst)} slides)")
     return 0
 
 
