@@ -22,6 +22,8 @@
     "@types/node": "22.10.5",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
-    "typescript": "5.7.3"
+    "hallmark": "^5.0.2",
+    "typescript": "5.7.3",
+    "unslop": "^0.1.7"
   }
 }

@@ -5,7 +5,6 @@ _shots/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
-.firebase/
 
 # The prepared data IS committed: on Vercel the project root is web/, so the
 # parent dataset is not uploaded and the build must be self-contained.

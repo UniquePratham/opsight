@@ -287,28 +287,43 @@ npm run dev      # http://localhost:3000
 npm run build    # static export to out/
 ```
 
+### Studio: the pipeline, running in the browser
+
+`/studio` is not a gallery of output — it runs the project. The generator, the oracle and
+the validator are ported to TypeScript in `web/src/lib/opsight/` and execute in the tab:
+
+| Stage | Module | What it does |
+|---|---|---|
+| plan | `generator.ts` | spreads N scenarios across the variation axes |
+| generate | `generator.ts` | a validated structured scenario per request |
+| render | `renderer.ts` | paints the dashboard into a live DOM and reads back what was painted |
+| question | `templates.ts`, `factory.ts` | derives tasks, rejecting ill-posed ones |
+| validate | `validation.ts` | re-derives every answer from the painted page |
+
+Pressing **Run pipeline** at 40 scenarios produces 120 tasks, validates all 120, and catches
+7 of 7 mutations in roughly 300 ms. The dataset and a task CSV can be exported from the page.
+
+The port is faithful to the Python package but not bit-identical: the PRNG is
+xmur3 + mulberry32 rather than CPython's Mersenne Twister, so a given seed produces a
+different (but equally reproducible) dataset. Matching CPython's stream was not a goal; a
+documented algorithm that is identical in every browser is a stronger guarantee than an
+accidental one.
+
+Two bugs found while porting are worth recording, because both would have made the
+validation claim false:
+
+- The renderer painted only three of five metrics, so the validator could not read the other
+  two and every task failed for the wrong reason. It now paints all five.
+- `viewFromManifest` copied the scenario's anomaly list instead of deriving it. An anomaly
+  *is* "the equipment whose displayed status contradicts its readings", which is a property
+  of the painted page — copying it made the derivation check circular for that family, and
+  the mutation survived. It is now derived from the painted status labels.
+
 The site is deployed at
-**[opsight-benchmark.vercel.app](https://opsight-benchmark.vercel.app)** and, as a free
-alternative, at **[opsight-app.web.app](https://opsight-app.web.app)**.
+**[opsight-benchmark.vercel.app](https://opsight-benchmark.vercel.app)**.
 
 The Vercel project root is `web/`, so the Git integration builds the app directly. Pushing to
 `main` deploys automatically.
-
-### Firebase Hosting
-
-The build is a fully static export (`output: "export"`), so it runs on any static host with no
-server. Firebase Hosting is configured in `web/firebase.json` and `web/.firebaserc`:
-
-```bash
-cd web
-npm run build
-firebase deploy --only hosting --project opsight-app
-```
-
-`firebase.json` sets `public: "out"`, `cleanUrls` and `trailingSlash` to match the export's
-directory-style routes, and mirrors the Vercel cache and security headers. The export uses
-absolute asset paths (`/_next/...`, `/tasks/...`), so it must be served from a domain root —
-a subpath deployment would need `basePath` in `next.config.mjs`.
 
 `npm run prepare-data` reads `datasets/demo` and `reports/latest` and writes
 `web/src/data/dataset.json` plus the images. The prepared data is committed, because the
