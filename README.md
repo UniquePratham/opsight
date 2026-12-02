@@ -288,10 +288,27 @@ npm run build    # static export to out/
 ```
 
 The site is deployed at
-**[opsight-benchmark.vercel.app](https://opsight-benchmark.vercel.app)**.
+**[opsight-benchmark.vercel.app](https://opsight-benchmark.vercel.app)** and, as a free
+alternative, at **[opsight-app.web.app](https://opsight-app.web.app)**.
 
 The Vercel project root is `web/`, so the Git integration builds the app directly. Pushing to
 `main` deploys automatically.
+
+### Firebase Hosting
+
+The build is a fully static export (`output: "export"`), so it runs on any static host with no
+server. Firebase Hosting is configured in `web/firebase.json` and `web/.firebaserc`:
+
+```bash
+cd web
+npm run build
+firebase deploy --only hosting --project opsight-app
+```
+
+`firebase.json` sets `public: "out"`, `cleanUrls` and `trailingSlash` to match the export's
+directory-style routes, and mirrors the Vercel cache and security headers. The export uses
+absolute asset paths (`/_next/...`, `/tasks/...`), so it must be served from a domain root —
+a subpath deployment would need `basePath` in `next.config.mjs`.
 
 `npm run prepare-data` reads `datasets/demo` and `reports/latest` and writes
 `web/src/data/dataset.json` plus the images. The prepared data is committed, because the
