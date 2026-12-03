@@ -274,6 +274,122 @@ The build handles this in two places:
 
 Verified: 0 placeholders on all 13 slides, and `showMasterSp="0"` on the layout they use.
 
+## Research-grade evaluation
+
+The pipeline has been extended from a working prototype into a reproducible evaluation
+framework. Each addition is backed by tests and by an artefact you can inspect.
+
+### Model capability contract
+
+`src/opsight/adapters/capabilities.py` declares what each adapter can actually do, with the
+evidence for every claim in `verified_against`. A validator rejects incoherent declarations,
+so a model cannot be declared question-conditioned without accepting an image and options.
+
+Mirage was probed directly against `cactus-compute` 4.3.1: `describe(..., question=<q>)`
+returns output **byte-identical** to the call without the question, and the same holds for
+`prompt=<q>` and `extract(..., question=<q>)`. It is therefore declared
+`CONSTRAINED_DECISION` / `OPTION_DISCRIMINATION`, not question-conditioned. OCR is a separate
+`OCR_ONLY` / `OCR` experiment. Neither is comparable with a reasoning run.
+
+### Prediction states and coverage
+
+Seven exclusive statuses: `correct`, `incorrect`, `abstained`, `unparseable`, `timeout`,
+`unsupported`, `provider_error`. An abstention is a decision, not a parse failure, and an API
+timeout is not a reasoning failure.
+
+Every prediction carries `input_mode`. Metrics include `coverage` (scorable ÷ attempts) and
+`exact_match_rate` (correct ÷ attempts), which is what stops a model that answers 6 of 120
+from looking competitive on accuracy alone.
+
+### Raster evidence validation
+
+The DOM check proves a fact exists in the page. `validation/raster.py` proves it is legible in
+the screenshot: it crops each evidence region out of the PNG and checks size, content,
+contrast and edge clipping. Crops are saved for inspection. A raster failure is a warning, not
+an error, because a raster heuristic is weaker evidence than the DOM re-derivation.
+
+### Human review
+
+`validation/review.py` records approve / flag / reject decisions. A reviewer **cannot** change
+a reference answer — the record has no field for one — so a wrong answer is fixed by
+correcting the scenario or the oracle, which keeps the task reproducible from its seed. A
+non-approval requires a reason, and the review sample is seeded so the audit is reproducible.
+
+### Counterfactuals in both directions
+
+`validation/counterfactual_engine.py` tests answer-changing mutations (change the evidence the
+answer reads; the answer must move) and answer-invariant mutations (change evidence it does
+not read; the answer must stay). A mutation that invalidates the template is recorded as
+`invalid` and never counted as a success.
+
+Measured on the demo dataset, one task per family: **6/6 answer-changing, 6/6
+answer-invariant, 0 invalid, 0 failed**, with both directions covered in all six families.
+
+### Dataset: 300+ tasks with quotas, calibration and splits
+
+`generator/quotas.py` and `generator/quota_pipeline.py` keep generating until every family
+reaches its quota. Measured result: **302 tasks, 50+ in each of the six families**, across 130
+scenarios, all six layouts and all three resolutions.
+
+Difficulty is computed from measurable properties (panels spanned, reasoning steps, runner-up
+margin, entity count, density) rather than declared by the template, and the components are
+stored so the score can be argued with.
+
+Splits are assigned **by scenario**, so two questions about one dashboard cannot straddle a
+boundary and leak the image into the test set. Two layouts are reserved for the test split.
+Result: 202 development / 23 validation / 77 test.
+
+### Statistics and reproducibility
+
+`evaluation/comparison.py` provides paired comparison on the common task subset, McNemar's
+test on the discordant pairs, a bootstrap interval for the difference, and an error taxonomy.
+A common subset below 10 tasks is marked **not comparable** rather than presented as a finding
+— which is what happens for mirage vs mirage-ocr, which share only 2 scorable tasks.
+
+`evaluation/manifest.py` records git commit, dependency versions, dataset fingerprint and
+per-model settings, and refuses to overwrite a different run's manifest.
+
+### Python/TypeScript parity
+
+`validation/parity.py` produces golden fixtures from the Python side. The two implementations
+use different PRNGs by design, so the contract is not a bit-identical scenario: it is that the
+*algorithms* agree. Given the same scenario, both must produce the same questions, options,
+answers and validation verdicts.
+
+### Commands
+
+```bash
+# Generate 300+ tasks with family quotas
+python -c "from opsight.generator.quota_pipeline import generate_to_quota; \
+from opsight.generator.quotas import QuotaPlan; from pathlib import Path; \
+generate_to_quota(QuotaPlan.uniform(50, max_scenarios=260), seed=42, output=Path('datasets/full'))"
+
+# Counterfactuals in both directions
+python scripts/run_counterfactuals.py
+
+# Build the research bundle the site consumes
+python -c "from opsight.reporting.research import build_research_bundle; from pathlib import Path; \
+build_research_bundle(Path('datasets/full'), run_path=Path('runs/latest/run.json'), \
+counterfactual_path=Path('reports/counterfactual/counterfactual.json'), \
+output=Path('reports/research'), seed=42)"
+
+# Tests
+python -m pytest tests -q
+```
+
+### Known limitations
+
+- **No frontier model was evaluated.** No API credentials are configured in this environment,
+  so the frontier adapter reports `not_run` rather than a fabricated metric. The adapter, its
+  strict response schema and its parsing are implemented and tested against a fake client.
+- Mirage's decision form cannot be question-conditioned; that is a property of the model, not
+  a gap in the harness, and it is reported as such.
+- The raster checks are heuristics. They flag for review rather than rejecting a task.
+- Human review is implemented but no reviews have been recorded yet, so the acceptance rate is
+  reported as `n/a` rather than as 100%.
+
+---
+
 ## Dataset browser
 
 A static Next.js site that reads the generated dataset and renders it as a browsable
