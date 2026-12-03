@@ -165,9 +165,16 @@ def render_bar_chart(spec: ChartSpec, palette: Palette) -> str:
     plot_h = spec.height - pad_top - pad_bottom
 
     labels = [label for label, _, _ in spec.series]
-    values = [values[0] for _, values, _ in spec.series]
+    # A bar chart of a history series shows the *current* value, which is the last point.
+    # Taking the first point plotted the oldest reading and made the chart disagree with
+    # the numeric tile beside it, so a "highest current value" question was answered from
+    # the wrong end of the series.
+    values = [values[-1] if values else 0.0 for _, values, _ in spec.series]
     low = 0.0
     high = max(values) * 1.15 if values else 1.0
+    if high <= low:
+        # An all-zero series would divide by zero in the y mapping.
+        high = low + 1.0
 
     def y_at(value: float) -> float:
         return pad_top + plot_h * (1 - (value - low) / (high - low))

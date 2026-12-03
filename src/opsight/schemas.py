@@ -465,6 +465,12 @@ class ChartSeries(BaseModel):
 
     label: str
     points: list[tuple[float, float]]
+    value: float | None = None
+    """For a bar, the value the bar encodes, read from its own `data-value` attribute.
+
+    A bar's `y` is its top edge, not the position of its value, so inverting the geometry
+    would recover the wrong number. The published value is the authoritative one.
+    """
 
 
 class ChartAxis(BaseModel):

@@ -306,13 +306,22 @@ def _history_from_charts(manifest: RenderManifest, equipment_ids: list[str]) -> 
         for series in element.chart_series:
             if series.label not in history or not series.points:
                 continue
-            values = [
-                round(axis.y_max - (y - axis.plot_top) / axis.plot_height * span, 1)
-                for _, y in series.points
-            ]
-            # A later chart for the same metric wins only if it has more points, so a
-            # per-machine chart cannot overwrite a longer multi-series one.
+            if series.value is not None:
+                # A bar publishes the value it encodes. Its `y` is the top edge, so
+                # inverting the geometry would recover the wrong number.
+                values = [round(series.value, 1)]
+            else:
+                values = [
+                    round(axis.y_max - (y - axis.plot_top) / axis.plot_height * span, 1)
+                    for _, y in series.points
+                ]
+            # A bar chart plots one value per machine, so it contributes a single current
+            # reading rather than a series. Recording it as a one-point series would let it
+            # overwrite a longer line series for the same metric, so it is only used when no
+            # line series exists for that metric.
             existing = history[series.label].get(metric)
-            if existing is None or len(values) > len(existing):
+            if existing is None:
+                history[series.label][metric] = values
+            elif len(values) > len(existing):
                 history[series.label][metric] = values
     return history
