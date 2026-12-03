@@ -14,6 +14,7 @@ import httpx
 
 from ..schemas import ModelMetadata, Prediction, Task
 from .base import AdapterConfig, Timer, VisionModelAdapter, normalize_answer
+from .capabilities import GEMINI, ModelCapabilities
 from .openai_compatible import SYSTEM_PROMPT, build_user_prompt, extract_json
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta"
@@ -42,13 +43,18 @@ class GeminiAdapter(VisionModelAdapter):
         self._initialized = False
 
     def get_metadata(self) -> ModelMetadata:
+        capabilities = self.get_capabilities()
         return ModelMetadata(
             name=self.config.name,
             provider="gemini",
             model_id=self.config.model_id,
             supports_question_conditioning=True,
             notes="Google Generative Language API generateContent endpoint",
+            capabilities=capabilities.as_dict(),
         )
+
+    def get_capabilities(self) -> ModelCapabilities:
+        return GEMINI
 
     def _throttle(self) -> None:
         if self.config.requests_per_minute <= 0:

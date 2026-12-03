@@ -31,6 +31,7 @@ from pathlib import Path
 
 from ..schemas import ModelMetadata, Prediction, PredictionStatus, Task
 from .base import AdapterConfig, Timer, VisionModelAdapter, normalize_answer
+from .capabilities import MIRAGE_DECISION, MIRAGE_OCR, MIRAGE_PERCEPTION, ModelCapabilities
 
 # Mirage's decision form returns this sentinel when it declines to choose.
 _ABSTAIN = "-"
@@ -83,17 +84,22 @@ class MirageAdapter(VisionModelAdapter):
         self._initialized = False
 
     def get_metadata(self) -> ModelMetadata:
+        capabilities = self.get_capabilities()
         return ModelMetadata(
             name=self.config.name,
             provider="mirage",
             model_id=self.config.model_id or "Cactus-Compute/mirage",
             supports_question_conditioning=False,
-            notes=(
-                "Local 51M-parameter vision model. describe() takes no question; extract() "
-                "fills a constrained enum form. Decision-form mode is the primary baseline; "
-                "OCR mode is a separate perception-only experiment."
-            ),
+            notes=capabilities.notes,
+            capabilities=capabilities.as_dict(),
         )
+
+    def get_capabilities(self) -> ModelCapabilities:
+        if self.mode == "ocr":
+            return MIRAGE_OCR
+        if self.mode == "perception":
+            return MIRAGE_PERCEPTION
+        return MIRAGE_DECISION
 
     def predict(self, image_path: Path, task: Task) -> Prediction:
         if not self.available:
@@ -124,14 +130,13 @@ class MirageAdapter(VisionModelAdapter):
         value = field.get("value")
         probabilities = field.get("probabilities") or {}
         if value in (None, _ABSTAIN):
-            return Prediction(
-                task_id=task.task_id,
-                model=self.config.name,
-                status=PredictionStatus.UNPARSEABLE,
-                raw_response=raw,
-                error="model abstained from the decision form",
-                latency_ms=timer.elapsed_ms,
-                metadata={"probabilities": probabilities, "mode": "decision"},
+            # The decision form returned the abstain sentinel. That is a deliberate refusal,
+            # not a parse failure, so it is recorded as abstained.
+            return self._abstained(
+                task,
+                raw,
+                "model abstained from the decision form",
+                timer.elapsed_ms,
             )
 
         answer = normalize_answer(str(value), task.options)
@@ -187,11 +192,15 @@ class MirageAdapter(VisionModelAdapter):
                 },
             )
         if len(matches) > 1:
-            return self._unparseable(
+            # Several options are visible, so the option cannot be selected without the
+            # question. That is an abstention, not a parse failure.
+            return self._abstained(
                 task,
                 raw,
                 f"OCR text contains {len(matches)} of the options ({', '.join(matches)}), "
                 "so the option cannot be selected without the question",
                 timer.elapsed_ms,
             )
-        return self._unparseable(task, raw, "no option appears in the OCR output", timer.elapsed_ms)
+        return self._abstained(
+            task, raw, "no option appears in the OCR output", timer.elapsed_ms
+        )

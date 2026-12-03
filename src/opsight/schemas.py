@@ -98,6 +98,44 @@ class AnswerType(str, Enum):
     TEXT = "text"
 
 
+class InputMode(str, Enum):
+    """What a model actually received for a given prediction.
+
+    These are deliberately not interchangeable. ``QUESTION_CONDITIONED`` is the only mode
+    that measures visual reasoning against a question; the others measure narrower
+    capabilities and are reported as separate experiments.
+    """
+
+    QUESTION_CONDITIONED = "question_conditioned"
+    """Image + question text + options. The only mode that tests visual reasoning."""
+
+    CONSTRAINED_DECISION = "constrained_decision"
+    """Image + options, no question text. Measures option discrimination."""
+
+    PERCEPTION_ONLY = "perception_only"
+    """Image only; the adapter extracts structure and the harness matches it. No question."""
+
+    OCR_ONLY = "ocr_only"
+    """Image only; text recognition, matched against options. No question, no reasoning."""
+
+    NOT_RUN = "not_run"
+    """The adapter could not run (no credentials, unsupported operation)."""
+
+
+class ExperimentKind(str, Enum):
+    """How a model's results may be compared.
+
+    Two models are only directly comparable when they share an experiment kind. A
+    perception-only run and a question-conditioned run answer different questions, so
+    ranking them against each other would be a category error.
+    """
+
+    VISUAL_REASONING = "visual_reasoning"
+    OPTION_DISCRIMINATION = "option_discrimination"
+    PERCEPTION = "perception"
+    OCR = "ocr"
+
+
 METRIC_UNITS: dict[Metric, str] = {
     Metric.TEMPERATURE: "\u00b0C",
     Metric.PRESSURE: "bar",
@@ -598,13 +636,26 @@ class TaskPackage(BaseModel):
 # Evaluation records
 # --------------------------------------------------------------------------------------
 class PredictionStatus(str, Enum):
+    """Exactly one status per prediction.
+
+    These are deliberately not merged. An API timeout is not a model reasoning failure, and
+    a malformed response is not necessarily an incorrect visual interpretation. Pooling them
+    would let a model with poor answer coverage look competitive on the few answers it
+    produced.
+    """
+
     CORRECT = "correct"
     INCORRECT = "incorrect"
+    ABSTAINED = "abstained"
+    """The model declined to answer. A deliberate refusal, not a parse failure."""
     UNPARSEABLE = "unparseable"
+    """A response arrived but could not be mapped onto an option."""
     TIMEOUT = "timeout"
     UNSUPPORTED = "unsupported"
+    """The adapter cannot perform this task at all (capability mismatch)."""
     PROVIDER_ERROR = "provider_error"
     SKIPPED = "skipped"
+    """The model was not run (no credentials). Never scored as zero."""
 
 
 class Prediction(BaseModel):
@@ -619,11 +670,23 @@ class Prediction(BaseModel):
     error: str | None = None
     confidence: float | None = None
     cost_usd: float | None = None
+    input_mode: InputMode | None = None
+    """What the model actually received. Stamped by the adapter from its declaration."""
     metadata: dict[str, Any] = Field(default_factory=dict)
 
     @property
     def is_scorable(self) -> bool:
         return self.status in (PredictionStatus.CORRECT, PredictionStatus.INCORRECT)
+
+    @property
+    def is_infrastructure_failure(self) -> bool:
+        """A failure of the harness or provider, not of the model's visual reasoning."""
+        return self.status in (
+            PredictionStatus.TIMEOUT,
+            PredictionStatus.PROVIDER_ERROR,
+            PredictionStatus.UNSUPPORTED,
+            PredictionStatus.SKIPPED,
+        )
 
 
 class ModelMetadata(BaseModel):
@@ -636,3 +699,5 @@ class ModelMetadata(BaseModel):
     notes: str = ""
     pricing_per_million_input: float | None = None
     pricing_per_million_output: float | None = None
+    capabilities: dict[str, Any] | None = None
+    """The adapter's full capability declaration, so a report can state what it received."""

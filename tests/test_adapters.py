@@ -10,7 +10,7 @@ import pytest
 from opsight.adapters.base import AdapterConfig, normalize_answer
 from opsight.adapters.mock import MockAdapter
 from opsight.adapters.openai_compatible import OpenAICompatibleAdapter, extract_json
-from opsight.schemas import AnswerType, Difficulty, Family, Layout, Complexity, PredictionStatus, Resolution, Task, Theme
+from opsight.schemas import AnswerType, Difficulty, Family, InputMode, Layout, Complexity, PredictionStatus, Resolution, Task, Theme
 
 
 def _task(options=("P-204", "M-102", "C-301", "V-405")) -> Task:
@@ -272,8 +272,10 @@ def test_mirage_decision_form_records_abstention(tmp_path):
     adapter._model = FakeModel()
     adapter._initialized = True
     prediction = adapter.predict(tmp_path / "image.png", _task())
-    assert prediction.status is PredictionStatus.UNPARSEABLE
+    # A refusal is a decision, not a parse failure. The two are reported separately.
+    assert prediction.status is PredictionStatus.ABSTAINED
     assert "abstain" in (prediction.error or "")
+    assert prediction.input_mode is InputMode.CONSTRAINED_DECISION
 
 
 def test_mirage_ocr_mode_matches_a_unique_option(tmp_path):
@@ -306,5 +308,8 @@ def test_mirage_ocr_mode_abstains_when_several_options_are_visible(tmp_path):
     adapter._model = FakeModel()
     adapter._initialized = True
     prediction = adapter.predict(tmp_path / "image.png", _task())
-    assert prediction.status is PredictionStatus.UNPARSEABLE
+    # Several options are visible, so the option cannot be chosen without the question.
+    # That is an abstention, not a malformed response.
+    assert prediction.status is PredictionStatus.ABSTAINED
     assert "cannot be selected without the question" in (prediction.error or "")
+    assert prediction.input_mode is InputMode.OCR_ONLY

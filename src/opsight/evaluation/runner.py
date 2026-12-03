@@ -29,11 +29,18 @@ class ModelRun:
     skipped: bool = False
     skip_reason: str | None = None
     duration_s: float = 0.0
+    not_run: bool = False
+    """The model was configured but could not be evaluated (no credentials).
+
+    Distinct from ``skipped``: a skipped model was never requested, a ``not_run`` model was
+    requested and could not run. Neither is ever scored as zero.
+    """
 
     def as_dict(self) -> dict:
         return {
             "metadata": self.metadata.model_dump(mode="json"),
             "skipped": self.skipped,
+            "not_run": self.not_run,
             "skip_reason": self.skip_reason,
             "duration_s": self.duration_s,
             "metrics": self.metrics.as_dict(),
@@ -79,13 +86,19 @@ def run_evaluation(
     for adapter in adapters:
         metadata = adapter.get_metadata()
         if not adapter.available:
-            logger.warning("model %s is unavailable; recording as skipped", metadata.name)
+            logger.warning("model %s is unavailable; recording as not_run", metadata.name)
             run.models.append(
                 ModelRun(
                     metadata=metadata,
                     predictions=[],
-                    metrics=ModelMetrics(model=metadata.name, total_tasks=len(packages)),
+                    metrics=ModelMetrics(
+                        model=metadata.name,
+                        total_tasks=len(packages),
+                        input_mode=(metadata.capabilities or {}).get("input_mode"),
+                        experiment_kind=(metadata.capabilities or {}).get("experiment_kind"),
+                    ),
                     skipped=True,
+                    not_run=True,
                     skip_reason=_skip_reason(metadata),
                 )
             )
@@ -101,8 +114,14 @@ def run_evaluation(
                 ModelRun(
                     metadata=metadata,
                     predictions=[],
-                    metrics=ModelMetrics(model=metadata.name, total_tasks=len(packages)),
+                    metrics=ModelMetrics(
+                        model=metadata.name,
+                        total_tasks=len(packages),
+                        input_mode=(metadata.capabilities or {}).get("input_mode"),
+                        experiment_kind=(metadata.capabilities or {}).get("experiment_kind"),
+                    ),
                     skipped=True,
+                    not_run=True,
                     skip_reason=f"initialisation failed: {exc}",
                 )
             )
@@ -117,7 +136,13 @@ def run_evaluation(
         finally:
             adapter.close()
 
-        metrics = compute_metrics(metadata.name, packages, predictions)
+        metrics = compute_metrics(
+            metadata.name,
+            packages,
+            predictions,
+            input_mode=(metadata.capabilities or {}).get("input_mode"),
+            experiment_kind=(metadata.capabilities or {}).get("experiment_kind"),
+        )
         run.models.append(
             ModelRun(
                 metadata=metadata,

@@ -11,6 +11,7 @@ from pathlib import Path
 
 from ..schemas import ModelMetadata, Prediction, PredictionStatus, Task
 from .base import AdapterConfig, VisionModelAdapter
+from .capabilities import MOCK, ModelCapabilities
 
 
 class MockAdapter(VisionModelAdapter):
@@ -22,13 +23,18 @@ class MockAdapter(VisionModelAdapter):
         self.correct_answers = correct_answers or {}
 
     def get_metadata(self) -> ModelMetadata:
+        capabilities = self.get_capabilities()
         return ModelMetadata(
             name=self.config.name,
             provider="mock",
             model_id="mock",
             supports_question_conditioning=True,
             notes=f"Deterministic mock adapter, strategy={self.strategy}",
+            capabilities=capabilities.as_dict(),
         )
+
+    def get_capabilities(self) -> ModelCapabilities:
+        return MOCK
 
     def predict(self, image_path: Path, task: Task) -> Prediction:
         if self.strategy == "timeout":

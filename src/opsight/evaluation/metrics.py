@@ -74,10 +74,45 @@ class ModelMetrics:
     by_complexity: dict[str, list[bool]] = field(default_factory=dict)
     by_cross_panel: dict[str, list[bool]] = field(default_factory=dict)
     confusion: dict[str, dict[str, int]] = field(default_factory=dict)
+    input_mode: str | None = None
+    experiment_kind: str | None = None
 
     @property
     def accuracy(self) -> Rate:
+        """Accuracy among scorable predictions.
+
+        This is the headline figure, and it is deliberately *not* the only one. A model that
+        answers 6 of 120 tasks and gets 3 right has 50% accuracy and 5% coverage; reporting
+        only the first would make it look competitive with a model that answered all 120.
+        """
         return rate(self.correct, self.scorable)
+
+    @property
+    def coverage(self) -> Rate:
+        """Share of all attempts that produced a scorable answer.
+
+        The denominator is every attempt, so this is the figure that exposes a model which
+        abstains its way to a high accuracy.
+        """
+        return rate(self.scorable, self.total_tasks)
+
+    @property
+    def exact_match_rate(self) -> Rate:
+        """Correct answers as a share of *all* attempts, not just scorable ones.
+
+        This is the honest end-to-end figure: an abstention counts against it, because from
+        a user's perspective an abstention is not a correct answer.
+        """
+        return rate(self.correct, self.total_tasks)
+
+    @property
+    def parse_rate(self) -> Rate:
+        """Share of attempts that produced any parseable answer (correct or incorrect)."""
+        return rate(self.scorable, self.total_tasks)
+
+    @property
+    def abstention_rate(self) -> Rate:
+        return rate(self.status_counts.get(PredictionStatus.ABSTAINED.value, 0), self.total_tasks)
 
     @property
     def invalid_output_rate(self) -> Rate:
@@ -91,6 +126,14 @@ class ModelMetrics:
             for status in (PredictionStatus.TIMEOUT, PredictionStatus.PROVIDER_ERROR)
         )
         return rate(failures, self.total_tasks)
+
+    @property
+    def timeout_rate(self) -> Rate:
+        return rate(self.status_counts.get(PredictionStatus.TIMEOUT.value, 0), self.total_tasks)
+
+    @property
+    def provider_error_rate(self) -> Rate:
+        return rate(self.status_counts.get(PredictionStatus.PROVIDER_ERROR.value, 0), self.total_tasks)
 
     @property
     def unsupported_rate(self) -> Rate:
@@ -116,14 +159,22 @@ class ModelMetrics:
     def as_dict(self) -> dict:
         return {
             "model": self.model,
+            "input_mode": self.input_mode,
+            "experiment_kind": self.experiment_kind,
             "total_tasks": self.total_tasks,
             "scorable": self.scorable,
             "correct": self.correct,
             "accuracy": self.accuracy.as_dict(),
-            "status_counts": dict(self.status_counts),
+            "coverage": self.coverage.as_dict(),
+            "exact_match_rate": self.exact_match_rate.as_dict(),
+            "parse_rate": self.parse_rate.as_dict(),
+            "abstention_rate": self.abstention_rate.as_dict(),
             "invalid_output_rate": self.invalid_output_rate.as_dict(),
             "failure_rate": self.failure_rate.as_dict(),
+            "timeout_rate": self.timeout_rate.as_dict(),
+            "provider_error_rate": self.provider_error_rate.as_dict(),
             "unsupported_rate": self.unsupported_rate.as_dict(),
+            "status_counts": dict(self.status_counts),
             "latency": self.latency_stats(),
             "cost": self.cost_stats(),
             "by_family": {k: rate(sum(v), len(v)).as_dict() for k, v in sorted(self.by_family.items())},
@@ -140,10 +191,18 @@ def compute_metrics(
     model: str,
     packages: list[TaskPackage],
     predictions: list[Prediction],
+    *,
+    input_mode: str | None = None,
+    experiment_kind: str | None = None,
 ) -> ModelMetrics:
     """Aggregate predictions into metrics, keyed by the task they belong to."""
     by_task = {package.task.task_id: package for package in packages}
-    metrics = ModelMetrics(model=model, total_tasks=len(predictions))
+    metrics = ModelMetrics(
+        model=model,
+        total_tasks=len(predictions),
+        input_mode=input_mode,
+        experiment_kind=experiment_kind,
+    )
 
     for prediction in predictions:
         package = by_task.get(prediction.task_id)

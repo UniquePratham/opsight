@@ -16,15 +16,38 @@ import httpx
 
 from ..schemas import ModelMetadata, Prediction, PredictionStatus, Task
 from .base import AdapterConfig, Timer, VisionModelAdapter, normalize_answer
+from .capabilities import OPENAI_COMPATIBLE, ModelCapabilities
 
 SYSTEM_PROMPT = (
     "You are evaluating a synthetic industrial monitoring dashboard.\n\n"
     "Answer the visual question using only the supplied image.\n\n"
     "Choose exactly one of the provided options.\n\n"
-    "Return JSON:\n"
-    '{"answer": "<selected option>", "confidence": "<optional confidence>"}\n\n'
-    "Do not infer information that is not visible in the image."
+    "Return JSON with exactly these keys:\n"
+    '{"answer": "<one of the options, verbatim>", '
+    '"reasoning_summary": "<one sentence citing what you saw>", '
+    '"confidence": <number between 0 and 1>}\n\n'
+    "Rules:\n"
+    "- The answer must be one of the options, copied exactly.\n"
+    "- Base the answer only on what is visible in the image.\n"
+    "- Do not infer information that is not visible.\n"
+    "- If the image does not show enough to decide, set answer to \"ABSTAIN\"."
 )
+
+# The response schema the model must satisfy. Enforced by the provider where supported and
+# validated locally regardless, so a provider that ignores it cannot slip a malformed answer
+# through as a correct one.
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "reasoning_summary": {"type": "string"},
+        "confidence": {"type": "number"},
+    },
+    "required": ["answer"],
+    "additionalProperties": False,
+}
+
+ABSTAIN = "ABSTAIN"
 
 
 def build_user_prompt(task: Task) -> str:
@@ -92,13 +115,18 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
         self._initialized = False
 
     def get_metadata(self) -> ModelMetadata:
+        capabilities = self.get_capabilities()
         return ModelMetadata(
             name=self.config.name,
             provider="openai_compatible",
             model_id=self.config.model_id,
             supports_question_conditioning=True,
             notes=f"Chat-completions vision endpoint at {self.config.base_url or 'https://api.openai.com/v1'}",
+            capabilities=capabilities.as_dict(),
         )
+
+    def get_capabilities(self) -> ModelCapabilities:
+        return OPENAI_COMPATIBLE
 
     def _throttle(self) -> None:
         if self.config.requests_per_minute <= 0:
@@ -179,7 +207,17 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
             if parsed is None:
                 return self._unparseable(task, content, "response is not valid JSON", timer.elapsed_ms)
 
-            answer = normalize_answer(str(parsed.get("answer", "")), task.options)
+            # An explicit refusal is a decision, not a parse failure.
+            raw_answer = str(parsed.get("answer", "")).strip()
+            if raw_answer.upper() == ABSTAIN:
+                return self._abstained(
+                    task,
+                    content,
+                    "model declined to answer",
+                    timer.elapsed_ms,
+                )
+
+            answer = normalize_answer(raw_answer, task.options)
             if answer is None:
                 return self._unparseable(
                     task, content, f"answer {parsed.get('answer')!r} is not one of the options", timer.elapsed_ms
@@ -193,7 +231,12 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
                 timer.elapsed_ms,
                 confidence=float(confidence) if isinstance(confidence, (int, float)) else None,
                 cost_usd=self._estimate_cost(usage),
-                metadata={"usage": usage, "attempts": attempt + 1},
+                metadata={
+                    "usage": usage,
+                    "attempts": attempt + 1,
+                    "reasoning_summary": parsed.get("reasoning_summary"),
+                    "question_conditioned": True,
+                },
             )
 
         return self._provider_error(task, last_error or "request failed")

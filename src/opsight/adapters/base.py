@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..schemas import ModelMetadata, Prediction, PredictionStatus, Task
+from .capabilities import ModelCapabilities
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,14 @@ class VisionModelAdapter(abc.ABC):
         ...
 
     @abc.abstractmethod
+    def get_capabilities(self) -> ModelCapabilities:
+        """What this adapter can actually do, verified against its SDK or API.
+
+        Declared rather than inferred: a report must be able to state what the model
+        received without reading the adapter source.
+        """
+
+    @abc.abstractmethod
     def predict(self, image_path: Path, task: Task) -> Prediction:
         ...
 
@@ -82,7 +91,29 @@ class VisionModelAdapter(abc.ABC):
             latency_ms=latency_ms,
         )
 
+    def _abstained(self, task: Task, raw: str, reason: str, latency_ms: float | None = None) -> Prediction:
+        """The model deliberately declined to answer.
+
+        Distinct from ``unparseable``: a refusal is a decision, a parse failure is not. The
+        two are reported separately because they mean different things about the model.
+        """
+        capabilities = self.get_capabilities()
+        return Prediction(
+            task_id=task.task_id,
+            model=self.config.name,
+            status=PredictionStatus.ABSTAINED,
+            raw_response=raw,
+            error=reason,
+            latency_ms=latency_ms,
+            input_mode=capabilities.input_mode,
+            metadata={
+                "input_mode": capabilities.input_mode.value,
+                "experiment_kind": capabilities.experiment_kind.value,
+            },
+        )
+
     def _unparseable(self, task: Task, raw: str, reason: str, latency_ms: float | None = None) -> Prediction:
+        capabilities = self.get_capabilities()
         return Prediction(
             task_id=task.task_id,
             model=self.config.name,
@@ -90,6 +121,11 @@ class VisionModelAdapter(abc.ABC):
             raw_response=raw,
             error=reason,
             latency_ms=latency_ms,
+            input_mode=capabilities.input_mode,
+            metadata={
+                "input_mode": capabilities.input_mode.value,
+                "experiment_kind": capabilities.experiment_kind.value,
+            },
         )
 
     def _answer(
@@ -102,6 +138,16 @@ class VisionModelAdapter(abc.ABC):
         cost_usd: float | None = None,
         metadata: dict | None = None,
     ) -> Prediction:
+        """Record a parsed answer.
+
+        The status is provisional: the scorer decides correct versus incorrect by comparing
+        against the reference answer. ``input_mode`` is stamped from the adapter's own
+        capability declaration, so every prediction carries what the model actually received.
+        """
+        capabilities = self.get_capabilities()
+        merged = dict(metadata or {})
+        merged.setdefault("input_mode", capabilities.input_mode.value)
+        merged.setdefault("experiment_kind", capabilities.experiment_kind.value)
         return Prediction(
             task_id=task.task_id,
             model=self.config.name,
@@ -111,7 +157,8 @@ class VisionModelAdapter(abc.ABC):
             latency_ms=latency_ms,
             confidence=confidence,
             cost_usd=cost_usd,
-            metadata=metadata or {},
+            input_mode=capabilities.input_mode,
+            metadata=merged,
         )
 
 
