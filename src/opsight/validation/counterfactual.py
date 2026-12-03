@@ -18,6 +18,14 @@ from pathlib import Path
 from ..questions import build_tasks
 from ..renderer import render_scenario
 from ..schemas import Metric, Scenario, TaskPackage
+from .counterfactual_engine import (
+    CounterfactualCase,
+    CounterfactualKind,
+    CounterfactualOutcome,
+    CounterfactualReport,
+    answer_changing_mutations,
+    answer_invariant_mutations,
+)
 
 
 @dataclass(frozen=True)
@@ -205,3 +213,139 @@ def build_counterfactual(
         changed=match.ground_truth.correct_answer != package.ground_truth.correct_answer,
         mutation=mutation,
     )
+
+
+# --------------------------------------------------------------------------------------
+# Two-directional counterfactual experiments
+# --------------------------------------------------------------------------------------
+def run_counterfactual_experiment(
+    scenario: Scenario,
+    package: TaskPackage,
+    output_dir: Path,
+    *,
+    max_attempts: int = 3,
+) -> list[CounterfactualCase]:
+    """Run both directions for one task.
+
+    Each candidate mutation is rendered and the *same* template is re-run against it. A
+    mutation that makes the template inapplicable is recorded as ``invalid`` and the next
+    candidate is tried, up to ``max_attempts``. A mutation that produces a valid task but
+    does not move the answer as required is recorded as ``failed`` — that is a real finding
+    about the question, not a reason to retry.
+    """
+    cases: list[CounterfactualCase] = []
+
+    for kind, generator in (
+        (CounterfactualKind.ANSWER_CHANGING, answer_changing_mutations),
+        (CounterfactualKind.ANSWER_INVARIANT, answer_invariant_mutations),
+    ):
+        candidates = generator(scenario, package)
+        if not candidates:
+            cases.append(
+                CounterfactualCase(
+                    task_id=package.task.task_id,
+                    template=package.ground_truth.template,
+                    family=package.task.family.value,
+                    kind=kind,
+                    outcome=CounterfactualOutcome.EXHAUSTED,
+                    original_answer=package.ground_truth.correct_answer,
+                    counterfactual_answer="",
+                    mutation="no mutation available for this template",
+                    attempts=0,
+                )
+            )
+            continue
+
+        recorded = False
+        for attempt, (mutated, description) in enumerate(candidates[:max_attempts], start=1):
+            mutated_dir = output_dir / f"{scenario.scenario_id}-{kind.value}-{package.task.task_id}-{attempt}"
+            try:
+                manifest = render_scenario(mutated, mutated_dir)
+            except Exception as exc:  # pragma: no cover - renderer failure
+                cases.append(
+                    CounterfactualCase(
+                        task_id=package.task.task_id,
+                        template=package.ground_truth.template,
+                        family=package.task.family.value,
+                        kind=kind,
+                        outcome=CounterfactualOutcome.INVALID,
+                        original_answer=package.ground_truth.correct_answer,
+                        counterfactual_answer="",
+                        mutation=f"{description}; render failed ({exc})",
+                        attempts=attempt,
+                    )
+                )
+                continue
+
+            result = build_tasks(
+                mutated,
+                manifest,
+                tasks_per_scenario=1,
+                families=(package.task.family,),
+                templates=(package.ground_truth.template,),
+                split="counterfactual",
+            )
+            match = next(
+                (p for p in result.packages if p.ground_truth.template == package.ground_truth.template),
+                None,
+            )
+            if match is None:
+                reason = result.rejected[0][1] if result.rejected else "template produced no task"
+                cases.append(
+                    CounterfactualCase(
+                        task_id=package.task.task_id,
+                        template=package.ground_truth.template,
+                        family=package.task.family.value,
+                        kind=kind,
+                        outcome=CounterfactualOutcome.INVALID,
+                        original_answer=package.ground_truth.correct_answer,
+                        counterfactual_answer="",
+                        mutation=f"{description}; template no longer applicable ({reason})",
+                        attempts=attempt,
+                    )
+                )
+                continue
+
+            original = package.ground_truth.correct_answer
+            updated = match.ground_truth.correct_answer
+            changed = updated != original
+
+            if kind is CounterfactualKind.ANSWER_CHANGING:
+                outcome = CounterfactualOutcome.CHANGED if changed else CounterfactualOutcome.FAILED
+            else:
+                outcome = CounterfactualOutcome.UNCHANGED if not changed else CounterfactualOutcome.FAILED
+
+            cases.append(
+                CounterfactualCase(
+                    task_id=package.task.task_id,
+                    template=package.ground_truth.template,
+                    family=package.task.family.value,
+                    kind=kind,
+                    outcome=outcome,
+                    original_answer=original,
+                    counterfactual_answer=updated,
+                    mutation=description,
+                    attempts=attempt,
+                )
+            )
+            recorded = True
+            break
+
+        if not recorded and not any(
+            c.kind is kind and c.task_id == package.task.task_id for c in cases
+        ):
+            cases.append(
+                CounterfactualCase(
+                    task_id=package.task.task_id,
+                    template=package.ground_truth.template,
+                    family=package.task.family.value,
+                    kind=kind,
+                    outcome=CounterfactualOutcome.EXHAUSTED,
+                    original_answer=package.ground_truth.correct_answer,
+                    counterfactual_answer="",
+                    mutation=f"no valid mutation in {max_attempts} attempts",
+                    attempts=max_attempts,
+                )
+            )
+
+    return cases
