@@ -36,6 +36,12 @@ const CHECKS = [
     detail: "The screenshot exists and its SHA-256 matches the manifest.",
     catches: "image_hash_corrupted",
   },
+  {
+    name: "Raster legibility",
+    detail:
+      "Each evidence region is cropped from the actual PNG and checked for size, content, contrast and edge clipping. A failure flags the task for review rather than rejecting it, because a raster heuristic is weaker evidence than the DOM re-derivation.",
+    catches: "raster_needs_review (warning)",
+  },
 ];
 
 const MUTATIONS = [

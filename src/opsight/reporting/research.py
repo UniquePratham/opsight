@@ -19,6 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..dataset import load_dataset, load_scenarios
+from ..evaluation.baselines import all_baselines
 from ..evaluation.comparison import (
     comparable_groups,
     compare_paired,
@@ -161,6 +162,7 @@ def build_research_bundle(
         "models": models,
         "comparisons": comparisons,
         "comparable_groups": comparable_groups(models),
+        "baselines": all_baselines(packages),
         "counterfactuals": counterfactuals,
         "review": review_stats,
         "manifest": manifest.as_dict(),

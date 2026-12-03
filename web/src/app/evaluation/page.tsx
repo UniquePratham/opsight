@@ -362,7 +362,35 @@ export default function EvaluationPage() {
                 note="what the model received, and how it fails"
                 lede="Accuracy alone lets a model that answers six tasks look competitive with one that answers all of them. Coverage is the share of attempts that produced a scorable answer, and the error taxonomy says what kind of mistake each wrong answer was."
               >
-                <div className="table-wrap">
+                {research.baselines ? (
+                  <Strip>
+                    <Stat
+                      label="Random choice"
+                      value={formatPercent(research.baselines.random_choice.accuracy.value, 1)}
+                      note={research.baselines.random_choice.description}
+                    />
+                    <Stat
+                      label="Most-common option"
+                      value={formatPercent(research.baselines.most_common_option.accuracy.value, 1)}
+                      note={research.baselines.most_common_option.description}
+                    />
+                    <Stat
+                      label="Position balance"
+                      value={research.baselines.position_distribution.uniform ? "uniform" : "skewed"}
+                      note={`\u03c7\u00b2 ${research.baselines.position_distribution.chi2}, ${research.baselines.position_distribution.degrees_of_freedom} df`}
+                    />
+                    <Stat
+                      label="Answer positions"
+                      value={Object.entries(research.baselines.position_distribution.counts)
+                        .map(([key, count]) => `${key}${count}`)
+                        .join(" ")}
+                      note="correct answer per option slot"
+                      small
+                    />
+                  </Strip>
+                ) : null}
+
+                <div className="table-wrap" style={{ marginTop: "var(--space-5)" }}>
                   <table className="table--lead">
                     <thead>
                       <tr>

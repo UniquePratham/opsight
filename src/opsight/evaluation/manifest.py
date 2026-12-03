@@ -39,14 +39,43 @@ def _git_commit() -> str | None:
 
 
 def _dependency_versions() -> dict[str, str]:
-    """Versions of the packages whose behaviour affects a result."""
+    """Versions of the packages whose behaviour affects a result.
+
+    The import name is not always the distribution name, so each entry maps the
+    distribution to the module that actually exposes `__version__`. A package that is
+    installed but exposes no version is reported as "installed" rather than "unknown", and
+    one that is genuinely absent is reported as "absent" — the two are different facts and
+    a manifest that conflates them is misleading.
+    """
+    # distribution name -> import name
+    modules = {
+        "pydantic": "pydantic",
+        "playwright": "playwright",
+        "numpy": "numpy",
+        "pillow": "PIL",
+        "httpx": "httpx",
+        "cactus-compute": "cactus",
+        "typer": "typer",
+        "rich": "rich",
+    }
     versions: dict[str, str] = {}
-    for name in ("pydantic", "playwright", "numpy", "pillow", "httpx", "cactus-compute"):
+    for distribution, module_name in modules.items():
         try:
-            module = __import__(name.replace("-", "_"))
-            versions[name] = getattr(module, "__version__", "unknown")
+            module = __import__(module_name)
         except Exception:
-            versions[name] = "absent"
+            versions[distribution] = "absent"
+            continue
+        version = getattr(module, "__version__", None)
+        if version:
+            versions[distribution] = str(version)
+            continue
+        # Some packages expose the version only through importlib.metadata.
+        try:
+            from importlib.metadata import version as dist_version
+
+            versions[distribution] = dist_version(distribution)
+        except Exception:
+            versions[distribution] = "installed (no version exposed)"
     return versions
 
 

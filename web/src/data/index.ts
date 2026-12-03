@@ -229,6 +229,19 @@ export type Research = {
     comparable: boolean;
   }>;
   comparable_groups: Record<string, string[]>;
+  baselines?: {
+    random_choice: { name: string; description: string; accuracy: Rate };
+    most_common_option: { name: string; description: string; accuracy: Rate };
+    position_distribution: {
+      counts: Record<string, number>;
+      shares: Record<string, number | null>;
+      total: number;
+      expected_share: number | null;
+      chi2: number;
+      degrees_of_freedom: number;
+      uniform: boolean;
+    };
+  };
   counterfactuals: {
     statistics?: {
       total: number;
