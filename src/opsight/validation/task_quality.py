@@ -66,6 +66,7 @@ def validate_package(
     scenario: Scenario,
     *,
     image_root: Path | None = None,
+    crop_dir: Path | None = None,
 ) -> ValidationResult:
     result = ValidationResult(task_id=package.task.task_id, valid=True)
     task = package.task
@@ -131,6 +132,35 @@ def validate_package(
         digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
         if digest != package.manifest.image_sha256:
             result.add("image_hash_mismatch", "image hash does not match the manifest")
+
+        # -- 6. raster legibility -------------------------------------------------
+        # The DOM check proves the fact exists in the page. This proves it is legible in
+        # the screenshot. A failure here is a warning, not an error: a raster heuristic is
+        # weaker evidence than the DOM re-derivation, so it flags for review rather than
+        # rejecting a task the oracle can still answer.
+        result.checks_run.append("raster_legibility")
+        try:
+            from .raster import validate_raster
+
+            report = validate_raster(
+                task.task_id,
+                image_path,
+                package.evidence.evidence_regions,
+                crop_dir=crop_dir,
+            )
+            for region in report.regions:
+                if region.needs_review:
+                    result.add(
+                        "raster_needs_review",
+                        f"evidence {region.element_id}: {'; '.join(region.reasons)}",
+                        severity="warning",
+                    )
+        except Exception as exc:  # pragma: no cover - defensive
+            result.add(
+                "raster_unavailable",
+                f"raster validation could not run: {exc}",
+                severity="warning",
+            )
 
     return result
 
