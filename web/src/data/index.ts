@@ -24,6 +24,12 @@ export type Task = {
   evidence: EvidenceRegion[];
   imageSha256: string;
   seed: number;
+  /** From the research bundle: which split this task belongs to. */
+  split?: string;
+  /** From the research bundle: whether the task passed validation. */
+  valid?: boolean;
+  /** From the research bundle: the measured difficulty score. */
+  difficultyScore?: number;
 };
 
 export type Scenario = {
@@ -54,6 +60,17 @@ export type ModelMetrics = {
   scorable: number;
   correct: number;
   accuracy: Rate;
+  /** What the model actually received. Stamped by the adapter from its declaration. */
+  input_mode?: string | null;
+  experiment_kind?: string | null;
+  /** Share of all attempts that produced a scorable answer. */
+  coverage?: Rate;
+  /** Correct answers as a share of all attempts, not just scorable ones. */
+  exact_match_rate?: Rate;
+  parse_rate?: Rate;
+  abstention_rate?: Rate;
+  timeout_rate?: Rate;
+  provider_error_rate?: Rate;
   status_counts: Record<string, number>;
   invalid_output_rate: Rate;
   failure_rate: Rate;
@@ -143,6 +160,129 @@ export type Dataset = {
   mutations: Mutations | null;
   counterfactuals: Counterfactual[];
   generation: Generation | null;
+  research: Research | null;
+};
+
+/**
+ * The research bundle the pipeline writes.
+ *
+ * The site never computes a statistic itself: every figure here comes from
+ * `reports/research/research.json`, so the site cannot disagree with the pipeline.
+ */
+export type Research = {
+  dataset: {
+    path: string;
+    tasks: number;
+    scenarios: number;
+    families: Record<string, number>;
+    difficulties: Record<string, number>;
+    layouts: Record<string, number>;
+    themes: Record<string, number>;
+    resolutions: Record<string, number>;
+    splits: Record<string, { tasks: number; scenarios: number; families: Record<string, number> }>;
+  };
+  validation: {
+    tasks: number;
+    valid: number;
+    invalid: number;
+    checks: string[];
+    results: Array<{
+      task_id: string;
+      valid: boolean;
+      checks: string[];
+      errors: string[];
+      warnings: string[];
+    }>;
+  };
+  difficulty: Record<
+    string,
+    {
+      score: number;
+      label: string;
+      panels: number;
+      reasoning_steps: number;
+      distractor_entities: number;
+      margin: number;
+      density: number;
+    }
+  >;
+  models: Array<{
+    model: string;
+    metrics: ModelMetrics;
+    errors: Record<string, number>;
+  }>;
+  comparisons: Array<{
+    model_a: string;
+    model_b: string;
+    common_tasks: number;
+    a_correct: number;
+    b_correct: number;
+    both_correct: number;
+    both_wrong: number;
+    a_only: number;
+    b_only: number;
+    mcnemar_chi2: number;
+    mcnemar_p: number;
+    difference: number;
+    ci_low: number | null;
+    ci_high: number | null;
+    comparable: boolean;
+  }>;
+  comparable_groups: Record<string, string[]>;
+  counterfactuals: {
+    statistics?: {
+      total: number;
+      answer_changing_requested: number;
+      answer_changing_succeeded: number;
+      answer_changing_rate: number | null;
+      answer_invariant_requested: number;
+      answer_invariant_succeeded: number;
+      answer_invariant_rate: number | null;
+      invalid: number;
+      failed: number;
+      exhausted: number;
+      by_family: Record<string, Record<string, number>>;
+    };
+    cases?: Array<{
+      task_id: string;
+      template: string;
+      family: string;
+      kind: string;
+      outcome: string;
+      original_answer: string;
+      counterfactual_answer: string;
+      mutation: string;
+      attempts: number;
+      succeeded: boolean;
+    }>;
+  };
+  review: {
+    total_tasks: number;
+    reviewed: number;
+    coverage: number | null;
+    approved: number;
+    rejected: number;
+    flagged: number;
+    acceptance_rate: number | null;
+    decisions: number;
+  };
+  manifest: {
+    run_id: string;
+    created_at: string;
+    git_commit: string | null;
+    python_version: string;
+    platform: string;
+    dependencies: Record<string, string>;
+    dataset_fingerprint: string;
+    task_count: number;
+    seed: number | null;
+    models: Array<{
+      name: string;
+      provider: string;
+      input_mode: string | null;
+      experiment_kind: string | null;
+    }>;
+  };
 };
 
 export const dataset = raw as unknown as Dataset;

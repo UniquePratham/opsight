@@ -13,7 +13,7 @@ import { CompositionBars, IntervalDotPlot, ModelComparison, StatusStack } from "
 import { PipelineDiagram, TwoViewsDiagram } from "@/components/diagrams/Diagrams";
 
 export default function OverviewPage() {
-  const { summary, models, validation, mutations, generation, tasks, scenarios } = dataset;
+  const { summary, models, validation, mutations, generation, tasks, scenarios, research } = dataset;
   const evaluated = models.filter((model) => !model.skipped);
   const primary = evaluated[0];
   const accuracy = primary?.metrics.accuracy;
@@ -104,20 +104,30 @@ export default function OverviewPage() {
       <Section
         index="01"
         title="Benchmark snapshot"
-        note="one generation run, seed 42"
+        note={research ? `${research.dataset.tasks} tasks, ${research.dataset.scenarios} scenarios` : "one generation run, seed 42"}
         lede="Every value below is read from the run's own report. Nothing on this page is typed by hand."
       >
         <Strip>
-          <Stat label="Scenarios" value={summary.scenarioCount} note="seeded, reproducible" />
+          <Stat
+            label="Scenarios"
+            value={research?.dataset.scenarios ?? summary.scenarioCount}
+            note="seeded, reproducible"
+          />
           <Stat
             label="Tasks"
-            value={summary.taskCount}
+            value={research?.dataset.tasks ?? summary.taskCount}
             note={`${Object.keys(summary.families).length} reasoning families`}
           />
           <Stat
             label="Validated"
-            value={validation ? `${validation.valid}/${validation.tasks}` : "n/a"}
-            note={validation ? `${validation.invalid} rejected` : undefined}
+            value={
+              research
+                ? `${research.validation.valid}/${research.validation.tasks}`
+                : validation
+                  ? `${validation.valid}/${validation.tasks}`
+                  : "n/a"
+            }
+            note={research ? `${research.validation.invalid} rejected` : undefined}
           />
           <Stat
             label="Mutations caught"
@@ -125,19 +135,19 @@ export default function OverviewPage() {
             note={mutations ? `${formatPercent(mutations.coverage, 0)} coverage` : undefined}
           />
           <Stat
-            label="Models"
-            value={evaluated.length}
-            note={`${evaluated.length * summary.taskCount} prediction attempts`}
-            small
+            label="Counterfactuals"
+            value={
+              research?.counterfactuals?.statistics
+                ? `${research.counterfactuals.statistics.answer_changing_succeeded + research.counterfactuals.statistics.answer_invariant_succeeded}/${research.counterfactuals.statistics.total}`
+                : "n/a"
+            }
+            note="both directions"
           />
           <Stat
-            label="Median latency"
-            value={formatMs(primary?.metrics.latency.median_ms)}
-            note={
-              primary
-                ? `${primary.name}, all ${primary.metrics.latency.n} attempts`
-                : undefined
-            }
+            label="Models"
+            value={evaluated.length}
+            note={`${evaluated.length * (research?.dataset.tasks ?? summary.taskCount)} prediction attempts`}
+            small
           />
         </Strip>
       </Section>

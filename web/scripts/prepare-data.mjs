@@ -12,8 +12,9 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
 const repoRoot = join(webRoot, "..");
-const datasetDir = process.env.OPSIGHT_DATASET ?? join(repoRoot, "datasets", "demo");
+const datasetDir = process.env.OPSIGHT_DATASET ?? join(repoRoot, "datasets", "full");
 const reportDir = process.env.OPSIGHT_REPORT ?? join(repoRoot, "reports", "latest");
+const researchDir = process.env.OPSIGHT_RESEARCH ?? join(repoRoot, "reports", "research");
 const outDir = join(webRoot, "src", "data");
 const publicDir = join(webRoot, "public");
 
@@ -101,7 +102,12 @@ tasks.sort((a, b) => a.taskId.localeCompare(b.taskId));
 // Scenarios
 // ---------------------------------------------------------------------------
 const scenariosDir = join(datasetDir, "scenarios");
-const scenarioIds = readdirSync(scenariosDir).filter((name) => statSync(join(scenariosDir, name)).isDirectory());
+const scenarioIds = readdirSync(scenariosDir)
+  .filter((name) => statSync(join(scenariosDir, name)).isDirectory())
+  // A scenario directory can exist with only a rendered image when every task it
+  // produced was already over quota, so `scenario.json` was never written. Those
+  // directories are skipped rather than crashing the build.
+  .filter((name) => existsSync(join(scenariosDir, name, "scenario.json")));
 
 const scenarios = scenarioIds.map((scenarioId) => {
   const scenario = readJson(join(scenariosDir, scenarioId, "scenario.json"));
@@ -143,6 +149,31 @@ const models = report.models.map((model) => ({
 const validation = report.validation?.validation ?? null;
 const mutations = report.validation?.mutations ?? null;
 const counterfactuals = report.validation?.counterfactuals ?? [];
+
+// ---------------------------------------------------------------------------
+// Research bundle
+//
+// The pipeline writes this; the site never computes a statistic itself, so it
+// cannot disagree with the pipeline. Absent on a fresh checkout, in which case
+// the site falls back to the report alone.
+// ---------------------------------------------------------------------------
+const researchPath = join(researchDir, "research.json");
+const research = existsSync(researchPath) ? readJson(researchPath) : null;
+const researchTasksPath = join(researchDir, "tasks.json");
+const researchTasks = existsSync(researchTasksPath) ? readJson(researchTasksPath) : null;
+
+// Merge the research metadata onto each task, so the browser can filter by
+// split, validation status and measured difficulty.
+if (researchTasks) {
+  const byId = new Map(researchTasks.map((t) => [t.task_id, t]));
+  for (const task of tasks) {
+    const extra = byId.get(task.taskId);
+    if (!extra) continue;
+    task.split = extra.split;
+    task.valid = extra.valid;
+    task.difficultyScore = extra.difficulty_score;
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Copy images
@@ -188,10 +219,25 @@ const summary = {
 
 writeFileSync(
   join(outDir, "dataset.json"),
-  JSON.stringify({ summary, tasks, scenarios, models, validation, mutations, counterfactuals, generation }, null, 2),
+  JSON.stringify(
+    {
+      summary,
+      tasks,
+      scenarios,
+      models,
+      validation,
+      mutations,
+      counterfactuals,
+      generation,
+      research,
+    },
+    null,
+    2,
+  ),
 );
 
 console.log(
   `prepare-data: ${tasks.length} tasks, ${scenarios.length} scenarios, ${models.length} models, ` +
-    `${Object.keys(summary.families).length} families`,
+    `${Object.keys(summary.families).length} families` +
+    (research ? `, research bundle present` : `, no research bundle`),
 );

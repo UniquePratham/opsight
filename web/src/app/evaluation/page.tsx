@@ -6,6 +6,7 @@ import {
   LatencyBars,
   ModelComparison,
   StatusStack,
+  CompositionBars,
 } from "@/components/charts/Charts";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ const STATUS_ORDER = [
 ];
 
 export default function EvaluationPage() {
-  const { models } = dataset;
+  const { models, research } = dataset;
   const evaluated = models.filter((model) => !model.skipped);
 
   return (
@@ -352,6 +353,229 @@ export default function EvaluationPage() {
               </div>
             </div>
           </Section>
+
+          {research ? (
+            <>
+              <Section
+                index="05"
+                title="Coverage and error taxonomy"
+                note="what the model received, and how it fails"
+                lede="Accuracy alone lets a model that answers six tasks look competitive with one that answers all of them. Coverage is the share of attempts that produced a scorable answer, and the error taxonomy says what kind of mistake each wrong answer was."
+              >
+                <div className="table-wrap">
+                  <table className="table--lead">
+                    <thead>
+                      <tr>
+                        <th scope="col">Model</th>
+                        <th scope="col">Input mode</th>
+                        <th scope="col" className="num">
+                          Coverage
+                        </th>
+                        <th scope="col" className="num">
+                          Accuracy
+                        </th>
+                        <th scope="col" className="num">
+                          Exact match
+                        </th>
+                        <th scope="col" className="num">
+                          Abstained
+                        </th>
+                        <th scope="col" className="num">
+                          Invalid
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {research.models.map((entry) => (
+                        <tr key={entry.model}>
+                          <td>
+                            <span className="mono strong">{entry.model}</span>
+                          </td>
+                          <td>
+                            <span className="mono" style={{ fontSize: 10.5 }}>
+                              {entry.metrics.input_mode ?? "\u2014"}
+                            </span>
+                          </td>
+                          <td className="num">
+                            {formatPercent(entry.metrics.coverage?.value ?? null, 1)}
+                            <span className="faint">
+                              {" "}
+                              ({entry.metrics.scorable}/{entry.metrics.total_tasks})
+                            </span>
+                          </td>
+                          <td className="num">{formatPercent(entry.metrics.accuracy?.value ?? null, 1)}</td>
+                          <td className="num faint">
+                            {formatPercent(entry.metrics.exact_match_rate?.value ?? null, 1)}
+                          </td>
+                          <td className="num faint">
+                            {formatPercent(entry.metrics.abstention_rate?.value ?? null, 1)}
+                          </td>
+                          <td className="num faint">
+                            {formatPercent(entry.metrics.invalid_output_rate?.value ?? null, 1)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="grid grid--2" style={{ marginTop: "var(--space-5)" }}>
+                  {research.models.map((entry) => {
+                    const errors = Object.entries(entry.errors);
+                    if (errors.length === 0) return null;
+                    return (
+                      <Panel
+                        key={entry.model}
+                        title={`${entry.model} \u00b7 error taxonomy`}
+                        aside={`${errors.reduce((sum, [, count]) => sum + count, 0)} failures`}
+                        footer="A near-miss numeric answer is classified as distractor confusion rather than a reasoning failure, because that is a discrimination error. A non-scorable status is an invalid output, never a reasoning failure."
+                      >
+                        <CompositionBars
+                          data={errors.map(([label, count]) => ({
+                            label: label.replace(/_/g, " "),
+                            count,
+                          }))}
+                          total={errors.reduce((sum, [, count]) => sum + count, 0)}
+                          unit="failures"
+                        />
+                      </Panel>
+                    );
+                  })}
+                </div>
+              </Section>
+
+              {research.comparisons.length > 0 ? (
+                <Section
+                  index="06"
+                  title="Paired comparison"
+                  note="common task subset only"
+                  lede="Two models are compared only on the tasks both answered. Comparing a model that answered 39 tasks against one that answered 6 on their own accuracies is a category error: the figures are computed over different populations."
+                >
+                  <div className="table-wrap">
+                    <table className="table--lead">
+                      <thead>
+                        <tr>
+                          <th scope="col">Comparison</th>
+                          <th scope="col" className="num">
+                            Common
+                          </th>
+                          <th scope="col" className="num">
+                            A only
+                          </th>
+                          <th scope="col" className="num">
+                            B only
+                          </th>
+                          <th scope="col" className="num">
+                            Difference
+                          </th>
+                          <th scope="col" className="num">
+                            95% CI
+                          </th>
+                          <th scope="col" className="num">
+                            McNemar p
+                          </th>
+                          <th scope="col" className="num">
+                            Verdict
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {research.comparisons.map((comparison) => (
+                          <tr key={`${comparison.model_a}-${comparison.model_b}`}>
+                            <td>
+                              <span className="mono">{comparison.model_a}</span>
+                              <span className="faint"> vs </span>
+                              <span className="mono">{comparison.model_b}</span>
+                            </td>
+                            <td className="num">{comparison.common_tasks}</td>
+                            <td className="num">{comparison.a_only}</td>
+                            <td className="num">{comparison.b_only}</td>
+                            <td className="num">
+                              {formatPercent(comparison.difference, 1)}
+                            </td>
+                            <td className="num faint">
+                              {comparison.ci_low === null || comparison.ci_high === null
+                                ? "\u2014"
+                                : `${Math.round(comparison.ci_low * 100)}\u2013${Math.round(
+                                    comparison.ci_high * 100,
+                                  )}%`}
+                            </td>
+                            <td className="num faint">{comparison.mcnemar_p.toFixed(3)}</td>
+                            <td className="num">
+                              {comparison.comparable ? (
+                                <Badge tone={comparison.mcnemar_p < 0.05 ? "info" : "neutral"} dot>
+                                  {comparison.mcnemar_p < 0.05 ? "significant" : "not significant"}
+                                </Badge>
+                              ) : (
+                                <Badge tone="warning" dot>
+                                  not comparable
+                                </Badge>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="chart__caption">
+                    McNemar&rsquo;s test uses only the discordant pairs, which is the information a
+                    paired design provides. A common subset below 10 tasks is marked not comparable
+                    rather than presented as a finding.
+                  </p>
+                </Section>
+              ) : null}
+
+              <Section
+                index="07"
+                title="Reproducibility"
+                note="run manifest"
+                lede="A result without its environment is an anecdote. The manifest records the code version, dependency versions, dataset fingerprint and per-model settings, so a reader can tell whether two results are comparable and can re-run one."
+              >
+                <div className="table-wrap">
+                  <table className="table--lead">
+                    <tbody>
+                      <tr>
+                        <td>Run</td>
+                        <td className="mono">{research.manifest.run_id}</td>
+                      </tr>
+                      <tr>
+                        <td>Created</td>
+                        <td className="mono">{research.manifest.created_at}</td>
+                      </tr>
+                      <tr>
+                        <td>Git commit</td>
+                        <td className="mono">{research.manifest.git_commit ?? "not a repository"}</td>
+                      </tr>
+                      <tr>
+                        <td>Python</td>
+                        <td className="mono">{research.manifest.python_version}</td>
+                      </tr>
+                      <tr>
+                        <td>Dataset fingerprint</td>
+                        <td className="mono">{research.manifest.dataset_fingerprint}</td>
+                      </tr>
+                      <tr>
+                        <td>Tasks</td>
+                        <td className="num">{research.manifest.task_count}</td>
+                      </tr>
+                      <tr>
+                        <td>Seed</td>
+                        <td className="num">{research.manifest.seed ?? "\u2014"}</td>
+                      </tr>
+                      <tr>
+                        <td>Dependencies</td>
+                        <td className="faint mono" style={{ fontSize: 10.5 }}>
+                          {Object.entries(research.manifest.dependencies)
+                            .map(([name, version]) => `${name} ${version}`)
+                            .join(" \u00b7 ")}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </Section>
+            </>
+          ) : null}
         </>
       ) : null}
     </>

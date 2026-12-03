@@ -22,11 +22,18 @@ export function TaskBrowser() {
   const [difficulty, setDifficulty] = useState("all");
   const [panel, setPanel] = useState("all");
   const [layout, setLayout] = useState("all");
+  const [split, setSplit] = useState("all");
+  const [validity, setValidity] = useState("all");
   const [sort, setSort] = useState<SortKey>("taskId");
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   const families = useMemo(() => Object.keys(dataset.summary.families).sort(), []);
   const layouts = useMemo(() => Object.keys(dataset.summary.layouts).sort(), []);
+  const splits = useMemo(() => {
+    const found = new Set<string>();
+    for (const task of dataset.tasks) if (task.split) found.add(task.split);
+    return [...found].sort();
+  }, []);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -36,6 +43,9 @@ export function TaskBrowser() {
       if (layout !== "all" && task.layout !== layout) return false;
       if (panel === "cross" && !task.crossPanel) return false;
       if (panel === "single" && task.crossPanel) return false;
+      if (split !== "all" && task.split !== split) return false;
+      if (validity === "valid" && task.valid === false) return false;
+      if (validity === "invalid" && task.valid !== false) return false;
       if (!needle) return true;
       return (
         task.question.toLowerCase().includes(needle) ||
@@ -58,11 +68,17 @@ export function TaskBrowser() {
       return a.taskId.localeCompare(b.taskId);
     });
     return rows;
-  }, [query, family, difficulty, panel, layout, sort]);
+  }, [query, family, difficulty, panel, layout, split, validity, sort]);
 
   const shown = filtered.slice(0, visible);
   const dirty =
-    query !== "" || family !== "all" || difficulty !== "all" || panel !== "all" || layout !== "all";
+    query !== "" ||
+    family !== "all" ||
+    difficulty !== "all" ||
+    panel !== "all" ||
+    layout !== "all" ||
+    split !== "all" ||
+    validity !== "all";
 
   function reset() {
     setQuery("");
@@ -70,6 +86,8 @@ export function TaskBrowser() {
     setDifficulty("all");
     setPanel("all");
     setLayout("all");
+    setSplit("all");
+    setValidity("all");
     setSort("taskId");
     setVisible(PAGE_SIZE);
   }
@@ -180,6 +198,47 @@ export function TaskBrowser() {
         </div>
 
         <div className="field">
+          <label className="field__label" htmlFor="task-split">
+            Split
+          </label>
+          <select
+            id="task-split"
+            className="select"
+            value={split}
+            onChange={(event) => {
+              setSplit(event.target.value);
+              setVisible(PAGE_SIZE);
+            }}
+          >
+            <option value="all">All splits</option>
+            {splits.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="field">
+          <label className="field__label" htmlFor="task-validity">
+            Validation
+          </label>
+          <select
+            id="task-validity"
+            className="select"
+            value={validity}
+            onChange={(event) => {
+              setValidity(event.target.value);
+              setVisible(PAGE_SIZE);
+            }}
+          >
+            <option value="all">All</option>
+            <option value="valid">Valid only</option>
+            <option value="invalid">Rejected only</option>
+          </select>
+        </div>
+
+        <div className="field">
           <label className="field__label" htmlFor="task-sort">
             Sort
           </label>
@@ -261,6 +320,8 @@ function TaskRow({ task }: { task: Task }) {
           {task.taskId}
           <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
           {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
+          {task.split ? <Badge tone="neutral">{task.split}</Badge> : null}
+          {task.valid === false ? <Badge tone="critical">rejected</Badge> : null}
         </span>
         <span className="taskrow__question">{task.question}</span>
       </span>
