@@ -1,0 +1,231 @@
+{
+  "run_id": "run-20261203-161650-rescored-v2",
+  "benchmark_version": "opsight-final-001",
+  "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+  "examples": [
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0005-T03",
+      "input_mode": "constrained_decision",
+      "latency_ms": 528670.8404999808,
+      "status": "incorrect",
+      "predicted_answer": "51.8",
+      "reference_answer": "51.9",
+      "reference_withheld": false,
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "family": "cross_panel",
+      "evidence": [
+        {
+          "element_id": "alarm-0-equipment",
+          "bbox_normalized": [
+            0.41145,
+            0.213889,
+            0.459888,
+            0.231944
+          ],
+          "description": "Equipment named in the critical alarm"
+        },
+        {
+          "element_id": "equip-P-445-temperature",
+          "bbox_normalized": [
+            0.025781,
+            0.694444,
+            0.06571,
+            0.713889
+          ],
+          "description": "P-445 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0005-T03.png",
+      "classification": "heuristic family-based cross_panel"
+    },
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0006-T03",
+      "input_mode": "constrained_decision",
+      "latency_ms": 227006.81029999396,
+      "status": "incorrect",
+      "predicted_answer": "96.8",
+      "reference_answer": "96.7",
+      "reference_withheld": false,
+      "question": "What is the exact displayed temperature for T-189? Answer in \u00b0C.",
+      "family": "ocr_identification",
+      "evidence": [
+        {
+          "element_id": "equip-T-189-temperature",
+          "bbox_normalized": [
+            0.159375,
+            0.523611,
+            0.199756,
+            0.545833
+          ],
+          "description": "T-189 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0006-T03.png",
+      "classification": "heuristic family-based ocr_identification"
+    },
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0010-T01",
+      "input_mode": "constrained_decision",
+      "latency_ms": 1801.4748999848962,
+      "status": "incorrect",
+      "predicted_answer": "47.9",
+      "reference_answer": "47.8",
+      "reference_withheld": false,
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "family": "cross_panel",
+      "evidence": [
+        {
+          "element_id": "alarm-0-equipment",
+          "bbox_normalized": [
+            0.741663,
+            0.213889,
+            0.7901,
+            0.231944
+          ],
+          "description": "Equipment named in the critical alarm"
+        },
+        {
+          "element_id": "equip-B-468-temperature",
+          "bbox_normalized": [
+            0.028125,
+            0.306944,
+            0.069348,
+            0.329167
+          ],
+          "description": "B-468 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0010-T01.png",
+      "classification": "heuristic family-based cross_panel"
+    },
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0012-T01",
+      "input_mode": "constrained_decision",
+      "latency_ms": 1847.3232999967877,
+      "status": "incorrect",
+      "predicted_answer": "51.7",
+      "reference_answer": "51.4",
+      "reference_withheld": false,
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "family": "cross_panel",
+      "evidence": [
+        {
+          "element_id": "alarm-0-equipment",
+          "bbox_normalized": [
+            0.111502,
+            0.183889,
+            0.21824,
+            0.210556
+          ],
+          "description": "Equipment named in the critical alarm"
+        },
+        {
+          "element_id": "equip-B-368-temperature",
+          "bbox_normalized": [
+            0.022917,
+            0.397778,
+            0.055046,
+            0.413333
+          ],
+          "description": "B-368 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0012-T01.png",
+      "classification": "heuristic family-based cross_panel"
+    },
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0017-T01",
+      "input_mode": "constrained_decision",
+      "latency_ms": 1146.2731000210624,
+      "status": "incorrect",
+      "predicted_answer": "48.3",
+      "reference_answer": "48.8",
+      "reference_withheld": false,
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "family": "cross_panel",
+      "evidence": [
+        {
+          "element_id": "alarm-0-equipment",
+          "bbox_normalized": [
+            0.39583,
+            0.171111,
+            0.43458,
+            0.185556
+          ],
+          "description": "Equipment named in the critical alarm"
+        },
+        {
+          "element_id": "equip-C-269-temperature",
+          "bbox_normalized": [
+            0.020625,
+            0.231111,
+            0.053223,
+            0.246667
+          ],
+          "description": "C-269 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0017-T01.png",
+      "classification": "heuristic family-based cross_panel"
+    },
+    {
+      "run_id": "run-20261203-161650-rescored-v2",
+      "benchmark_version": "opsight-final-001",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+      "model": "mirage",
+      "task_id": "OPS-0018-T01",
+      "input_mode": "constrained_decision",
+      "latency_ms": 1556.665999989491,
+      "status": "incorrect",
+      "predicted_answer": "102.3",
+      "reference_answer": "102.5",
+      "reference_withheld": false,
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "family": "cross_panel",
+      "evidence": [
+        {
+          "element_id": "alarm-0-equipment",
+          "bbox_normalized": [
+            0.402778,
+            0.171111,
+            0.445833,
+            0.185556
+          ],
+          "description": "Equipment named in the critical alarm"
+        },
+        {
+          "element_id": "equip-B-276-temperature",
+          "bbox_normalized": [
+            0.022917,
+            0.231111,
+            0.054514,
+            0.246667
+          ],
+          "description": "B-276 temperature reading"
+        }
+      ],
+      "image": "/tasks/OPS-0018-T01.png",
+      "classification": "heuristic family-based cross_panel"
+    }
+  ]
+}

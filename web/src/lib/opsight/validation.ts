@@ -119,9 +119,14 @@ export function viewFromManifest(manifest: RenderManifest, scenario: Scenario): 
 
   const alarms: Alarm[] = [];
   for (let index = 0; manifest.elements.has(`alarm-${index}-equipment`); index++) {
-    const severity = readText(`alarm-${index}`).match(/\b(CRITICAL|WARNING|INFO)\b/)?.[1];
-    if (!severity) throw new EvidenceError(`alarm ${index} has no visible severity`);
-    alarms.push({equipmentId: readText(`alarm-${index}-equipment`), severity: severity as Severity,
+    const severityId = `alarm-${index}-severity`;
+    const severity = manifest.elements.has(severityId)
+      ? readText(severityId).trim()
+      : readText(`alarm-${index}`).match(/^\s*(CRITICAL|WARNING|INFO)/)?.[1];
+    if (severity !== "CRITICAL" && severity !== "WARNING" && severity !== "INFO") {
+      throw new EvidenceError(`alarm ${index} has no visible severity`);
+    }
+    alarms.push({equipmentId: readText(`alarm-${index}-equipment`), severity,
                  message: readText(`alarm-${index}-message`), metric: null});
   }
   const maintenance: MaintenanceNote[] = [];

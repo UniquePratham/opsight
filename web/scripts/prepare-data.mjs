@@ -247,6 +247,12 @@ if (existsSync(chartsDir)) {
     if (name.endsWith(".png")) copyFileSync(join(chartsDir, name), join(publicDir, "charts", name));
   }
 }
+ensure(join(publicDir, "reports"));
+for (const name of ["metrics.json", "predictions.csv", "predictions.jsonl", "validation.json", "counterfactuals.json", "failures.json", "benchmark_manifest.json", "research.html"]) {
+  const source = join(reportDir, "public", name);
+  if (!existsSync(source)) throw new Error(`Missing public release artifact: ${name}`);
+  copyFileSync(source, join(publicDir, "reports", name));
+}
 
 // ---------------------------------------------------------------------------
 // Write the data module
@@ -278,6 +284,7 @@ const publicData = {
       research,
       benchmark: readJson(join(reportDir, "benchmark_manifest.json")),
       activeRunId: report.run_id,
+      frontier: report.frontier,
       history: readJson(join(reportDir, "history.json")),
 };
 validatePublicData(publicData);

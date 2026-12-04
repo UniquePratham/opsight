@@ -299,18 +299,18 @@ export function renderDashboard(scenario: Scenario, host: HTMLElement): RenderMa
       borderBottom: index < Math.min(scenario.alarms.length, 4) - 1 ? `1px solid ${theme.border}` : "none",
     });
     row.setAttribute("data-element-id", `alarm-${index}`);
-    row.appendChild(
-      el(
-        "span",
-        {
-          fontSize: "8px",
-          fontWeight: "700",
-          color: alarm.severity === "CRITICAL" ? theme.critical : theme.warning,
-          minWidth: "46px",
-        },
-        alarm.severity,
-      ),
+    const severity = el(
+      "span",
+      {
+        fontSize: "8px",
+        fontWeight: "700",
+        color: alarm.severity === "CRITICAL" ? theme.critical : theme.warning,
+        minWidth: "46px",
+      },
+      alarm.severity,
     );
+    severity.setAttribute("data-element-id", `alarm-${index}-severity`);
+    row.appendChild(severity);
     const equipmentId = el(
       "span",
       { fontSize: "10px", fontFamily: "ui-monospace, monospace", fontWeight: "600" },

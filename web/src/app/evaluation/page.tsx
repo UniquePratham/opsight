@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 const STATUS_ORDER = [
   "correct",
   "incorrect",
+  "abstained",
   "unparseable",
   "timeout",
   "provider_error",
@@ -36,6 +37,8 @@ export default function EvaluationPage() {
         title="Evaluation"
         lede="Accuracy is computed over scorable predictions only. An abstention, a timeout or a provider error is reported in its own bucket and never counted as a wrong answer. Every figure carries its sample size and a Wilson score interval."
       />
+      <p className="chart__caption">Active run <code>{dataset.activeRunId}</code> · {dataset.benchmark.benchmark_version} · {dataset.summary.taskCount} requested tasks per evaluated mode.</p>
+      {dataset.frontier ? <p className="prose">Question-conditioned frontier evaluation: <strong>not run</strong>. {dataset.frontier.requested_tasks} test tasks selected; {dataset.frontier.raw_predictions} raw predictions. Provider credentials and model identifiers are required.</p> : null}
 
       {evaluated.length === 0 ? (
         <div className="empty" style={{ marginTop: "var(--space-8)" }}>
@@ -50,15 +53,15 @@ export default function EvaluationPage() {
         <>
           <Section
             index="01"
-            title="Model comparison"
+            title="Separate baseline experiments"
             note="accuracy with 95% intervals"
-            lede="The intervals overlap substantially. With these sample sizes the data does not support a ranking, and the page does not present one."
+            lede="Decision-form option discrimination and OCR matching use incompatible input modes. The summaries below are separate experiments, not a ranking or paired reasoning comparison."
           >
             <div className="grid grid--split">
               <Panel
                 title="Accuracy"
                 aside="Wilson score"
-                footer="A point estimate without its interval invites a claim the sample cannot support. Mirage-OCR's six scorable predictions produce an interval spanning most of the range."
+                footer="A point estimate without its sample count, coverage and interval does not support a model ranking."
               >
                 <ModelComparison
                   models={evaluated.map((model) => ({
@@ -139,8 +142,8 @@ export default function EvaluationPage() {
                   />
                   <Stat
                     label="Abstained"
-                    value={metrics.status_counts.unparseable ?? 0}
-                    note="recorded as unparseable"
+                    value={metrics.status_counts.abstained ?? 0}
+                    note="explicit refusal or ambiguous OCR match"
                   />
                   <Stat
                     label="Median latency"
@@ -151,7 +154,7 @@ export default function EvaluationPage() {
                     label="Question-conditioned"
                     value={model.questionConditioned ? "yes" : "no"}
                     note={
-                      model.questionConditioned ? "receives the question" : "scores options only"
+                      metrics.input_mode ?? "input mode unavailable"
                     }
                     small
                   />
@@ -242,7 +245,7 @@ export default function EvaluationPage() {
                                     <td className="num faint">
                                       {formatPercent(
                                         metrics.status_counts[status] / metrics.total_tasks,
-                                        0,
+                                        1,
                                       )}
                                     </td>
                                   </tr>
@@ -346,9 +349,8 @@ export default function EvaluationPage() {
                 <h3 style={{ marginBottom: "var(--space-3)" }}>How to read the intervals</h3>
                 <p className="prose">
                   A 95% Wilson interval describes the range of accuracies compatible with the
-                  observed result at this sample size. Mirage-OCR has six scorable predictions, so
-                  its interval spans most of the range and its point estimate carries very little
-                  information on its own.
+                  observed result at this sample size. The accuracy denominator counts scorable
+                  outputs; coverage and exact-match denominators include all requested tasks.
                 </p>
               </div>
             </div>
@@ -477,7 +479,7 @@ export default function EvaluationPage() {
                   index="06"
                   title="Paired comparison"
                   note="common task subset only"
-                  lede="Two models are compared only on the tasks both answered. Comparing a model that answered 39 tasks against one that answered 6 on their own accuracies is a category error: the figures are computed over different populations."
+                  lede="Paired comparisons require compatible input modes and identical task IDs. Only the common scorable subset contributes to the paired statistic."
                 >
                   <div className="table-wrap">
                     <table className="table--lead">
@@ -552,6 +554,18 @@ export default function EvaluationPage() {
                   </p>
                 </Section>
               ) : null}
+              <Section index="08" title="Historical experiments" note="archive, never active results">
+                {dataset.history.map((entry) => <div key={entry.run_id}>
+                  <h3>{entry.label}</h3><p className="chart__caption"><code>{entry.run_id}</code> · {entry.task_count} tasks per mode. Historical status classifications are preserved.</p>
+                  <div className="table-wrap"><table><thead><tr><th>Mode</th><th className="num">Correct / scorable</th><th className="num">Requested</th></tr></thead><tbody>
+                    {entry.models.map((model) => <tr key={model.name}><td>{model.name}</td><td className="num">{model.metrics.correct}/{model.metrics.scorable}</td><td className="num">{model.metrics.total_tasks}</td></tr>)}
+                  </tbody></table></div>
+                </div>)}
+              </Section>
+              <Section index="09" title="Run artifacts" note="redacted public downloads">
+                <p className="prose">All downloads identify the run and dataset fingerprint. Test answers, correctness-linked predictions and raw responses remain evaluator-only.</p>
+                <div className="row">{[["metrics.json", "Metrics JSON"], ["predictions.csv", "Predictions CSV"], ["predictions.jsonl", "Predictions JSONL"], ["validation.json", "Validation report"], ["counterfactuals.json", "Counterfactual report"], ["research.html", "Research HTML"]].map(([file, label]) => <a className="button" key={file} href={`/reports/${file}`}>{label}</a>)}</div>
+              </Section>
 
               <Section
                 index="07"

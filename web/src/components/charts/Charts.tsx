@@ -393,19 +393,23 @@ export function CompositionBars({
 const STATUS_ORDER = [
   "correct",
   "incorrect",
+  "abstained",
   "unparseable",
   "timeout",
   "provider_error",
   "unsupported",
+  "skipped",
 ] as const;
 
 const STATUS_LABEL: Record<string, string> = {
   correct: "Correct",
   incorrect: "Incorrect",
+  abstained: "Abstained",
   unparseable: "Unparseable",
   timeout: "Timeout",
   provider_error: "Provider error",
   unsupported: "Unsupported",
+  skipped: "Skipped",
 };
 
 export function StatusStack({
@@ -418,10 +422,12 @@ export function StatusStack({
   const colour: Record<string, string> = {
     correct: tokens.success,
     incorrect: tokens.critical,
+    abstained: tokens.warning,
     unparseable: tokens.warning,
     timeout: tokens.ramp[3],
     provider_error: tokens.ramp[4],
     unsupported: tokens.neutral,
+    skipped: tokens.neutral,
   };
 
   const rows = models.map((model) => {

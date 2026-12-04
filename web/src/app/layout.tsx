@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s \u00b7 OpsSight",
   },
   description:
-    "A benchmark of 120 visual-reasoning tasks over 40 generated industrial dashboards. Every reference answer is re-derived from the rendered screenshot before the task is accepted.",
+    `A benchmark of ${dataset.summary.taskCount} visual tasks over ${dataset.summary.scenarioCount} generated industrial dashboards, with independent validation and explicit audit limitations.`,
   applicationName: "OpsSight",
   authors: [{ name: "The Silicon OGs" }],
   robots: { index: true, follow: true },

@@ -52,12 +52,12 @@ export default function OverviewPage() {
           <h1>Evaluating visual reasoning on industrial operational dashboards.</h1>
           <p className="hero__lede">
             OpsSight generates synthetic plant dashboards, derives questions from them, and
-            computes each reference answer deterministically. A task is only published if the
-            answer can be re-derived from the rendered screenshot alone.
+            computes each reference answer deterministically. Independent checks audit
+            whether the rendered evidence supports it; rejected and review-required tasks remain visible.
           </p>
           <div className="hero__actions">
             <Link className="button button--primary" href="/tasks/">
-              Browse the 120 tasks
+              Browse {summary.taskCount} tasks
             </Link>
             <Link className="link-arrow" href="/evaluation/">
               Evaluation results
@@ -88,7 +88,7 @@ export default function OverviewPage() {
             <span>{heroTask.theme}</span>
             <span aria-hidden="true">&middot;</span>
             <span>{heroTask.resolution}</span>
-            {heroScenario ? (
+            {heroScenario && !heroScenario.protected ? (
               <>
                 <span aria-hidden="true">&middot;</span>
                 <span>
@@ -104,14 +104,14 @@ export default function OverviewPage() {
       <Section
         index="01"
         title="Benchmark snapshot"
-        note={research ? `${research.dataset.tasks} tasks, ${research.dataset.scenarios} scenarios` : "one generation run, seed 42"}
+        note={`${dataset.benchmark.benchmark_version} · ${dataset.activeRunId}`}
         lede="Every value below is read from the run's own report. Nothing on this page is typed by hand."
       >
         <Strip>
           <Stat
             label="Scenarios"
             value={research?.dataset.scenarios ?? summary.scenarioCount}
-            note="seeded, reproducible"
+            note="seeded; archived PNG hashes retained"
           />
           <Stat
             label="Tasks"
@@ -146,7 +146,7 @@ export default function OverviewPage() {
           <Stat
             label="Models"
             value={evaluated.length}
-            note={`${evaluated.length * (research?.dataset.tasks ?? summary.taskCount)} prediction attempts`}
+            note={`${evaluated.reduce((sum, m) => sum + m.metrics.attempted, 0)} prediction attempts; separate modes`}
             small
           />
         </Strip>
@@ -262,7 +262,7 @@ export default function OverviewPage() {
             </p>
             <p>
               <Link className="link-arrow" href="/validation/">
-                The five checks and seven mutations
+                The executed checks and mutation tests
                 <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
               </Link>
             </p>
@@ -281,7 +281,7 @@ export default function OverviewPage() {
           <Panel
             title="Accuracy with 95% Wilson intervals"
             aside={primary ? `${primary.name}, n=${accuracy?.n ?? 0}` : undefined}
-            footer="The interval is the finding. Mirage-OCR has six scorable predictions, so its interval spans most of the range and its point estimate carries very little information on its own."
+            footer="Separate input modes, not a ranking. Accuracy is conditional on scorable output; read coverage and exact match alongside each interval."
           >
             <ModelComparison
               models={evaluated.map((model) => ({
@@ -295,7 +295,7 @@ export default function OverviewPage() {
 
           <Panel
             title="Prediction status"
-            aside="all 120 tasks"
+            aside={`${summary.taskCount} requested per model`}
             footer="Correct and incorrect are model outcomes. Unparseable, timeout and provider error are not."
           >
             <StatusStack
@@ -382,7 +382,7 @@ export default function OverviewPage() {
                     </td>
                     <td className="num">{model.skipped ? "\u2014" : model.metrics.scorable}</td>
                     <td className="num">
-                      {model.skipped ? "\u2014" : (model.metrics.status_counts.unparseable ?? 0)}
+                      {model.skipped ? "\u2014" : (model.metrics.status_counts.abstained ?? 0)}
                     </td>
                   </tr>
                 ))}

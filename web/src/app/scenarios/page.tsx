@@ -12,15 +12,19 @@ export const metadata: Metadata = {
 export default function ScenariosPage() {
   const { scenarios, summary, tasks } = dataset;
 
-  const layoutData = Object.entries(summary.layouts).map(([layout, count]) => ({
+  const scenarioCounts = (key: "layout" | "theme" | "resolution") => Object.entries(scenarios.reduce<Record<string, number>>((counts, scenario) => {
+    counts[scenario[key]] = (counts[scenario[key]] ?? 0) + 1;
+    return counts;
+  }, {}));
+  const layoutData = scenarioCounts("layout").map(([layout, count]) => ({
     label: layout,
     count,
   }));
-  const themeData = Object.entries(summary.themes).map(([theme, count]) => ({
+  const themeData = scenarioCounts("theme").map(([theme, count]) => ({
     label: theme,
     count,
   }));
-  const resolutionData = Object.entries(summary.resolutions).map(([resolution, count]) => ({
+  const resolutionData = scenarioCounts("resolution").map(([resolution, count]) => ({
     label: resolution,
     count,
   }));

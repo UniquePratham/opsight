@@ -20,3 +20,15 @@ def test_heldout_records_have_no_answer_material():
     for model in data["models"]:
         assert "confusion" not in model["metrics"]
     assert all("answer" in t for t in data["tasks"] if t["split"] != "test")
+    reports = ROOT / "web" / "public" / "reports"
+    for name in ("metrics.json", "predictions.csv", "predictions.jsonl", "validation.json",
+                 "counterfactuals.json", "failures.json", "benchmark_manifest.json", "research.html"):
+        assert (reports / name).is_file(), name
+    predictions = [json.loads(line) for line in (reports / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(predictions) == sum(model["metrics"]["recorded"] for model in data["models"])
+    protected = {task["taskId"] for task in tests}
+    for prediction in predictions:
+        if prediction["task_id"] in protected:
+            assert prediction["predicted_answer"] is None
+            assert prediction["reference_answer"] is None
+            assert prediction["status"] not in ("correct", "incorrect")

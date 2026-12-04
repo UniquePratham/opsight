@@ -59,6 +59,10 @@ export type Rate = {
 export type ModelMetrics = {
   model: string;
   total_tasks: number;
+  requested: number;
+  attempted: number;
+  recorded: number;
+  not_attempted: number;
   scorable: number;
   correct: number;
   accuracy: Rate;
@@ -154,6 +158,10 @@ export type Summary = {
 };
 
 export type Dataset = {
+  benchmark: {benchmark_version: string; dataset_fingerprint: string; task_count: number; scenario_count: number; split_counts: Record<string, number>};
+  activeRunId: string;
+  frontier: {status: string; requested_tasks: number; raw_predictions: number; reason: string} | null;
+  history: Array<{label: string; run_id: string; task_count: number; models: Array<{name: string; metrics: ModelMetrics}>}>;
   summary: Summary;
   tasks: Task[];
   scenarios: Scenario[];
