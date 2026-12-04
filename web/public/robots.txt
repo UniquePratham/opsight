@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Everything on this host is public: the dataset browser, the research reports and the
+# submission downloads. Evaluator-only material (full dataset, raw runs, held-out set,
+# review packs) is never published here, so there is nothing to exclude.
+
+Sitemap: https://opsight-benchmark.vercel.app/sitemap.xml
