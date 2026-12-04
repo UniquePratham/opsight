@@ -139,6 +139,7 @@ def check_region(
     # 3. The region must not be clipped at the image edge.
     if x0 <= EDGE_MARGIN_PX or y0 <= EDGE_MARGIN_PX or x1 >= width - EDGE_MARGIN_PX or y1 >= height - EDGE_MARGIN_PX:
         reasons.append("region touches the image edge and may be clipped")
+        needs_review = True
 
     # 4. The crop must contain rendered content rather than flat background.
     grey = np.asarray(crop.convert("L"), dtype=float)

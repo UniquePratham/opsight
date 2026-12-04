@@ -6,43 +6,8 @@ import { PipelineDiagram } from "@/components/diagrams/Diagrams";
 export const metadata: Metadata = {
   title: "Validation",
   description:
-    "How OpsSight proves every reference answer is visible in the rendered screenshot: five checks, seven mutations, and counterfactual pairs.",
+    "Executed validation checks, screenshot evidence heuristics, mutation tests and counterfactual pairs.",
 };
-
-const CHECKS = [
-  {
-    name: "Option integrity",
-    detail: "Four unique options, exactly one correct, the answer present exactly once.",
-    catches: "option_duplicated",
-  },
-  {
-    name: "Answer leakage",
-    detail: "The question text never contains its own answer.",
-    catches: "answer_leaked",
-  },
-  {
-    name: "Evidence verification",
-    detail: "Every declared region was rendered, is visible, and lies inside the image.",
-    catches: "evidence_dropped, evidence_degenerate",
-  },
-  {
-    name: "Independent derivation",
-    detail:
-      "The answer is recomputed from the painted page \u2014 text, chart geometry and schematic order \u2014 and must match.",
-    catches: "answer_swapped, rendered_value_corrupted",
-  },
-  {
-    name: "Image integrity",
-    detail: "The screenshot exists and its SHA-256 matches the manifest.",
-    catches: "image_hash_corrupted",
-  },
-  {
-    name: "Raster legibility",
-    detail:
-      "Each evidence region is cropped from the actual PNG and checked for size, content, contrast and edge clipping. A failure flags the task for review rather than rejecting it, because a raster heuristic is weaker evidence than the DOM re-derivation.",
-    catches: "raster_needs_review (warning)",
-  },
-];
 
 const MUTATIONS = [
   ["answer_swapped", "Reference answer replaced with a distractor", "DOM re-derivation"],
@@ -62,6 +27,7 @@ export default function ValidationPage() {
   const review = research?.review;
   const splits = research?.dataset.splits;
   const checks = research?.validation.checks ?? [];
+  const executedRegistry = research?.validation.registry ?? [];
 
   return (
     <>
@@ -107,7 +73,7 @@ export default function ValidationPage() {
           <Stat
             label="Checks per task"
             value={checks.length || 5}
-            note={checks.length ? checks.join(", ").replace(/_/g, " ") : undefined}
+            note={research ? `${research.validation.review_required} tasks flagged for review` : undefined}
             small
           />
         </Strip>
@@ -118,7 +84,7 @@ export default function ValidationPage() {
           index="02"
           title="Dataset splits"
           note="assigned by scenario, not by task"
-          lede="Splits are grouped by scenario, so two questions about the same dashboard can never land on opposite sides of a boundary and leak the image into the test set. Two layouts are reserved for the test split."
+          lede="Splits are grouped by scenario, so questions about one dashboard stay together. Layouts are shared across splits; no layout-disjoint generalization claim is made. Historical test references were previously disclosed and are now withheld from the public export."
         >
           <div className="table-wrap">
             <table className="table--lead">
@@ -242,7 +208,7 @@ export default function ValidationPage() {
         </Section>
       ) : null}
 
-      <Section index="05" title="Validation matrix" note="five checks, seven mutations" lede="Each check exists to catch a specific class of defect. The right-hand column names the mutation that proves the check is live: a check that no mutation can trip is a check that is not doing anything.">
+      <Section index="05" title="Validation matrix" note={`${executedRegistry.length} registered checks`} lede="Results below come from per-task execution records. Raster checks flag obvious image defects; they do not establish OCR recovery or replace human legibility review.">
         <div className="table-wrap">
           <table className="table--lead">
             <thead>
@@ -252,27 +218,27 @@ export default function ValidationPage() {
                 </th>
                 <th scope="col">Check</th>
                 <th scope="col">What it proves</th>
-                <th scope="col">Proven by mutation</th>
+                <th scope="col">                Inputs / version</th>
                 <th scope="col" className="num">
                   Result
                 </th>
               </tr>
             </thead>
             <tbody>
-              {CHECKS.map((check, index) => (
-                <tr key={check.name}>
+              {executedRegistry.map((check, index) => (
+                <tr key={check.id}>
                   <td className="faint mono">{String(index + 1).padStart(2, "0")}</td>
                   <td>
                     <span className="strong">{check.name}</span>
                   </td>
-                  <td>{check.detail}</td>
+                  <td>{check.description}</td>
                   <td className="faint mono nowrap" style={{ fontSize: 10.5 }}>
-                    {check.catches}
+                    {check.inputs.join(", ")} / {check.version}
                   </td>
                   <td className="num">
-                    <Badge tone="success" dot>
-                      pass
-                    </Badge>
+                    {Object.entries(research?.validation.check_summary[check.id] ?? {}).map(([result, count]) => (
+                      <div key={result}><Badge tone={result === "passed" ? "success" : "warning"}>{count} {result.replace("_", " ")}</Badge></div>
+                    ))}
                   </td>
                 </tr>
               ))}

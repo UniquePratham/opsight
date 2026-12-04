@@ -46,10 +46,11 @@ def layout_grid(scenario: Scenario, palette: Palette, width: int, height: int) -
         + '<main class="body body-grid">'
         + '<section class="panel span-2" data-element-id="panel-equipment">'
         + '<h2 class="panel-title">Equipment Overview</h2>'
-        + _equipment_grid(scenario, palette, tuple(Metric), False)
+        + _equipment_grid(scenario, palette, tuple(Metric), height <= 720,
+                          columns=(4 if len(scenario.equipment) > 6 else 3) if height <= 720 else None)
         + "</section>"
         + C.alarm_panel(scenario.alarms, palette, limit=5)
-        + C.threshold_table(scenario.thresholds, palette)
+        + C.threshold_table(scenario.thresholds, palette, compact=height <= 720)
         + '<section class="panel" data-element-id="panel-schematic">'
         + '<h2 class="panel-title">Process Schematic</h2>'
         + C.schematic(
@@ -58,7 +59,7 @@ def layout_grid(scenario: Scenario, palette: Palette, width: int, height: int) -
         + "</section>"
         + '<section class="panel span-2" data-element-id="panel-charts">'
         + '<h2 class="panel-title">Temperature History</h2>'
-        + _chart_row(scenario, palette, chart_w, 150, Metric.TEMPERATURE)
+        + _chart_row(scenario, palette, chart_w, 130 if height <= 720 else 150, Metric.TEMPERATURE)
         + "</section>"
         + C.production_panel(scenario, palette)
         + "</main>"

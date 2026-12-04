@@ -207,6 +207,10 @@ for (const scenario of scenarios) {
 for (const model of models) delete model.metrics.confusion;
 for (const model of research.models) delete model.metrics.confusion;
 for (const taskId of protectedIds) delete research.difficulty[taskId];
+for (const result of research.validation.results) {
+  // Pixel crops and element IDs are evaluator evidence, never public test metadata.
+  delete result.raster;
+}
 if (research.counterfactuals?.cases) {
   research.counterfactuals.cases = research.counterfactuals.cases.filter((entry) => !protectedIds.has(entry.task_id));
 }

@@ -126,3 +126,15 @@ def test_theme_changes_the_rendered_pixels(tmp_path):
     dark = render_scenario(_scenario(Layout.GRID, theme=Theme.DARK), tmp_path / "dark")
     light = render_scenario(_scenario(Layout.GRID, theme=Theme.LIGHT), tmp_path / "light")
     assert dark.image_sha256 != light.image_sha256
+
+
+@pytest.mark.parametrize("count", [4, 6, 7])
+def test_short_grid_does_not_cover_equipment_readings(tmp_path, count):
+    scenario = generate_scenario(GenerationRequest(scenario_id="OPS-8200", seed=42,
+        layout=Layout.GRID, theme=Theme.LIGHT, complexity=Complexity.DENSE,
+        resolution=Resolution(width=1280, height=720), equipment_count=count))
+    manifest = render_scenario(scenario, tmp_path / str(count))
+    for element in manifest.elements:
+        if element.element_id.startswith("equip-"):
+            assert not element.clipped, element.element_id
+            assert element.occlusion_fraction <= 0.2, element.element_id

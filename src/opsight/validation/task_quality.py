@@ -19,6 +19,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from datetime import datetime, timezone
 
 from ..schemas import (
     Family,
@@ -42,6 +43,21 @@ class ValidationResult:
     valid: bool
     issues: list[ValidationIssue] = field(default_factory=list)
     checks_run: list[str] = field(default_factory=list)
+    executions: list[dict] = field(default_factory=list)
+    raster: dict | None = None
+
+    def start(self, check_id: str) -> None:
+        self.checks_run.append(check_id)
+        self.executions.append({"id": check_id, "version": "2.0.0", "executed_at": datetime.now(timezone.utc).isoformat()})
+
+    def finish(self) -> None:
+        from .registry import CHECKS
+        descriptors = {check["id"]: check for check in CHECKS}
+        for execution in self.executions:
+            codes = descriptors[execution["id"]]["codes"]
+            issues = [issue for issue in self.issues if any(issue.code.startswith(code) for code in codes)]
+            execution["result"] = "failed" if any(i.severity == "error" for i in issues) else "needs_review" if issues else "passed"
+            execution["issues"] = [i.code for i in issues]
 
     def add(self, code: str, message: str, severity: str = "error") -> None:
         self.issues.append(ValidationIssue(code=code, message=message, severity=severity))
@@ -73,7 +89,7 @@ def validate_package(
     truth = package.ground_truth
 
     # -- 1. option integrity ------------------------------------------------------
-    result.checks_run.append("option_integrity")
+    result.start("option_integrity")
     if len(task.options) != 4:
         result.add("option_count", f"expected 4 options, found {len(task.options)}")
     if len(set(task.options)) != len(task.options):
@@ -83,14 +99,14 @@ def validate_package(
     if task.options.count(truth.correct_answer) != 1:
         result.add("answer_ambiguous", "correct answer appears more than once")
     # -- 2. answer not leaked by the question text --------------------------------
-    result.checks_run.append("answer_leakage")
+    result.start("answer_leakage")
     question_norm = _normalize(task.question)
     answer_norm = _normalize(truth.correct_answer)
     if answer_norm and answer_norm in question_norm:
         result.add("answer_leak", "the question text contains the correct answer")
 
     # -- 3. evidence regions exist, are visible and inside the image --------------
-    result.checks_run.append("evidence_regions")
+    result.start("evidence_regions")
     manifest = package.render_manifest
     if not package.evidence.evidence_regions:
         result.add("evidence_missing", "the task declares no evidence regions")
@@ -101,6 +117,12 @@ def validate_package(
             continue
         if not element.visible:
             result.add("evidence_invisible", f"evidence element {region.element_id} is not visible")
+        if element.occlusion_fraction is not None and element.occlusion_fraction > 0.2:
+            result.add("evidence_occluded", f"evidence element {region.element_id} is covered at sampled points")
+        if element.clipped:
+            result.add("evidence_clipped", f"evidence element {region.element_id} is clipped")
+        if element.font_size_px is not None and element.kind == "text" and element.font_size_px < 6:
+            result.add("evidence_text_tiny", f"evidence text {region.element_id} is below 6px")
         left, top, right, bottom = region.bbox_normalized
         if not (0.0 <= left < right <= 1.0 and 0.0 <= top < bottom <= 1.0):
             result.add(
@@ -111,7 +133,7 @@ def validate_package(
             result.add("evidence_degenerate", f"evidence element {region.element_id} has zero area")
 
     # -- 4. independent re-derivation from the rendered DOM -----------------------
-    result.checks_run.append("dom_rederivation")
+    result.start("dom_rederivation")
     try:
         rendered_view = view_from_manifest(manifest)
     except EvidenceError as exc:
@@ -122,7 +144,7 @@ def validate_package(
         _check_rederivation(package, scenario, rendered_view, result)
 
     # -- 5. image exists and hash matches ----------------------------------------
-    result.checks_run.append("image_hash")
+    result.start("image_hash")
     image_path = Path(task.image_path)
     if image_root is not None and not image_path.is_absolute():
         image_path = image_root / image_path
@@ -138,7 +160,7 @@ def validate_package(
         # the screenshot. A failure here is a warning, not an error: a raster heuristic is
         # weaker evidence than the DOM re-derivation, so it flags for review rather than
         # rejecting a task the oracle can still answer.
-        result.checks_run.append("raster_legibility")
+        result.start("raster_legibility")
         try:
             from .raster import validate_raster
 
@@ -148,6 +170,7 @@ def validate_package(
                 package.evidence.evidence_regions,
                 crop_dir=crop_dir,
             )
+            result.raster = report.as_dict()
             for region in report.regions:
                 if region.needs_review:
                     result.add(
@@ -155,13 +178,13 @@ def validate_package(
                         f"evidence {region.element_id}: {'; '.join(region.reasons)}",
                         severity="warning",
                     )
-        except Exception as exc:  # pragma: no cover - defensive
+        except (OSError, ValueError) as exc:
             result.add(
                 "raster_unavailable",
                 f"raster validation could not run: {exc}",
-                severity="warning",
             )
 
+    result.finish()
     return result
 
 

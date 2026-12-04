@@ -50,6 +50,8 @@ def _resolve_evidence(manifest: RenderManifest, specs) -> list[EvidenceRegion]:
             raise TemplateRejected(f"evidence element {spec.element_id} was not rendered")
         if not element.visible:
             raise TemplateRejected(f"evidence element {spec.element_id} is not visible")
+        if element.clipped or (element.occlusion_fraction is not None and element.occlusion_fraction > 0.2):
+            raise TemplateRejected(f"evidence element {spec.element_id} is clipped or covered")
         regions.append(
             EvidenceRegion(
                 element_id=spec.element_id,

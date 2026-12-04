@@ -39,12 +39,29 @@ _EXTRACT_JS = r"""
     const visible =
       rect.width > 0 && rect.height > 0 &&
       style.visibility !== 'hidden' && style.display !== 'none' &&
-      parseFloat(style.opacity || '1') > 0.05;
+      parseFloat(style.opacity || '1') > 0.05 &&
+      el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true});
+    let covered = 0;
+    let sampled = 0;
+    for (const fx of [0.2, 0.5, 0.8]) for (const fy of [0.25, 0.5, 0.75]) {
+      const hit = document.elementFromPoint(rect.left + rect.width * fx, rect.top + rect.height * fy);
+      sampled++;
+      if (!hit || !(hit === el || el.contains(hit) || hit.contains(el))) covered++;
+    }
+    let clipped = rect.left < 0 || rect.top < 0 || rect.right > innerWidth || rect.bottom > innerHeight;
+    for (let ancestor = el.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      const a = getComputedStyle(ancestor), r = ancestor.getBoundingClientRect();
+      if (/(hidden|clip|auto|scroll)/.test(a.overflowX) && (rect.left < r.left - 0.5 || rect.right > r.right + 0.5)) clipped = true;
+      if (/(hidden|clip|auto|scroll)/.test(a.overflowY) && (rect.top < r.top - 0.5 || rect.bottom > r.bottom + 0.5)) clipped = true;
+    }
     const entry = {
       element_id: id,
       text: (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' '),
       bbox: [rect.left, rect.top, rect.right, rect.bottom],
       visible: visible,
+      occlusion_fraction: sampled ? covered / sampled : 1,
+      clipped,
+      font_size_px: parseFloat(style.fontSize),
       kind: 'text',
       attrs: {},
     };
@@ -150,6 +167,9 @@ def _to_elements(raw: list[dict], width: int, height: int) -> list[RenderedEleme
                 text=item["text"],
                 bbox_normalized=bbox,
                 visible=bool(item["visible"]),
+                occlusion_fraction=item.get("occlusion_fraction"),
+                clipped=item.get("clipped"),
+                font_size_px=item.get("font_size_px"),
                 kind=item["kind"],
                 chart_series=chart_series,
                 chart_axis=chart_axis,

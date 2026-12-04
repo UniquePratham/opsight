@@ -36,6 +36,7 @@ from ..generator.quotas import (
 from ..schemas import Prediction, PredictionStatus
 from ..validation.review import read_reviews
 from ..validation.task_quality import validate_package
+from ..validation.registry import registry
 
 
 def _load_predictions(run_path: Path) -> dict[str, list[Prediction]]:
@@ -63,11 +64,22 @@ def build_research_bundle(
 ) -> dict:
     packages = load_dataset(dataset_root / "tasks")
     scenarios = load_scenarios(dataset_root / "scenarios")
+    audit_path = output.parent.parent / "render-audit" / "render-audit.json"
+    render_audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else None
+    audited = {r["task_id"]: r for r in render_audit["results"]} if render_audit else {}
 
     # -- validation -----------------------------------------------------------
     validations = []
     for package in packages:
-        verdict = validate_package(package, scenarios[package.task.scenario_id])
+        verdict = validate_package(package, scenarios[package.task.scenario_id], crop_dir=output / "evidence-crops")
+        audit = audited.get(package.task.task_id)
+        if audit:
+            for code in audit["issues"]:
+                if code.startswith("evidence_"):
+                    verdict.add(code, "Detected in independent render audit")
+            if not audit["pixel_identical"]:
+                verdict.add("raster_repaint_mismatch", "Current renderer does not reproduce archived pixels; old inference remains tied to the archived PNG.", severity="warning")
+            verdict.finish()
         validations.append(
             {
                 "task_id": package.task.task_id,
@@ -75,6 +87,9 @@ def build_research_bundle(
                 "checks": list(verdict.checks_run),
                 "errors": [issue.code for issue in verdict.errors],
                 "warnings": [issue.code for issue in verdict.warnings],
+                "executions": verdict.executions,
+                "review_required": bool(verdict.warnings),
+                "raster": verdict.raster,
             }
         )
 
@@ -165,6 +180,9 @@ def build_research_bundle(
             "valid": sum(1 for v in validations if v["valid"]),
             "invalid": sum(1 for v in validations if not v["valid"]),
             "checks": sorted({c for v in validations for c in v["checks"]}),
+            "registry": registry(),
+            "review_required": sum(v["review_required"] for v in validations),
+            "check_summary": {check["id"]: dict(Counter(e["result"] for v in validations for e in v["executions"] if e["id"] == check["id"])) for check in registry()},
             "results": validations,
         },
         "difficulty": difficulties,
@@ -173,6 +191,7 @@ def build_research_bundle(
         "comparable_groups": comparable_groups(models),
         "baselines": all_baselines(packages),
         "counterfactuals": counterfactuals,
+        "render_audit": {k: v for k, v in render_audit.items() if k != "results"} if render_audit else None,
         "review": review_stats,
         "manifest": manifest.as_dict(),
     }

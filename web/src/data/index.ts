@@ -188,12 +188,17 @@ export type Research = {
     valid: number;
     invalid: number;
     checks: string[];
+    registry: Array<{id: string; name: string; description: string; inputs: string[]; criterion: string; version: string; implementation: string; test: string}>;
+    check_summary: Record<string, Record<string, number>>;
+    review_required: number;
     results: Array<{
       task_id: string;
       valid: boolean;
       checks: string[];
       errors: string[];
       warnings: string[];
+      review_required: boolean;
+      executions: Array<{id: string; version: string; executed_at: string; result: string; issues: string[]}>;
     }>;
   };
   difficulty: Record<

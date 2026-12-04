@@ -89,6 +89,36 @@ def test_every_generated_task_passes_validation(rendered):
         assert validation.valid, [issue.model_dump() for issue in validation.errors]
 
 
+def test_execution_registry_reports_actual_results_and_timestamps(rendered):
+    from opsight.validation.registry import registry
+    scenario, _, result = rendered
+    verdict = validate_package(result.packages[0], scenario)
+    assert {item["id"] for item in verdict.executions} == {item["id"] for item in registry()}
+    assert all(item["executed_at"] and item["result"] in {"passed", "failed", "needs_review"} for item in verdict.executions)
+
+
+def test_raster_read_failure_cannot_be_reported_as_valid(rendered, monkeypatch):
+    from opsight.validation import raster
+    scenario, _, result = rendered
+    def broken(*args, **kwargs):
+        raise OSError("unreadable raster")
+    monkeypatch.setattr(raster, "validate_raster", broken)
+    verdict = validate_package(result.packages[0], scenario)
+    assert not verdict.valid
+    assert next(e for e in verdict.executions if e["id"] == "raster_legibility")["result"] == "failed"
+
+
+def test_covered_evidence_is_rejected_even_when_dom_text_exists(rendered, monkeypatch, tmp_path):
+    from opsight.renderer import screenshot
+    scenario, _, result = rendered
+    original = screenshot.build_html
+    monkeypatch.setattr(screenshot, "build_html", lambda s: original(s).replace("</body>", '<div style="position:fixed;inset:0;z-index:999999;background:white"></div></body>'))
+    covered = render_scenario(scenario, tmp_path / "covered")
+    package = result.packages[0].model_copy(update={"render_manifest": covered})
+    verdict = validate_package(package, scenario)
+    assert any(issue.code == "evidence_occluded" for issue in verdict.errors)
+
+
 def test_validation_rejects_a_wrong_answer(rendered):
     """A swapped reference answer must be caught, and by the independent DOM check."""
     scenario, _, result = rendered

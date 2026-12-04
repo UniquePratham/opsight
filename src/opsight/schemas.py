@@ -28,7 +28,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 GENERATOR_VERSION = "1.0.0"
-RENDERER_VERSION = "1.0.0"
+RENDERER_VERSION = "1.1.0"
 SCHEMA_VERSION = "1.0.0"
 
 
@@ -494,6 +494,9 @@ class RenderedElement(BaseModel):
     text: str = ""
     bbox_normalized: tuple[float, float, float, float]
     visible: bool = True
+    occlusion_fraction: float | None = None
+    clipped: bool | None = None
+    font_size_px: float | None = None
     kind: Literal["text", "chart", "node", "panel"] = "text"
     # Chart-only payload, read from the rendered SVG geometry (not hidden metadata).
     chart_series: list[ChartSeries] = Field(default_factory=list)

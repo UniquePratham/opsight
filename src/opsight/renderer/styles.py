@@ -99,7 +99,7 @@ html, body {{
 
 /* ---------- body shells ---------- */
 .body {{ padding: var(--gap); display: grid; gap: var(--gap); }}
-.body-grid {{ grid-template-columns: repeat(3, 1fr); align-content: start; }}
+.body-grid {{ grid-template-columns: repeat(3, 1fr); grid-auto-rows: max-content; align-content: start; }}
 .body-grid .span-2 {{ grid-column: span 2; }}
 .body-grid .span-3 {{ grid-column: span 3; }}
 .body-sidebar {{ grid-template-columns: 1fr; align-content: start; }}
