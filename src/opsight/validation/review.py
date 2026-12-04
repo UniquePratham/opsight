@@ -40,7 +40,7 @@ class ReviewRecord(BaseModel):
     rather than overwritten.
     """
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     task_id: str
     reviewer: str
@@ -108,15 +108,19 @@ class ReviewQueue:
     def statistics(self, total_tasks: int) -> dict:
         """Review coverage and outcome, with the denominator stated."""
         reviewed = {r.task_id for r in self.records}
+        latest = [self.latest_for(task_id) for task_id in reviewed]
+        approved = sum(r.decision is ReviewDecision.APPROVE for r in latest)
+        rejected = sum(r.decision is ReviewDecision.REJECT for r in latest)
+        flagged = len(latest) - approved - rejected
         return {
             "total_tasks": total_tasks,
             "reviewed": len(reviewed),
             "coverage": len(reviewed) / total_tasks if total_tasks else None,
-            "approved": len(set(self.approved)),
-            "rejected": len(set(self.rejected)),
-            "flagged": len(set(self.flagged)),
+            "approved": approved,
+            "rejected": rejected,
+            "flagged": flagged,
             "acceptance_rate": (
-                len(set(self.approved)) / len(reviewed) if reviewed else None
+                approved / len(reviewed) if reviewed else None
             ),
             "decisions": len(self.records),
         }
@@ -149,6 +153,10 @@ def sample_for_review(
 
 
 def write_reviews(queue: ReviewQueue, path: Path) -> Path:
+    if path.exists():
+        existing = read_reviews(path)
+        if queue.records[:len(existing.records)] != existing.records:
+            raise ValueError("review history is append-only; refusing to remove or alter decisions")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(queue.as_dict(), indent=2), encoding="utf-8")
     return path

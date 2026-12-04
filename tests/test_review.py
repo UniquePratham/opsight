@@ -62,6 +62,8 @@ def test_latest_decision_wins_but_history_is_kept():
 
     assert queue.latest_for("T001").reviewer == "bob"
     assert len(queue.records) == 2
+    assert queue.statistics(1)["approved"] == 1
+    assert queue.statistics(1)["rejected"] == 0
 
 
 def test_statistics_state_their_denominator():
@@ -116,3 +118,12 @@ def test_reviews_round_trip_through_disk(tmp_path):
 
 def test_missing_review_file_is_an_empty_queue(tmp_path):
     assert read_reviews(tmp_path / "absent.json").records == []
+
+
+def test_regenerating_a_pack_cannot_erase_decisions(tmp_path):
+    path = tmp_path / "reviews.json"
+    queue = ReviewQueue([ReviewRecord(task_id="T001", reviewer="alice", decision=ReviewDecision.APPROVE)])
+    write_reviews(queue, path)
+    with pytest.raises(ValueError, match="append-only"):
+        write_reviews(ReviewQueue(), path)
+    assert len(read_reviews(path).records) == 1

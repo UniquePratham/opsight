@@ -11,6 +11,8 @@ review, and recording one as the other would be a fabricated result.
 from __future__ import annotations
 
 import json
+import html
+import shutil
 from collections import defaultdict
 from pathlib import Path
 
@@ -20,6 +22,8 @@ from opsight.dataset import load_dataset, load_scenarios
 from opsight.generator.quotas import assign_split, calibrate_difficulty
 from opsight.schemas import Family
 from opsight.validation.review import ReviewDecision, ReviewQueue, ReviewRecord, write_reviews
+from opsight.evaluation.manifest import dataset_fingerprint
+from opsight.validation.task_quality import validate_package
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "datasets" / "full"
@@ -117,11 +121,16 @@ def main() -> int:
         by_family[package.task.family].append(package)
 
     selected: list[dict] = []
+    fingerprint = dataset_fingerprint(DATASET)
     for family in Family:
         candidates = by_family[family]
         chosen: list = []
         seen_layouts: set[str] = set()
         seen_difficulties: set[str] = set()
+        heldout = next((p for p in candidates if assign_split(scenarios[p.task.scenario_id]).value == "test"), None)
+        if heldout:
+            chosen.append(heldout)
+            seen_layouts.add(heldout.task.layout.value)
         # First pass: one per unseen layout, then one per unseen difficulty.
         for package in candidates:
             if len(chosen) >= PER_FAMILY:
@@ -148,6 +157,11 @@ def main() -> int:
         for package in chosen:
             scenario = scenarios[package.task.scenario_id]
             score = calibrate_difficulty(package, scenario)
+            image_dir = OUTPUT / "images"
+            image_dir.mkdir(exist_ok=True)
+            image = image_dir / f"{package.task.task_id}.png"
+            shutil.copyfile(package.task.image_path, image)
+            verdict = validate_package(package, scenario, crop_dir=OUTPUT / "crops")
             selected.append(
                 {
                     "task_id": package.task.task_id,
@@ -164,7 +178,11 @@ def main() -> int:
                     "resolution": package.task.resolution.label,
                     "split": assign_split(scenario).value,
                     "evidence": [r.element_id for r in package.evidence.evidence_regions],
-                    "image": str(Path(package.task.image_path)),
+                    "image": str(image),
+                    "review_state": "pending",
+                    "legibility_checks": verdict.raster,
+                    "validation_issues": [i.code for i in verdict.issues],
+                    "evidence_regions": [r.model_dump(mode="json") for r in package.evidence.evidence_regions],
                 }
             )
 
@@ -182,6 +200,8 @@ def main() -> int:
         json.dumps(
             {
                 "per_family": PER_FAMILY,
+                "dataset_fingerprint": fingerprint,
+                "access": "evaluator_only",
                 "total": len(selected),
                 "note": (
                     "This is a review pack, not a review. No decision has been recorded. "
@@ -217,7 +237,23 @@ def main() -> int:
     (OUTPUT / "REVIEW_FORM.md").write_text("\n".join(form_lines) + "\n", encoding="utf-8")
 
     # An empty review queue, so the site reports 0 reviewed rather than a fabricated number.
-    write_reviews(ReviewQueue(), OUTPUT / "reviews.json")
+    if not (OUTPUT / "reviews.json").exists():
+        write_reviews(ReviewQueue(), OUTPUT / "reviews.json")
+
+    articles = []
+    for entry in selected:
+        crops = sorted((OUTPUT / "crops").glob(f"{entry['task_id']}__*.png"))
+        articles.append(f"<article><h2>{html.escape(entry['task_id'])} - {html.escape(entry['family'])}</h2>"
+                        f"<p>{html.escape(entry['split'])} / {html.escape(entry['layout'])} / {html.escape(entry['resolution'])} / {html.escape(entry['difficulty'])}</p>"
+                        f"<img class='dashboard' src='images/{entry['task_id']}.png' alt='Dashboard'/><p>{html.escape(entry['question'])}</p>"
+                        f"<ol>{''.join('<li>'+html.escape(option)+'</li>' for option in entry['options'])}</ol>"
+                        f"<p>Evaluator reference: <strong>{html.escape(entry['answer'])}</strong>. State: pending.</p>"
+                        + ''.join(f"<figure><img src='crops/{c.name}' alt='{html.escape(c.stem)}'/><figcaption>{html.escape(c.stem)}</figcaption></figure>" for c in crops)
+                        + "<p>Assess legibility, ambiguity and evidence support; record a decision with the review command.</p></article>")
+    (OUTPUT / "index.html").write_text("<!doctype html><html lang='en'><meta charset='utf-8'><title>Evaluator-only human review</title>"
+                                     "<style>body{font:16px Arial;max-width:1200px;margin:40px auto;padding:20px}article{border-top:1px solid #aaa;margin-top:48px;padding-top:24px}.dashboard{width:100%}figure{display:inline-block;max-width:100%;margin:8px}figure img{max-width:100%}</style>"
+                                     "<h1>Evaluator-only review pack</h1><p>30 tasks pending. No approvals have been recorded. Do not publish this pack.</p>"
+                                     + ''.join(articles) + "</html>", encoding="utf-8")
 
     print(f"review pack: {len(selected)} tasks, {PER_FAMILY} per family")
     for family in Family:
