@@ -152,7 +152,7 @@ def test_answer_invariant_mutations_leave_the_read_metric_alone():
         assert before == after
 
 
-def test_schematic_mutation_reverses_the_order():
+def test_schematic_mutation_changes_the_answer_position_without_changing_members():
     scenario = _scenario()
     order = [e.id for e in sorted(scenario.equipment, key=lambda e: e.schematic_index)]
     package = _package(
@@ -166,7 +166,8 @@ def test_schematic_mutation_reverses_the_order():
     mutations = answer_changing_mutations(scenario, package)
     mutated, _ = mutations[0]
     new_order = [e.id for e in sorted(mutated.equipment, key=lambda e: e.schematic_index)]
-    assert new_order == list(reversed(order))
+    assert new_order[1] != order[1]
+    assert set(new_order) == set(order)
 
 
 def test_maintenance_mutation_preserves_the_two_machine_precondition():

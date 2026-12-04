@@ -63,6 +63,12 @@ class CounterfactualCase:
     counterfactual_answer: str
     mutation: str
     attempts: int = 1
+    question_unchanged: bool = False
+    task_valid: bool = False
+    evidence_verified: bool = False
+    original_scenario: str = ""
+    mutated_scenario: str = ""
+    image_sha256: str = ""
 
     @property
     def succeeded(self) -> bool:
@@ -83,6 +89,12 @@ class CounterfactualCase:
             "mutation": self.mutation,
             "attempts": self.attempts,
             "succeeded": self.succeeded,
+            "question_unchanged": self.question_unchanged,
+            "task_valid": self.task_valid,
+            "evidence_verified": self.evidence_verified,
+            "original_scenario": self.original_scenario,
+            "mutated_scenario": self.mutated_scenario,
+            "image_sha256": self.image_sha256,
         }
 
 
@@ -204,13 +216,15 @@ def answer_changing_mutations(
 
     if template in {"schematic_neighbour", "schematic_position", "between_equipment"}:
         order = sorted(scenario.equipment, key=lambda e: e.schematic_index)
-        reversed_ids = [item.id for item in reversed(order)]
+        target = package.ground_truth.correct_answer
+        other = next(item.id for item in order if item.id != target)
+        swapped_ids = [other if item.id == target else target if item.id == other else item.id for item in order]
         updated = [
-            item.model_copy(update={"schematic_index": reversed_ids.index(item.id)})
+            item.model_copy(update={"schematic_index": swapped_ids.index(item.id)})
             for item in scenario.equipment
         ]
         mutations.append(
-            (_replace_equipment(scenario, updated), "reversed the process schematic order")
+            (_replace_equipment(scenario, updated), f"swapped schematic positions of {target} and {other}")
         )
         return mutations
 
@@ -327,6 +341,17 @@ def answer_changing_mutations(
         return mutations
 
     # Metric-comparison templates: swap the leader.
+    if template in {"exceeds_critical", "warning_band"}:
+        target = package.ground_truth.correct_answer
+        other = next(e.id for e in scenario.equipment if e.id != target)
+        threshold = scenario.thresholds[metric]
+        mutated = scenario
+        for item in scenario.equipment:
+            value = round(threshold.warning * 0.5, 1)
+            if item.id == other:
+                value = round(threshold.critical + 2, 1) if template == "exceeds_critical" else round((threshold.warning + threshold.critical) / 2, 1)
+            mutated = _with_reading(mutated, item.id, metric, value)
+        return [(mutated, f"moved the unique {metric.value} threshold condition from {target} to {other}")]
     if template in {"highest_metric", "exceeds_critical", "warning_band", "largest_trend",
                     "highest_chart_current", "decreasing_series"}:
         ranked = sorted(scenario.equipment, key=lambda e: e.readings[metric], reverse=True)
@@ -390,6 +415,12 @@ def answer_invariant_mutations(
     metric = _metric_of(package)
     equipment_id = _equipment_of(package)
     mutations: list[tuple[Scenario, str]] = []
+    # Efficiency is painted but no question except production_leader uses even
+    # production output. This preserves anomaly/status preconditions as well.
+    if template != "production_leader" and scenario.production:
+        production = [line.model_copy(update={"efficiency_pct": round(line.efficiency_pct * 0.9, 1)})
+                      if index == 0 else line for index, line in enumerate(scenario.production)]
+        mutations.append((scenario.model_copy(update={"production": production}), "changed an unrelated production line's efficiency"))
 
     # Change a metric the question does not read, on a machine it does not name.
     other_metrics = [m for m in METRICS if m is not metric]

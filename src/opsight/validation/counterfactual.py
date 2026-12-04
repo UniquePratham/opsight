@@ -224,6 +224,7 @@ def run_counterfactual_experiment(
     output_dir: Path,
     *,
     max_attempts: int = 3,
+    browser=None,
 ) -> list[CounterfactualCase]:
     """Run both directions for one task.
 
@@ -260,7 +261,9 @@ def run_counterfactual_experiment(
         for attempt, (mutated, description) in enumerate(candidates[:max_attempts], start=1):
             mutated_dir = output_dir / f"{scenario.scenario_id}-{kind.value}-{package.task.task_id}-{attempt}"
             try:
-                manifest = render_scenario(mutated, mutated_dir)
+                manifest = render_scenario(mutated, mutated_dir, browser=browser)
+                import json
+                (mutated_dir / "scenario.json").write_text(mutated.model_dump_json(indent=2), encoding="utf-8")
             except Exception as exc:  # pragma: no cover - renderer failure
                 cases.append(
                     CounterfactualCase(
@@ -306,6 +309,21 @@ def run_counterfactual_experiment(
                 )
                 continue
 
+            from .task_quality import validate_package, _recompute
+            question_unchanged = match.task.question == package.task.question
+            verdict = validate_package(match, mutated, crop_dir=mutated_dir / "crops")
+            try:
+                fixed_answer = _recompute(package.ground_truth.template, mutated.view(), scenario.view(), package)
+            except (ValueError, KeyError):
+                fixed_answer = None
+            if not question_unchanged or not verdict.valid or fixed_answer != match.ground_truth.correct_answer:
+                cases.append(CounterfactualCase(task_id=package.task.task_id, template=package.ground_truth.template,
+                    family=package.task.family.value, kind=kind, outcome=CounterfactualOutcome.INVALID,
+                    original_answer=package.ground_truth.correct_answer, counterfactual_answer=match.ground_truth.correct_answer,
+                    mutation=f"{description}; fixed question or evidence verification failed", attempts=attempt,
+                    question_unchanged=question_unchanged, task_valid=verdict.valid))
+                continue
+
             original = package.ground_truth.correct_answer
             updated = match.ground_truth.correct_answer
             changed = updated != original
@@ -326,6 +344,12 @@ def run_counterfactual_experiment(
                     counterfactual_answer=updated,
                     mutation=description,
                     attempts=attempt,
+                    question_unchanged=question_unchanged,
+                    task_valid=verdict.valid,
+                    evidence_verified=True,
+                    original_scenario=package.task.scenario_id,
+                    mutated_scenario=str(mutated_dir / "scenario.json"),
+                    image_sha256=manifest.image_sha256,
                 )
             )
             recorded = True
