@@ -64,6 +64,12 @@ def test_every_model_was_evaluated_on_the_active_dataset(site):
         )
 
 
+def test_all_visible_model_summaries_use_the_same_metrics(site):
+    for model in site["models"]:
+        research = next(m for m in site["research"]["models"] if m["model"] == model["name"])
+        assert model["metrics"] == research["metrics"]
+
+
 def test_the_legacy_run_is_archived_not_deleted(site):
     """Historical evidence is preserved, not removed to improve the apparent result."""
     legacy = ROOT / "runs" / "legacy-120" / "run.json"

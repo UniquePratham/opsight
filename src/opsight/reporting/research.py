@@ -89,9 +89,14 @@ def build_research_bundle(
 
     # -- models ---------------------------------------------------------------
     predictions_by_model = _load_predictions(run_path) if run_path else {}
+    run_data = json.loads(run_path.read_text(encoding="utf-8")) if run_path else {}
+    metadata_by_name = {m["metadata"]["name"]: m["metadata"] for m in run_data.get("models", [])}
     models: list[dict] = []
     for name, predictions in predictions_by_model.items():
-        metrics = compute_metrics(name, packages, predictions)
+        capabilities = metadata_by_name.get(name, {}).get("capabilities") or {}
+        metrics = compute_metrics(name, packages, predictions,
+                                  input_mode=capabilities.get("input_mode"),
+                                  experiment_kind=capabilities.get("experiment_kind"))
         models.append(
             {
                 "model": name,
@@ -105,6 +110,9 @@ def build_research_bundle(
     names = list(predictions_by_model)
     for i, left in enumerate(names):
         for right in names[i + 1 :]:
+            kinds = {m["model"]: m["metrics"]["experiment_kind"] for m in models}
+            if kinds[left] is None or kinds[left] != kinds[right]:
+                continue
             comparison = compare_paired(
                 left, right, packages, predictions_by_model[left], predictions_by_model[right]
             )
@@ -121,13 +129,14 @@ def build_research_bundle(
 
     # -- manifest -------------------------------------------------------------
     manifest = build_manifest(
-        run_id=f"research-{dataset_root.name}",
+        run_id=run_data.get("run_id", f"research-{dataset_root.name}"),
         dataset_root=dataset_root,
         task_count=len(packages),
         models=[
             ModelSettings(
                 name=name,
-                provider="unknown",
+                provider=metadata_by_name.get(name, {}).get("provider", "unknown"),
+                model_id=metadata_by_name.get(name, {}).get("model_id"),
                 input_mode=(next((m["metrics"].get("input_mode") for m in models if m["model"] == name), None)),
                 experiment_kind=(
                     next((m["metrics"].get("experiment_kind") for m in models if m["model"] == name), None)

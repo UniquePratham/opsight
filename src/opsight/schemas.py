@@ -669,6 +669,10 @@ class Prediction(BaseModel):
 
     task_id: str
     model: str
+    run_id: str | None = None
+    dataset_version: str | None = None
+    dataset_fingerprint: str | None = None
+    reference_answer: str | None = None
     status: PredictionStatus
     predicted_answer: str | None = None
     raw_response: str | None = None

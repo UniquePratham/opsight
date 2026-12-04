@@ -13,8 +13,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
 const repoRoot = join(webRoot, "..");
 const datasetDir = process.env.OPSIGHT_DATASET ?? join(repoRoot, "datasets", "full");
-const reportDir = process.env.OPSIGHT_REPORT ?? join(repoRoot, "reports", "latest");
-const researchDir = process.env.OPSIGHT_RESEARCH ?? join(repoRoot, "reports", "research");
+const reportDir = process.env.OPSIGHT_REPORT ?? join(repoRoot, "reports", "release");
+const researchDir = process.env.OPSIGHT_RESEARCH ?? join(reportDir, "research");
 const outDir = join(webRoot, "src", "data");
 const publicDir = join(webRoot, "public");
 
@@ -159,6 +159,16 @@ const counterfactuals = report.validation?.counterfactuals ?? [];
 // ---------------------------------------------------------------------------
 const researchPath = join(researchDir, "research.json");
 const research = existsSync(researchPath) ? readJson(researchPath) : null;
+if (!research) throw new Error("Release research bundle is required; run scripts/build_release.py");
+for (const model of models) {
+  const canonical = research.models.find((entry) => entry.model === model.name);
+  if (!canonical || JSON.stringify(canonical.metrics) !== JSON.stringify(model.metrics)) {
+    throw new Error(`Contradictory metrics for ${model.name}`);
+  }
+  if (!model.skipped && model.metrics.total_tasks !== tasks.length) {
+    throw new Error(`Stale run for ${model.name}: ${model.metrics.total_tasks} versus ${tasks.length} tasks`);
+  }
+}
 const researchTasksPath = join(researchDir, "tasks.json");
 const researchTasks = existsSync(researchTasksPath) ? readJson(researchTasksPath) : null;
 
@@ -230,6 +240,9 @@ writeFileSync(
       counterfactuals,
       generation,
       research,
+      benchmark: readJson(join(reportDir, "benchmark_manifest.json")),
+      activeRunId: report.run_id,
+      history: readJson(join(reportDir, "history.json")),
     },
     null,
     2,

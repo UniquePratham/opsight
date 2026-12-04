@@ -80,12 +80,7 @@ def _dependency_versions() -> dict[str, str]:
 
 
 def dataset_fingerprint(root: Path) -> str:
-    """A stable fingerprint of a dataset's task set.
-
-    Hashes the sorted task ids and their image hashes, so two datasets with the same tasks
-    and the same images fingerprint identically even if the files were written at different
-    times.
-    """
+    """Bind task content and references as well as image hashes, independent of paths."""
     digest = hashlib.sha256()
     tasks_dir = root / "tasks"
     if not tasks_dir.exists():
@@ -95,8 +90,14 @@ def dataset_fingerprint(root: Path) -> str:
         if not manifest.exists():
             continue
         payload = json.loads(manifest.read_text(encoding="utf-8"))
-        digest.update(payload.get("task_id", "").encode())
-        digest.update(payload.get("image_sha256", "").encode())
+        record = {"task_id": payload["task_id"], "image_sha256": payload["image_sha256"]}
+        for name in ("task.json", "ground_truth.json", "evidence.json"):
+            path = directory / name
+            if path.exists():
+                content = json.loads(path.read_text(encoding="utf-8"))
+                content.pop("image_path", None)
+                record[name] = content
+        digest.update(json.dumps(record, sort_keys=True, ensure_ascii=True, separators=(",", ":")).encode())
     return digest.hexdigest()[:32]
 
 

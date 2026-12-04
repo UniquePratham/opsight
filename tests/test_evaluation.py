@@ -191,3 +191,24 @@ def test_rate_reports_its_sample_size():
     assert result.value == pytest.approx(0.3)
     assert result.n == 10
     assert result.successes == 3
+
+
+def test_partial_run_keeps_requested_denominator():
+    metrics = compute_metrics("test", [_package("T0"), _package("T1")], [
+        _prediction(PredictionStatus.CORRECT, "P-204", "T0"),
+    ])
+    assert metrics.total_tasks == 2
+    assert metrics.as_dict()["attempted"] == 1
+    assert metrics.coverage.value == 0.5
+
+
+@pytest.mark.parametrize("ids", [("T0", "T0"), ("T0", "unknown")])
+def test_bad_prediction_accounting_is_rejected(ids):
+    with pytest.raises(ValueError, match="duplicate|unknown"):
+        compute_metrics("test", [_package("T0"), _package("T1")], [
+            _prediction(PredictionStatus.CORRECT, "P-204", task_id) for task_id in ids
+        ])
+
+
+def test_scorer_preserves_explicit_abstention():
+    assert score_prediction(_package(), _prediction(PredictionStatus.ABSTAINED)).status is PredictionStatus.ABSTAINED

@@ -64,6 +64,18 @@ def test_dataset_fingerprint_is_stable_and_content_based(tmp_path):
     assert dataset_fingerprint(root) != first
 
 
+def test_fingerprint_changes_when_question_or_reference_changes(tmp_path):
+    root = _dataset(tmp_path)
+    task = root / "tasks" / "T000" / "task.json"
+    task.write_text(json.dumps({"question": "Which pump?", "options": ["A", "B", "C", "D"]}))
+    first = dataset_fingerprint(root)
+    task.write_text(json.dumps({"question": "Which heater?", "options": ["A", "B", "C", "D"]}))
+    assert dataset_fingerprint(root) != first
+    first = dataset_fingerprint(root)
+    (task.parent / "ground_truth.json").write_text(json.dumps({"correct_answer": "B"}))
+    assert dataset_fingerprint(root) != first
+
+
 def test_manifest_round_trips(tmp_path):
     manifest = build_manifest(
         run_id="run-002",

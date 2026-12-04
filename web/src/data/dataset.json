@@ -36,7 +36,7 @@
     },
     "crossPanel": 51,
     "singlePanel": 258,
-    "generatedAt": "2026-12-03T13:09:55.523Z"
+    "generatedAt": "2026-12-04T04:56:12.179Z"
   },
   "tasks": [
     {
@@ -20155,52 +20155,109 @@
       "provider": "mirage",
       "modelId": "Cactus-Compute/mirage",
       "questionConditioned": false,
-      "notes": "Local 51M-parameter vision model. describe() takes no question; extract() fills a constrained enum form. Decision-form mode is the primary baseline; OCR mode is a separate perception-only experiment.",
+      "notes": "Scores the four options against the image and returns a probability per option. This measures option discrimination, not question-conditioned reasoning. The question text cannot be supplied: passing it changes nothing.",
       "skipped": false,
       "skipReason": null,
       "metrics": {
         "model": "mirage",
-        "total_tasks": 120,
-        "scorable": 39,
-        "correct": 15,
+        "input_mode": "constrained_decision",
+        "experiment_kind": "option_discrimination",
+        "total_tasks": 309,
+        "requested": 309,
+        "attempted": 309,
+        "recorded": 309,
+        "not_attempted": 0,
+        "successful_predictions": 88,
+        "incorrect": 59,
+        "scorable": 88,
+        "correct": 29,
         "accuracy": {
-          "value": 0.38461538461538464,
-          "successes": 15,
-          "n": 39,
-          "ci_low": 0.24891162547007065,
-          "ci_high": 0.5410121868992154
+          "value": 0.32954545454545453,
+          "successes": 29,
+          "n": 88,
+          "ci_low": 0.240276916679746,
+          "ci_high": 0.4330737218108727
         },
-        "status_counts": {
-          "incorrect": 24,
-          "correct": 15,
-          "unparseable": 81
+        "coverage": {
+          "value": 0.284789644012945,
+          "successes": 88,
+          "n": 309,
+          "ci_low": 0.23735074956859326,
+          "ci_high": 0.33751397430444674
+        },
+        "exact_match_rate": {
+          "value": 0.09385113268608414,
+          "successes": 29,
+          "n": 309,
+          "ci_low": 0.06614023842799216,
+          "ci_high": 0.13153679685120345
+        },
+        "parse_rate": {
+          "value": 1,
+          "successes": 309,
+          "n": 309,
+          "ci_low": 0.9877203031821855,
+          "ci_high": 1
+        },
+        "response_validity": {
+          "value": 1,
+          "successes": 309,
+          "n": 309,
+          "ci_low": 0.9877203031821855,
+          "ci_high": 1
+        },
+        "abstention_rate": {
+          "value": 0.7152103559870551,
+          "successes": 221,
+          "n": 309,
+          "ci_low": 0.6624860256955534,
+          "ci_high": 0.7626492504314069
         },
         "invalid_output_rate": {
-          "value": 0.675,
-          "successes": 81,
-          "n": 120,
-          "ci_low": 0.5869001692187791,
-          "ci_high": 0.7522427359116458
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
         },
         "failure_rate": {
           "value": 0,
           "successes": 0,
-          "n": 120,
+          "n": 309,
           "ci_low": 0,
-          "ci_high": 0.031020271055929513
+          "ci_high": 0.01227969681781451
+        },
+        "timeout_rate": {
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
+        },
+        "provider_error_rate": {
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
         },
         "unsupported_rate": {
           "value": 0,
           "successes": 0,
-          "n": 120,
+          "n": 309,
           "ci_low": 0,
-          "ci_high": 0.031020271055929513
+          "ci_high": 0.01227969681781451
+        },
+        "status_counts": {
+          "incorrect": 59,
+          "correct": 29,
+          "abstained": 221
         },
         "latency": {
-          "n": 120,
-          "mean_ms": 1567.179237499901,
-          "median_ms": 835.5511999980081,
-          "p95_ms": 6671.839894999357
+          "n": 309,
+          "mean_ms": 16062.321520065094,
+          "median_ms": 4142.6337999873795,
+          "p95_ms": 70606.13953999698
         },
         "cost": {
           "n": 0,
@@ -20208,169 +20265,176 @@
           "mean_usd": null
         },
         "by_family": {
-          "chart_trend": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
-          },
-          "cross_panel": {
-            "value": 0.34782608695652173,
-            "successes": 8,
-            "n": 23,
-            "ci_low": 0.18811054636982238,
-            "ci_high": 0.5511002309310836
-          },
-          "ocr_identification": {
-            "value": 0.45454545454545453,
-            "successes": 5,
-            "n": 11,
-            "ci_low": 0.21270957543988045,
-            "ci_high": 0.7199122443100118
-          },
-          "spatial_layout": {
-            "value": 0.6666666666666666,
-            "successes": 2,
-            "n": 3,
-            "ci_low": 0.2076549551264879,
-            "ci_high": 0.9385096847238394
-          },
-          "threshold_reasoning": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
-          }
-        },
-        "by_difficulty": {
-          "easy": {
-            "value": 0.45454545454545453,
-            "successes": 5,
-            "n": 11,
-            "ci_low": 0.21270957543988045,
-            "ci_high": 0.7199122443100118
-          },
-          "hard": {
-            "value": 0.34615384615384615,
-            "successes": 9,
-            "n": 26,
-            "ci_low": 0.19412014972852126,
-            "ci_high": 0.5377977099036699
-          },
-          "medium": {
-            "value": 0.5,
-            "successes": 1,
-            "n": 2,
-            "ci_low": 0.09452865480086614,
-            "ci_high": 0.9054713451991339
-          }
-        },
-        "by_layout": {
-          "alarm_focused": {
-            "value": 0.5,
-            "successes": 2,
-            "n": 4,
-            "ci_low": 0.15003570882017148,
-            "ci_high": 0.8499642911798285
-          },
-          "chart_heavy": {
-            "value": 0.75,
-            "successes": 3,
-            "n": 4,
-            "ci_low": 0.3006360524426366,
-            "ci_high": 0.9544139373553637
-          },
-          "equipment_centric": {
-            "value": 0.3333333333333333,
-            "successes": 1,
-            "n": 3,
-            "ci_low": 0.0614903152761605,
-            "ci_high": 0.7923450448735121
-          },
-          "grid": {
+          "anomaly_detection": {
             "value": 0.25,
             "successes": 1,
             "n": 4,
             "ci_low": 0.045586062644636216,
             "ci_high": 0.6993639475573634
           },
-          "multi_column": {
-            "value": 0.25,
-            "successes": 3,
-            "n": 12,
-            "ci_low": 0.08894003962896138,
-            "ci_high": 0.53231033912066
-          },
-          "sidebar": {
-            "value": 0.4166666666666667,
-            "successes": 5,
-            "n": 12,
-            "ci_low": 0.19325746190524656,
-            "ci_high": 0.6804926643446272
-          }
-        },
-        "by_resolution": {
-          "1280x720": {
+          "chart_trend": {
             "value": 0.4,
-            "successes": 4,
-            "n": 10,
-            "ci_low": 0.16817758120350967,
-            "ci_high": 0.6873304525498135
+            "successes": 2,
+            "n": 5,
+            "ci_low": 0.1176182311592533,
+            "ci_high": 0.769280067791163
           },
-          "1440x900": {
-            "value": 0.5,
+          "cross_panel": {
+            "value": 0.3076923076923077,
+            "successes": 12,
+            "n": 39,
+            "ci_low": 0.1856575344598306,
+            "ci_high": 0.464215486155646
+          },
+          "ocr_identification": {
+            "value": 0.38095238095238093,
             "successes": 8,
-            "n": 16,
-            "ci_low": 0.2799923761135083,
-            "ci_high": 0.7200076238864916
+            "n": 21,
+            "ci_low": 0.20750767797982506,
+            "ci_high": 0.5912170418449848
           },
-          "1600x900": {
-            "value": 0.23076923076923078,
+          "spatial_layout": {
+            "value": 0.3333333333333333,
             "successes": 3,
-            "n": 13,
-            "ci_low": 0.08179379092465713,
-            "ci_high": 0.5025687399512693
+            "n": 9,
+            "ci_low": 0.12058159868274293,
+            "ci_high": 0.6458026525009102
+          },
+          "threshold_reasoning": {
+            "value": 0.3,
+            "successes": 3,
+            "n": 10,
+            "ci_low": 0.10778928748621183,
+            "ci_high": 0.6032267800204347
           }
         },
-        "by_complexity": {
-          "dense": {
-            "value": 0.3076923076923077,
-            "successes": 4,
-            "n": 13,
-            "ci_low": 0.12680497161618087,
-            "ci_high": 0.5763111218666236
-          },
-          "moderate": {
-            "value": 0.4444444444444444,
+        "by_difficulty": {
+          "easy": {
+            "value": 0.38095238095238093,
             "successes": 8,
-            "n": 18,
-            "ci_low": 0.24559231101389126,
-            "ci_high": 0.6628393057174837
+            "n": 21,
+            "ci_low": 0.20750767797982506,
+            "ci_high": 0.5912170418449848
           },
-          "simple": {
+          "hard": {
+            "value": 0.3392857142857143,
+            "successes": 19,
+            "n": 56,
+            "ci_low": 0.22919799319334652,
+            "ci_high": 0.4700079103921191
+          },
+          "medium": {
+            "value": 0.18181818181818182,
+            "successes": 2,
+            "n": 11,
+            "ci_low": 0.05136660067100063,
+            "ci_high": 0.4769861375782448
+          }
+        },
+        "by_layout": {
+          "alarm_focused": {
             "value": 0.375,
             "successes": 3,
             "n": 8,
             "ci_low": 0.13684175946152105,
             "ci_high": 0.6942621454161981
+          },
+          "chart_heavy": {
+            "value": 0.3333333333333333,
+            "successes": 6,
+            "n": 18,
+            "ci_low": 0.1627855436366286,
+            "ci_high": 0.5625093065574964
+          },
+          "equipment_centric": {
+            "value": 0.4444444444444444,
+            "successes": 4,
+            "n": 9,
+            "ci_low": 0.188775429471914,
+            "ci_high": 0.7333526542559703
+          },
+          "grid": {
+            "value": 0.25,
+            "successes": 4,
+            "n": 16,
+            "ci_low": 0.10181901984237346,
+            "ci_high": 0.49498768929398645
+          },
+          "multi_column": {
+            "value": 0.26666666666666666,
+            "successes": 4,
+            "n": 15,
+            "ci_low": 0.1089727610318281,
+            "ci_high": 0.5195088965768675
+          },
+          "sidebar": {
+            "value": 0.36363636363636365,
+            "successes": 8,
+            "n": 22,
+            "ci_low": 0.19732972772607899,
+            "ci_high": 0.5704865065628195
+          }
+        },
+        "by_resolution": {
+          "1280x720": {
+            "value": 0.30434782608695654,
+            "successes": 7,
+            "n": 23,
+            "ci_low": 0.15603828020972454,
+            "ci_high": 0.5086612906057261
+          },
+          "1440x900": {
+            "value": 0.3333333333333333,
+            "successes": 12,
+            "n": 36,
+            "ci_low": 0.20214424774586046,
+            "ci_high": 0.49666302907033155
+          },
+          "1600x900": {
+            "value": 0.3448275862068966,
+            "successes": 10,
+            "n": 29,
+            "ci_low": 0.19940508749190483,
+            "ci_high": 0.5265522349284402
+          }
+        },
+        "by_complexity": {
+          "dense": {
+            "value": 0.29411764705882354,
+            "successes": 10,
+            "n": 34,
+            "ci_low": 0.16834452609931952,
+            "ci_high": 0.4616922588146376
+          },
+          "moderate": {
+            "value": 0.3684210526315789,
+            "successes": 14,
+            "n": 38,
+            "ci_low": 0.23384013155413794,
+            "ci_high": 0.5271632717573987
+          },
+          "simple": {
+            "value": 0.3125,
+            "successes": 5,
+            "n": 16,
+            "ci_low": 0.14164435051961052,
+            "ci_high": 0.5559606813326594
           }
         },
         "by_cross_panel": {
           "cross_panel": {
-            "value": 0.34782608695652173,
-            "successes": 8,
-            "n": 23,
-            "ci_low": 0.18811054636982238,
-            "ci_high": 0.5511002309310836
+            "value": 0.3076923076923077,
+            "successes": 12,
+            "n": 39,
+            "ci_low": 0.1856575344598306,
+            "ci_high": 0.464215486155646
           },
           "single_panel": {
-            "value": 0.4375,
-            "successes": 7,
-            "n": 16,
-            "ci_low": 0.2309836333518552,
-            "ci_high": 0.6682180439322347
+            "value": 0.3469387755102041,
+            "successes": 17,
+            "n": 49,
+            "ci_low": 0.2292420960931444,
+            "ci_high": 0.4868906478056021
           }
         },
         "confusion": {
@@ -20393,13 +20457,13 @@
             "0.7": 1
           },
           "51.9": {
-            "51.8": 2
+            "51.8": 1
           },
           "96.7": {
             "96.8": 1
           },
           "3.0": {
-            "3.4": 1
+            "3.3": 1
           },
           "34.7": {
             "34.7": 2
@@ -20467,9 +20531,6 @@
           "55.1": {
             "54.9": 1
           },
-          "H-454": {
-            "P-136": 1
-          },
           "H-459": {
             "T-236": 1
           },
@@ -20484,6 +20545,153 @@
           },
           "70.9": {
             "70.7": 1
+          },
+          "1.7": {
+            "1.8": 1
+          },
+          "45.1": {
+            "44.7": 1
+          },
+          "57.8": {
+            "57.3": 1
+          },
+          "F-282": {
+            "P-457": 1
+          },
+          "P-457": {
+            "P-457": 1
+          },
+          "3.4": {
+            "3.8": 1
+          },
+          "64.8": {
+            "64.7": 1
+          },
+          "M-209": {
+            "P-115": 1
+          },
+          "C-117": {
+            "P-115": 1
+          },
+          "79.6": {
+            "79.3": 1
+          },
+          "V-452": {
+            "V-452": 1
+          },
+          "F-485": {
+            "V-452": 1
+          },
+          "56.0": {
+            "55.8": 1
+          },
+          "P-373": {
+            "P-373": 1
+          },
+          "V-409": {
+            "V-409": 2
+          },
+          "63.7": {
+            "63.7": 1
+          },
+          "54.8": {
+            "54.8": 1
+          },
+          "C-483": {
+            "B-135": 1
+          },
+          "44.0": {
+            "43.7": 1
+          },
+          "P-454": {
+            "P-454": 1
+          },
+          "54.2": {
+            "53.9": 1
+          },
+          "95.1": {
+            "94.7": 1
+          },
+          "B-488": {
+            "P-109": 1
+          },
+          "71.6": {
+            "71.1": 1
+          },
+          "V-143": {
+            "F-453": 1
+          },
+          "B-429": {
+            "F-453": 1
+          },
+          "73.3": {
+            "73.3": 1
+          },
+          "59.9": {
+            "60.3": 1
+          },
+          "83.5": {
+            "83.1": 1
+          },
+          "78.0": {
+            "77.6": 1
+          },
+          "54.0": {
+            "54.2": 1
+          },
+          "75.3": {
+            "74.9": 1
+          },
+          "89.6": {
+            "89.5": 1
+          },
+          "H-254": {
+            "P-451": 1
+          },
+          "55.6": {
+            "55.7": 1
+          },
+          "3.7": {
+            "3.7": 1
+          },
+          "99.3": {
+            "99.3": 1
+          },
+          "66.6": {
+            "66.9": 1
+          },
+          "P-452": {
+            "P-452": 1
+          },
+          "P-205": {
+            "P-205": 1
+          },
+          "T-195": {
+            "P-436": 2
+          },
+          "8.0": {
+            "8.3": 1
+          },
+          "Line B": {
+            "Line D": 1
+          },
+          "V-239": {
+            "F-191": 1
+          },
+          "M-394": {
+            "F-455": 1
+          },
+          "C-494": {
+            "F-455": 1
+          },
+          "T-367": {
+            "F-372": 1
+          },
+          "T-316": {
+            "P-457": 1
+          },
+          "P-215": {
+            "P-215": 1
           }
         }
       }
@@ -20493,52 +20701,109 @@
       "provider": "mirage",
       "modelId": "Cactus-Compute/mirage",
       "questionConditioned": false,
-      "notes": "Local 51M-parameter vision model. describe() takes no question; extract() fills a constrained enum form. Decision-form mode is the primary baseline; OCR mode is a separate perception-only experiment.",
+      "notes": "Text recognition only. It can succeed only when exactly one option appears in the image, which on a dashboard showing every identifier is rare. Never pooled with reasoning accuracy.",
       "skipped": false,
       "skipReason": null,
       "metrics": {
         "model": "mirage-ocr",
-        "total_tasks": 120,
-        "scorable": 6,
-        "correct": 3,
+        "input_mode": "ocr_only",
+        "experiment_kind": "ocr",
+        "total_tasks": 309,
+        "requested": 309,
+        "attempted": 309,
+        "recorded": 309,
+        "not_attempted": 0,
+        "successful_predictions": 25,
+        "incorrect": 16,
+        "scorable": 25,
+        "correct": 9,
         "accuracy": {
-          "value": 0.5,
-          "successes": 3,
-          "n": 6,
-          "ci_low": 0.18761280689940868,
-          "ci_high": 0.8123871931005913
+          "value": 0.36,
+          "successes": 9,
+          "n": 25,
+          "ci_low": 0.20247656431735636,
+          "ci_high": 0.5548184539895337
         },
-        "status_counts": {
-          "unparseable": 114,
-          "correct": 3,
-          "incorrect": 3
+        "coverage": {
+          "value": 0.08090614886731391,
+          "successes": 25,
+          "n": 309,
+          "ci_low": 0.05539947894540359,
+          "ci_high": 0.1167055096494636
+        },
+        "exact_match_rate": {
+          "value": 0.02912621359223301,
+          "successes": 9,
+          "n": 309,
+          "ci_low": 0.015397443751561452,
+          "ci_high": 0.054419358105992036
+        },
+        "parse_rate": {
+          "value": 1,
+          "successes": 309,
+          "n": 309,
+          "ci_low": 0.9877203031821855,
+          "ci_high": 1
+        },
+        "response_validity": {
+          "value": 1,
+          "successes": 309,
+          "n": 309,
+          "ci_low": 0.9877203031821855,
+          "ci_high": 1
+        },
+        "abstention_rate": {
+          "value": 0.919093851132686,
+          "successes": 284,
+          "n": 309,
+          "ci_low": 0.8832944903505364,
+          "ci_high": 0.9446005210545965
         },
         "invalid_output_rate": {
-          "value": 0.95,
-          "successes": 114,
-          "n": 120,
-          "ci_low": 0.8951958053541377,
-          "ci_high": 0.9768859506955258
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
         },
         "failure_rate": {
           "value": 0,
           "successes": 0,
-          "n": 120,
+          "n": 309,
           "ci_low": 0,
-          "ci_high": 0.031020271055929513
+          "ci_high": 0.01227969681781451
+        },
+        "timeout_rate": {
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
+        },
+        "provider_error_rate": {
+          "value": 0,
+          "successes": 0,
+          "n": 309,
+          "ci_low": 0,
+          "ci_high": 0.01227969681781451
         },
         "unsupported_rate": {
           "value": 0,
           "successes": 0,
-          "n": 120,
+          "n": 309,
           "ci_low": 0,
-          "ci_high": 0.031020271055929513
+          "ci_high": 0.01227969681781451
+        },
+        "status_counts": {
+          "abstained": 284,
+          "incorrect": 16,
+          "correct": 9
         },
         "latency": {
-          "n": 120,
-          "mean_ms": 8358.177639999787,
-          "median_ms": 8657.557950002229,
-          "p95_ms": 19592.810195003764
+          "n": 309,
+          "mean_ms": 7609.045040777233,
+          "median_ms": 6823.8318000221625,
+          "p95_ms": 11436.942640010966
         },
         "cost": {
           "n": 0,
@@ -20546,152 +20811,202 @@
           "mean_usd": null
         },
         "by_family": {
+          "anomaly_detection": {
+            "value": 0.5,
+            "successes": 1,
+            "n": 2,
+            "ci_low": 0.09452865480086614,
+            "ci_high": 0.9054713451991339
+          },
           "chart_trend": {
+            "value": 0.14285714285714285,
+            "successes": 1,
+            "n": 7,
+            "ci_low": 0.02567895594897479,
+            "ci_high": 0.51313450331903
+          },
+          "cross_panel": {
+            "value": 0.6666666666666666,
+            "successes": 4,
+            "n": 6,
+            "ci_low": 0.29998832134152864,
+            "ci_high": 0.9032306674407831
+          },
+          "ocr_identification": {
+            "value": 0.16666666666666666,
+            "successes": 1,
+            "n": 6,
+            "ci_low": 0.03005258587173032,
+            "ci_high": 0.563509436563646
+          },
+          "spatial_layout": {
             "value": 0,
             "successes": 0,
             "n": 2,
             "ci_low": 0,
             "ci_high": 0.6576280471103807
           },
-          "cross_panel": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
-          },
-          "ocr_identification": {
+          "threshold_reasoning": {
             "value": 1,
             "successes": 2,
             "n": 2,
             "ci_low": 0.34237195288961925,
-            "ci_high": 1
-          },
-          "spatial_layout": {
-            "value": 1,
-            "successes": 1,
-            "n": 1,
-            "ci_low": 0.20654329147389294,
             "ci_high": 1
           }
         },
         "by_difficulty": {
           "easy": {
-            "value": 1,
-            "successes": 2,
-            "n": 2,
-            "ci_low": 0.34237195288961925,
-            "ci_high": 1
+            "value": 0.16666666666666666,
+            "successes": 1,
+            "n": 6,
+            "ci_low": 0.03005258587173032,
+            "ci_high": 0.563509436563646
           },
           "hard": {
-            "value": 0.5,
-            "successes": 1,
-            "n": 2,
-            "ci_low": 0.09452865480086614,
-            "ci_high": 0.9054713451991339
+            "value": 0.5833333333333334,
+            "successes": 7,
+            "n": 12,
+            "ci_low": 0.3195073356553728,
+            "ci_high": 0.8067425380947535
           },
           "medium": {
-            "value": 0,
-            "successes": 0,
-            "n": 2,
-            "ci_low": 0,
-            "ci_high": 0.6576280471103807
+            "value": 0.14285714285714285,
+            "successes": 1,
+            "n": 7,
+            "ci_low": 0.02567895594897479,
+            "ci_high": 0.51313450331903
           }
         },
         "by_layout": {
           "alarm_focused": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
-          },
-          "grid": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
-          },
-          "multi_column": {
-            "value": 0.5,
-            "successes": 1,
-            "n": 2,
-            "ci_low": 0.09452865480086614,
-            "ci_high": 0.9054713451991339
-          },
-          "sidebar": {
-            "value": 1,
+            "value": 0.4,
             "successes": 2,
-            "n": 2,
-            "ci_low": 0.34237195288961925,
-            "ci_high": 1
-          }
-        },
-        "by_resolution": {
-          "1440x900": {
-            "value": 0,
-            "successes": 0,
-            "n": 2,
-            "ci_low": 0,
-            "ci_high": 0.6576280471103807
+            "n": 5,
+            "ci_low": 0.1176182311592533,
+            "ci_high": 0.769280067791163
           },
-          "1600x900": {
-            "value": 0.75,
-            "successes": 3,
-            "n": 4,
-            "ci_low": 0.3006360524426366,
-            "ci_high": 0.9544139373553637
-          }
-        },
-        "by_complexity": {
-          "dense": {
-            "value": 0.5,
-            "successes": 1,
-            "n": 2,
-            "ci_low": 0.09452865480086614,
-            "ci_high": 0.9054713451991339
-          },
-          "moderate": {
+          "chart_heavy": {
             "value": 0.3333333333333333,
-            "successes": 1,
-            "n": 3,
-            "ci_low": 0.0614903152761605,
-            "ci_high": 0.7923450448735121
+            "successes": 2,
+            "n": 6,
+            "ci_low": 0.09676933255921683,
+            "ci_high": 0.7000116786584712
           },
-          "simple": {
+          "equipment_centric": {
             "value": 1,
             "successes": 1,
             "n": 1,
             "ci_low": 0.20654329147389294,
             "ci_high": 1
+          },
+          "grid": {
+            "value": 0.6666666666666666,
+            "successes": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "multi_column": {
+            "value": 0.125,
+            "successes": 1,
+            "n": 8,
+            "ci_low": 0.02241690886329617,
+            "ci_high": 0.4708948057698615
+          },
+          "sidebar": {
+            "value": 0.5,
+            "successes": 1,
+            "n": 2,
+            "ci_low": 0.09452865480086614,
+            "ci_high": 0.9054713451991339
+          }
+        },
+        "by_resolution": {
+          "1280x720": {
+            "value": 0.6666666666666666,
+            "successes": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "1440x900": {
+            "value": 0.5454545454545454,
+            "successes": 6,
+            "n": 11,
+            "ci_low": 0.28008775568998817,
+            "ci_high": 0.7872904245601196
+          },
+          "1600x900": {
+            "value": 0.09090909090909091,
+            "successes": 1,
+            "n": 11,
+            "ci_low": 0.01623175226282597,
+            "ci_high": 0.3773646254862038
+          }
+        },
+        "by_complexity": {
+          "dense": {
+            "value": 0.5555555555555556,
+            "successes": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "moderate": {
+            "value": 0.14285714285714285,
+            "successes": 2,
+            "n": 14,
+            "ci_low": 0.040093073737921175,
+            "ci_high": 0.39941907763863693
+          },
+          "simple": {
+            "value": 1,
+            "successes": 2,
+            "n": 2,
+            "ci_low": 0.34237195288961925,
+            "ci_high": 1
           }
         },
         "by_cross_panel": {
           "cross_panel": {
-            "value": 0,
-            "successes": 0,
-            "n": 1,
-            "ci_low": 0,
-            "ci_high": 0.7934567085261071
+            "value": 0.6666666666666666,
+            "successes": 4,
+            "n": 6,
+            "ci_low": 0.29998832134152864,
+            "ci_high": 0.9032306674407831
           },
           "single_panel": {
-            "value": 0.6,
-            "successes": 3,
-            "n": 5,
-            "ci_low": 0.23071993220883708,
-            "ci_high": 0.8823817688407467
+            "value": 0.2631578947368421,
+            "successes": 5,
+            "n": 19,
+            "ci_low": 0.11806238339540162,
+            "ci_high": 0.48791968441070643
           }
         },
         "confusion": {
-          "F-179": {
+          "P-127": {
+            "F-453": 1
+          },
+          "0.7": {
+            "0.4": 1
+          },
+          "51.9": {
+            "51.9": 1
+          },
+          "47.8": {
+            "47.8": 1
+          },
+          "P-204": {
+            "H-431": 1
+          },
+          "V-133": {
+            "H-431": 1
+          },
+          "T-495": {
+            "H-431": 1
+          },
+          "C-101": {
             "F-179": 1
-          },
-          "P-445": {
-            "H-175": 1
-          },
-          "30.7": {
-            "30.7": 1
           },
           "M-184": {
             "T-161": 1
@@ -20699,57 +21014,63 @@
           "Line D": {
             "Line B": 1
           },
-          "70.9": {
-            "70.9": 1
+          "50.2": {
+            "50.2": 1
+          },
+          "B-255": {
+            "H-315": 1
+          },
+          "M-265": {
+            "H-315": 1
+          },
+          "79.6": {
+            "79.6": 1
+          },
+          "T-403": {
+            "T-403": 1
+          },
+          "V-409": {
+            "T-403": 1
+          },
+          "3.7": {
+            "3.6": 1
+          },
+          "66.6": {
+            "66.6": 1
+          },
+          "P-177": {
+            "P-177": 2
+          },
+          "8.0": {
+            "8.3": 1
+          },
+          "V-166": {
+            "F-118": 1
+          },
+          "F-496": {
+            "V-371": 1
+          },
+          "H-232": {
+            "V-371": 1
+          },
+          "F-248": {
+            "F-248": 1
           }
         }
       }
     }
   ],
   "validation": {
-    "tasks": 120,
-    "valid": 120,
-    "invalid": 0,
-    "issues": {},
-    "failures": []
+    "tasks": 309,
+    "valid": 309,
+    "invalid": 0
   },
-  "mutations": {
-    "total": 7,
-    "detected": 7,
-    "survived": 0,
-    "coverage": 1,
-    "survivors": []
-  },
-  "counterfactuals": [
-    {
-      "task_id": "OPS-0001-T01",
-      "template": "vibration_with_maintenance",
-      "original_answer": "H-451",
-      "counterfactual_answer": "",
-      "changed": false,
-      "mutation": "moved the maintenance note from H-451 to V-278; template no longer applicable (vibration_with_maintenance: only 1 maintained equipment item(s); the vibration comparison is trivial)"
-    },
-    {
-      "task_id": "OPS-0001-T02",
-      "template": "schematic_neighbour",
-      "original_answer": "P-127",
-      "counterfactual_answer": "H-451",
-      "changed": true,
-      "mutation": "reversed the process schematic order"
-    },
-    {
-      "task_id": "OPS-0001-T03",
-      "template": "largest_trend",
-      "original_answer": "F-453",
-      "counterfactual_answer": "B-425",
-      "changed": true,
-      "mutation": "swapped the highest vibration reading between H-451 and B-425"
-    }
-  ],
+  "mutations": null,
+  "counterfactuals": [],
   "generation": null,
   "research": {
     "dataset": {
-      "path": "datasets\\full",
+      "path": "C:\\Users\\gargp\\Downloads\\Innodata Hackathon\\OpsSight\\datasets\\full",
       "tasks": 309,
       "scenarios": 136,
       "families": {
@@ -27960,9 +28281,15 @@
         "model": "mirage",
         "metrics": {
           "model": "mirage",
-          "input_mode": null,
-          "experiment_kind": null,
+          "input_mode": "constrained_decision",
+          "experiment_kind": "option_discrimination",
           "total_tasks": 309,
+          "requested": 309,
+          "attempted": 309,
+          "recorded": 309,
+          "not_attempted": 0,
+          "successful_predictions": 88,
+          "incorrect": 59,
           "scorable": 88,
           "correct": 29,
           "accuracy": {
@@ -27987,25 +28314,32 @@
             "ci_high": 0.13153679685120345
           },
           "parse_rate": {
-            "value": 0.284789644012945,
-            "successes": 88,
+            "value": 1,
+            "successes": 309,
             "n": 309,
-            "ci_low": 0.23735074956859326,
-            "ci_high": 0.33751397430444674
+            "ci_low": 0.9877203031821855,
+            "ci_high": 1
+          },
+          "response_validity": {
+            "value": 1,
+            "successes": 309,
+            "n": 309,
+            "ci_low": 0.9877203031821855,
+            "ci_high": 1
           },
           "abstention_rate": {
-            "value": 0,
-            "successes": 0,
-            "n": 309,
-            "ci_low": 0,
-            "ci_high": 0.01227969681781451
-          },
-          "invalid_output_rate": {
             "value": 0.7152103559870551,
             "successes": 221,
             "n": 309,
             "ci_low": 0.6624860256955534,
             "ci_high": 0.7626492504314069
+          },
+          "invalid_output_rate": {
+            "value": 0,
+            "successes": 0,
+            "n": 309,
+            "ci_low": 0,
+            "ci_high": 0.01227969681781451
           },
           "failure_rate": {
             "value": 0,
@@ -28038,7 +28372,7 @@
           "status_counts": {
             "incorrect": 59,
             "correct": 29,
-            "unparseable": 221
+            "abstained": 221
           },
           "latency": {
             "n": 309,
@@ -28496,9 +28830,15 @@
         "model": "mirage-ocr",
         "metrics": {
           "model": "mirage-ocr",
-          "input_mode": null,
-          "experiment_kind": null,
+          "input_mode": "ocr_only",
+          "experiment_kind": "ocr",
           "total_tasks": 309,
+          "requested": 309,
+          "attempted": 309,
+          "recorded": 309,
+          "not_attempted": 0,
+          "successful_predictions": 25,
+          "incorrect": 16,
           "scorable": 25,
           "correct": 9,
           "accuracy": {
@@ -28523,25 +28863,32 @@
             "ci_high": 0.054419358105992036
           },
           "parse_rate": {
-            "value": 0.08090614886731391,
-            "successes": 25,
+            "value": 1,
+            "successes": 309,
             "n": 309,
-            "ci_low": 0.05539947894540359,
-            "ci_high": 0.1167055096494636
+            "ci_low": 0.9877203031821855,
+            "ci_high": 1
+          },
+          "response_validity": {
+            "value": 1,
+            "successes": 309,
+            "n": 309,
+            "ci_low": 0.9877203031821855,
+            "ci_high": 1
           },
           "abstention_rate": {
-            "value": 0,
-            "successes": 0,
-            "n": 309,
-            "ci_low": 0,
-            "ci_high": 0.01227969681781451
-          },
-          "invalid_output_rate": {
             "value": 0.919093851132686,
             "successes": 284,
             "n": 309,
             "ci_low": 0.8832944903505364,
             "ci_high": 0.9446005210545965
+          },
+          "invalid_output_rate": {
+            "value": 0,
+            "successes": 0,
+            "n": 309,
+            "ci_low": 0,
+            "ci_high": 0.01227969681781451
           },
           "failure_rate": {
             "value": 0,
@@ -28572,7 +28919,7 @@
             "ci_high": 0.01227969681781451
           },
           "status_counts": {
-            "unparseable": 284,
+            "abstained": 284,
             "incorrect": 16,
             "correct": 9
           },
@@ -28846,28 +29193,12 @@
         }
       }
     ],
-    "comparisons": [
-      {
-        "model_a": "mirage",
-        "model_b": "mirage-ocr",
-        "common_tasks": 9,
-        "a_correct": 4,
-        "b_correct": 4,
-        "both_correct": 0,
-        "both_wrong": 1,
-        "a_only": 4,
-        "b_only": 4,
-        "mcnemar_chi2": 0.125,
-        "mcnemar_p": 0.7237,
-        "difference": 0,
-        "ci_low": -0.5556,
-        "ci_high": 0.5556,
-        "comparable": false
-      }
-    ],
+    "comparisons": [],
     "comparable_groups": {
-      "unclassified": [
-        "mirage",
+      "option_discrimination": [
+        "mirage"
+      ],
+      "ocr": [
         "mirage-ocr"
       ]
     },
@@ -29135,9 +29466,9 @@
       "decisions": 0
     },
     "manifest": {
-      "run_id": "research-full",
-      "created_at": "2026-12-03T13:08:29.430127+00:00",
-      "git_commit": "72ec19c8359212abdf4aa7a162a7c9bb3d0e7b21",
+      "run_id": "run-20261203-161650-rescored-v2",
+      "created_at": "2026-12-04T04:56:09.879214+00:00",
+      "git_commit": "fb5181a42bfc70ef516824328ac533d747ca1c30",
       "python_version": "3.12.10",
       "platform": "Windows-11-10.0.26300-SP0",
       "dependencies": {
@@ -29150,8 +29481,8 @@
         "typer": "0.29.3",
         "rich": "15.0.0"
       },
-      "dataset_path": "datasets\\full",
-      "dataset_fingerprint": "793d19758adc9bc6c5ed83a61cbfefeb",
+      "dataset_path": "C:\\Users\\gargp\\Downloads\\Innodata Hackathon\\OpsSight\\datasets\\full",
+      "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
       "task_count": 309,
       "generator_version": "1.0.0",
       "renderer_version": "1.0.0",
@@ -29160,10 +29491,10 @@
       "models": [
         {
           "name": "mirage",
-          "provider": "unknown",
-          "model_id": null,
-          "input_mode": null,
-          "experiment_kind": null,
+          "provider": "mirage",
+          "model_id": "Cactus-Compute/mirage",
+          "input_mode": "constrained_decision",
+          "experiment_kind": "option_discrimination",
           "temperature": null,
           "max_tokens": null,
           "adapter_version": "1.0.0",
@@ -29171,10 +29502,10 @@
         },
         {
           "name": "mirage-ocr",
-          "provider": "unknown",
-          "model_id": null,
-          "input_mode": null,
-          "experiment_kind": null,
+          "provider": "mirage",
+          "model_id": "Cactus-Compute/mirage",
+          "input_mode": "ocr_only",
+          "experiment_kind": "ocr",
           "temperature": null,
           "max_tokens": null,
           "adapter_version": "1.0.0",
@@ -29182,8 +29513,869 @@
         }
       ],
       "configuration": {
-        "dataset": "datasets\\full"
+        "dataset": "C:\\Users\\gargp\\Downloads\\Innodata Hackathon\\OpsSight\\datasets\\full"
       }
     }
-  }
+  },
+  "benchmark": {
+    "benchmark_version": "opsight-final-001",
+    "generator_version": "1.0.0",
+    "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+    "fingerprint_algorithm": "sha256-task-content-v2-truncated-128",
+    "scenario_count": 136,
+    "task_count": 309,
+    "split_counts": {
+      "development": 202,
+      "validation": 23,
+      "test": 84
+    },
+    "split_distributions": {
+      "development": {
+        "family": {
+          "ocr_identification": 28,
+          "spatial_layout": 32,
+          "chart_trend": 34,
+          "cross_panel": 31,
+          "threshold_reasoning": 41,
+          "anomaly_detection": 36
+        },
+        "difficulty": {
+          "easy": 28,
+          "medium": 55,
+          "hard": 119
+        },
+        "layout": {
+          "chart_heavy": 43,
+          "multi_column": 48,
+          "sidebar": 34,
+          "grid": 32,
+          "alarm_focused": 27,
+          "equipment_centric": 18
+        },
+        "resolution": {
+          "1280x720": 57,
+          "1440x900": 74,
+          "1600x900": 71
+        },
+        "theme": {
+          "dark": 59,
+          "light": 56,
+          "compact": 41,
+          "high_contrast": 46
+        },
+        "scenario": {
+          "OPS-0004": 3,
+          "OPS-0005": 3,
+          "OPS-0006": 3,
+          "OPS-0010": 3,
+          "OPS-0011": 3,
+          "OPS-0012": 3,
+          "OPS-0013": 3,
+          "OPS-0015": 3,
+          "OPS-0017": 3,
+          "OPS-0018": 3,
+          "OPS-0020": 3,
+          "OPS-0022": 3,
+          "OPS-0024": 3,
+          "OPS-0025": 3,
+          "OPS-0026": 3,
+          "OPS-0027": 3,
+          "OPS-0030": 3,
+          "OPS-0031": 3,
+          "OPS-0032": 3,
+          "OPS-0033": 3,
+          "OPS-0034": 3,
+          "OPS-0036": 3,
+          "OPS-0038": 3,
+          "OPS-0040": 3,
+          "OPS-0041": 2,
+          "OPS-0043": 3,
+          "OPS-0044": 3,
+          "OPS-0047": 3,
+          "OPS-0050": 3,
+          "OPS-0051": 3,
+          "OPS-0053": 3,
+          "OPS-0055": 3,
+          "OPS-0056": 3,
+          "OPS-0057": 3,
+          "OPS-0058": 3,
+          "OPS-0061": 3,
+          "OPS-0062": 3,
+          "OPS-0063": 3,
+          "OPS-0065": 3,
+          "OPS-0066": 3,
+          "OPS-0068": 3,
+          "OPS-0070": 3,
+          "OPS-0071": 3,
+          "OPS-0073": 3,
+          "OPS-0074": 3,
+          "OPS-0075": 1,
+          "OPS-0076": 3,
+          "OPS-0079": 3,
+          "OPS-0081": 2,
+          "OPS-0084": 2,
+          "OPS-0085": 1,
+          "OPS-0087": 2,
+          "OPS-0089": 1,
+          "OPS-0091": 2,
+          "OPS-0092": 3,
+          "OPS-0093": 3,
+          "OPS-0098": 1,
+          "OPS-0099": 3,
+          "OPS-0102": 3,
+          "OPS-0104": 3,
+          "OPS-0105": 2,
+          "OPS-0106": 2,
+          "OPS-0110": 1,
+          "OPS-0113": 2,
+          "OPS-0114": 1,
+          "OPS-0118": 2,
+          "OPS-0120": 1,
+          "OPS-0121": 1,
+          "OPS-0128": 2,
+          "OPS-0132": 1,
+          "OPS-0133": 1,
+          "OPS-0137": 2,
+          "OPS-0138": 1,
+          "OPS-0139": 1,
+          "OPS-0140": 1,
+          "OPS-0141": 1,
+          "OPS-0144": 1,
+          "OPS-0146": 2,
+          "OPS-0147": 2,
+          "OPS-0148": 2,
+          "OPS-0152": 1,
+          "OPS-0154": 1,
+          "OPS-0157": 1,
+          "OPS-0161": 1,
+          "OPS-0164": 1,
+          "OPS-0167": 1
+        },
+        "template": {
+          "exact_reading": 11,
+          "schematic_neighbour": 10,
+          "largest_trend": 15,
+          "between_equipment": 5,
+          "highest_chart_current": 18,
+          "alarm_temperature": 24,
+          "exceeds_critical": 9,
+          "anomaly_equipment": 36,
+          "schematic_position": 17,
+          "highest_metric": 7,
+          "alarm_equipment": 10,
+          "alarm_line": 3,
+          "status_inconsistent": 16,
+          "warning_band": 16,
+          "vibration_with_maintenance": 4,
+          "decreasing_series": 1
+        }
+      },
+      "validation": {
+        "family": {
+          "ocr_identification": 6,
+          "spatial_layout": 4,
+          "cross_panel": 5,
+          "threshold_reasoning": 3,
+          "anomaly_detection": 3,
+          "chart_trend": 2
+        },
+        "difficulty": {
+          "easy": 6,
+          "medium": 5,
+          "hard": 12
+        },
+        "layout": {
+          "sidebar": 9,
+          "grid": 3,
+          "equipment_centric": 5,
+          "chart_heavy": 3,
+          "alarm_focused": 3
+        },
+        "resolution": {
+          "1440x900": 11,
+          "1600x900": 8,
+          "1280x720": 4
+        },
+        "theme": {
+          "high_contrast": 10,
+          "dark": 7,
+          "light": 5,
+          "compact": 1
+        },
+        "scenario": {
+          "OPS-0016": 3,
+          "OPS-0023": 3,
+          "OPS-0029": 3,
+          "OPS-0035": 3,
+          "OPS-0060": 3,
+          "OPS-0072": 2,
+          "OPS-0086": 2,
+          "OPS-0126": 1,
+          "OPS-0131": 2,
+          "OPS-0169": 1
+        },
+        "template": {
+          "exact_reading": 1,
+          "schematic_position": 3,
+          "alarm_temperature": 5,
+          "highest_metric": 2,
+          "status_inconsistent": 3,
+          "alarm_equipment": 3,
+          "schematic_neighbour": 1,
+          "anomaly_equipment": 3,
+          "largest_trend": 1,
+          "highest_chart_current": 1
+        }
+      },
+      "test": {
+        "family": {
+          "cross_panel": 15,
+          "spatial_layout": 14,
+          "chart_trend": 14,
+          "ocr_identification": 17,
+          "anomaly_detection": 12,
+          "threshold_reasoning": 12
+        },
+        "difficulty": {
+          "hard": 45,
+          "medium": 22,
+          "easy": 17
+        },
+        "layout": {
+          "multi_column": 20,
+          "sidebar": 25,
+          "chart_heavy": 11,
+          "grid": 9,
+          "alarm_focused": 11,
+          "equipment_centric": 8
+        },
+        "resolution": {
+          "1600x900": 25,
+          "1280x720": 32,
+          "1440x900": 27
+        },
+        "theme": {
+          "compact": 15,
+          "dark": 27,
+          "high_contrast": 22,
+          "light": 20
+        },
+        "scenario": {
+          "OPS-0001": 3,
+          "OPS-0002": 3,
+          "OPS-0003": 3,
+          "OPS-0007": 3,
+          "OPS-0008": 3,
+          "OPS-0009": 3,
+          "OPS-0019": 3,
+          "OPS-0021": 3,
+          "OPS-0028": 3,
+          "OPS-0039": 3,
+          "OPS-0045": 3,
+          "OPS-0046": 3,
+          "OPS-0048": 3,
+          "OPS-0049": 3,
+          "OPS-0052": 3,
+          "OPS-0054": 2,
+          "OPS-0059": 3,
+          "OPS-0064": 3,
+          "OPS-0069": 3,
+          "OPS-0077": 3,
+          "OPS-0078": 1,
+          "OPS-0080": 1,
+          "OPS-0095": 1,
+          "OPS-0097": 3,
+          "OPS-0107": 1,
+          "OPS-0109": 1,
+          "OPS-0112": 2,
+          "OPS-0115": 1,
+          "OPS-0130": 1,
+          "OPS-0135": 1,
+          "OPS-0142": 1,
+          "OPS-0150": 1,
+          "OPS-0156": 2,
+          "OPS-0158": 1,
+          "OPS-0170": 2,
+          "OPS-0172": 1,
+          "OPS-0176": 1,
+          "OPS-0177": 1,
+          "OPS-0180": 1,
+          "OPS-0185": 1
+        },
+        "template": {
+          "vibration_with_maintenance": 4,
+          "schematic_neighbour": 3,
+          "largest_trend": 6,
+          "exact_reading": 6,
+          "decreasing_series": 3,
+          "alarm_temperature": 10,
+          "schematic_position": 8,
+          "highest_metric": 4,
+          "anomaly_equipment": 12,
+          "alarm_equipment": 7,
+          "highest_chart_current": 5,
+          "alarm_line": 1,
+          "between_equipment": 3,
+          "status_inconsistent": 7,
+          "warning_band": 2,
+          "exceeds_critical": 3
+        }
+      }
+    },
+    "created_at": "2026-12-04T04:54:54.577672+00:00",
+    "historical_test_disclosure": "Previously published with references; cannot be claimed undisclosed."
+  },
+  "activeRunId": "run-20261203-161650-rescored-v2",
+  "history": [
+    {
+      "label": "Legacy baseline - original 120-task evaluation",
+      "run_id": "run-20261202-114957",
+      "task_count": 120,
+      "models": [
+        {
+          "name": "mirage",
+          "metrics": {
+            "model": "mirage",
+            "total_tasks": 120,
+            "scorable": 39,
+            "correct": 15,
+            "accuracy": {
+              "value": 0.38461538461538464,
+              "successes": 15,
+              "n": 39,
+              "ci_low": 0.24891162547007065,
+              "ci_high": 0.5410121868992154
+            },
+            "status_counts": {
+              "incorrect": 24,
+              "correct": 15,
+              "unparseable": 81
+            },
+            "invalid_output_rate": {
+              "value": 0.675,
+              "successes": 81,
+              "n": 120,
+              "ci_low": 0.5869001692187791,
+              "ci_high": 0.7522427359116458
+            },
+            "failure_rate": {
+              "value": 0,
+              "successes": 0,
+              "n": 120,
+              "ci_low": 0,
+              "ci_high": 0.031020271055929513
+            },
+            "unsupported_rate": {
+              "value": 0,
+              "successes": 0,
+              "n": 120,
+              "ci_low": 0,
+              "ci_high": 0.031020271055929513
+            },
+            "latency": {
+              "n": 120,
+              "mean_ms": 1567.179237499901,
+              "median_ms": 835.5511999980081,
+              "p95_ms": 6671.839894999357
+            },
+            "cost": {
+              "n": 0,
+              "total_usd": null,
+              "mean_usd": null
+            },
+            "by_family": {
+              "chart_trend": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              },
+              "cross_panel": {
+                "value": 0.34782608695652173,
+                "successes": 8,
+                "n": 23,
+                "ci_low": 0.18811054636982238,
+                "ci_high": 0.5511002309310836
+              },
+              "ocr_identification": {
+                "value": 0.45454545454545453,
+                "successes": 5,
+                "n": 11,
+                "ci_low": 0.21270957543988045,
+                "ci_high": 0.7199122443100118
+              },
+              "spatial_layout": {
+                "value": 0.6666666666666666,
+                "successes": 2,
+                "n": 3,
+                "ci_low": 0.2076549551264879,
+                "ci_high": 0.9385096847238394
+              },
+              "threshold_reasoning": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              }
+            },
+            "by_difficulty": {
+              "easy": {
+                "value": 0.45454545454545453,
+                "successes": 5,
+                "n": 11,
+                "ci_low": 0.21270957543988045,
+                "ci_high": 0.7199122443100118
+              },
+              "hard": {
+                "value": 0.34615384615384615,
+                "successes": 9,
+                "n": 26,
+                "ci_low": 0.19412014972852126,
+                "ci_high": 0.5377977099036699
+              },
+              "medium": {
+                "value": 0.5,
+                "successes": 1,
+                "n": 2,
+                "ci_low": 0.09452865480086614,
+                "ci_high": 0.9054713451991339
+              }
+            },
+            "by_layout": {
+              "alarm_focused": {
+                "value": 0.5,
+                "successes": 2,
+                "n": 4,
+                "ci_low": 0.15003570882017148,
+                "ci_high": 0.8499642911798285
+              },
+              "chart_heavy": {
+                "value": 0.75,
+                "successes": 3,
+                "n": 4,
+                "ci_low": 0.3006360524426366,
+                "ci_high": 0.9544139373553637
+              },
+              "equipment_centric": {
+                "value": 0.3333333333333333,
+                "successes": 1,
+                "n": 3,
+                "ci_low": 0.0614903152761605,
+                "ci_high": 0.7923450448735121
+              },
+              "grid": {
+                "value": 0.25,
+                "successes": 1,
+                "n": 4,
+                "ci_low": 0.045586062644636216,
+                "ci_high": 0.6993639475573634
+              },
+              "multi_column": {
+                "value": 0.25,
+                "successes": 3,
+                "n": 12,
+                "ci_low": 0.08894003962896138,
+                "ci_high": 0.53231033912066
+              },
+              "sidebar": {
+                "value": 0.4166666666666667,
+                "successes": 5,
+                "n": 12,
+                "ci_low": 0.19325746190524656,
+                "ci_high": 0.6804926643446272
+              }
+            },
+            "by_resolution": {
+              "1280x720": {
+                "value": 0.4,
+                "successes": 4,
+                "n": 10,
+                "ci_low": 0.16817758120350967,
+                "ci_high": 0.6873304525498135
+              },
+              "1440x900": {
+                "value": 0.5,
+                "successes": 8,
+                "n": 16,
+                "ci_low": 0.2799923761135083,
+                "ci_high": 0.7200076238864916
+              },
+              "1600x900": {
+                "value": 0.23076923076923078,
+                "successes": 3,
+                "n": 13,
+                "ci_low": 0.08179379092465713,
+                "ci_high": 0.5025687399512693
+              }
+            },
+            "by_complexity": {
+              "dense": {
+                "value": 0.3076923076923077,
+                "successes": 4,
+                "n": 13,
+                "ci_low": 0.12680497161618087,
+                "ci_high": 0.5763111218666236
+              },
+              "moderate": {
+                "value": 0.4444444444444444,
+                "successes": 8,
+                "n": 18,
+                "ci_low": 0.24559231101389126,
+                "ci_high": 0.6628393057174837
+              },
+              "simple": {
+                "value": 0.375,
+                "successes": 3,
+                "n": 8,
+                "ci_low": 0.13684175946152105,
+                "ci_high": 0.6942621454161981
+              }
+            },
+            "by_cross_panel": {
+              "cross_panel": {
+                "value": 0.34782608695652173,
+                "successes": 8,
+                "n": 23,
+                "ci_low": 0.18811054636982238,
+                "ci_high": 0.5511002309310836
+              },
+              "single_panel": {
+                "value": 0.4375,
+                "successes": 7,
+                "n": 16,
+                "ci_low": 0.2309836333518552,
+                "ci_high": 0.6682180439322347
+              }
+            },
+            "confusion": {
+              "H-451": {
+                "P-127": 1
+              },
+              "P-127": {
+                "P-127": 1
+              },
+              "F-453": {
+                "P-127": 1
+              },
+              "1.9": {
+                "2.3": 1
+              },
+              "61.2": {
+                "60.7": 1
+              },
+              "0.7": {
+                "0.7": 1
+              },
+              "51.9": {
+                "51.8": 2
+              },
+              "96.7": {
+                "96.8": 1
+              },
+              "3.0": {
+                "3.4": 1
+              },
+              "34.7": {
+                "34.7": 2
+              },
+              "F-484": {
+                "V-123": 1
+              },
+              "47.8": {
+                "47.9": 1
+              },
+              "51.4": {
+                "51.7": 1
+              },
+              "V-430": {
+                "V-430": 1
+              },
+              "36.1": {
+                "36.1": 1
+              },
+              "2.6": {
+                "2.6": 1
+              },
+              "40.9": {
+                "40.9": 1
+              },
+              "48.8": {
+                "48.3": 1
+              },
+              "102.5": {
+                "102.3": 1
+              },
+              "47.2": {
+                "47.1": 1
+              },
+              "30.7": {
+                "30.7": 1
+              },
+              "88.7": {
+                "88.7": 1
+              },
+              "59.7": {
+                "59.7": 1
+              },
+              "91.8": {
+                "91.8": 1
+              },
+              "34.3": {
+                "34.7": 1
+              },
+              "68.2": {
+                "67.9": 1
+              },
+              "35.2": {
+                "35.1": 1
+              },
+              "86.3": {
+                "86.3": 1
+              },
+              "7.3": {
+                "7.3": 1
+              },
+              "73.1": {
+                "73.3": 1
+              },
+              "55.1": {
+                "54.9": 1
+              },
+              "H-454": {
+                "P-136": 1
+              },
+              "H-459": {
+                "T-236": 1
+              },
+              "P-105": {
+                "P-105": 1
+              },
+              "58.3": {
+                "57.9": 1
+              },
+              "V-403": {
+                "P-105": 1
+              },
+              "70.9": {
+                "70.7": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "mirage-ocr",
+          "metrics": {
+            "model": "mirage-ocr",
+            "total_tasks": 120,
+            "scorable": 6,
+            "correct": 3,
+            "accuracy": {
+              "value": 0.5,
+              "successes": 3,
+              "n": 6,
+              "ci_low": 0.18761280689940868,
+              "ci_high": 0.8123871931005913
+            },
+            "status_counts": {
+              "unparseable": 114,
+              "correct": 3,
+              "incorrect": 3
+            },
+            "invalid_output_rate": {
+              "value": 0.95,
+              "successes": 114,
+              "n": 120,
+              "ci_low": 0.8951958053541377,
+              "ci_high": 0.9768859506955258
+            },
+            "failure_rate": {
+              "value": 0,
+              "successes": 0,
+              "n": 120,
+              "ci_low": 0,
+              "ci_high": 0.031020271055929513
+            },
+            "unsupported_rate": {
+              "value": 0,
+              "successes": 0,
+              "n": 120,
+              "ci_low": 0,
+              "ci_high": 0.031020271055929513
+            },
+            "latency": {
+              "n": 120,
+              "mean_ms": 8358.177639999787,
+              "median_ms": 8657.557950002229,
+              "p95_ms": 19592.810195003764
+            },
+            "cost": {
+              "n": 0,
+              "total_usd": null,
+              "mean_usd": null
+            },
+            "by_family": {
+              "chart_trend": {
+                "value": 0,
+                "successes": 0,
+                "n": 2,
+                "ci_low": 0,
+                "ci_high": 0.6576280471103807
+              },
+              "cross_panel": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              },
+              "ocr_identification": {
+                "value": 1,
+                "successes": 2,
+                "n": 2,
+                "ci_low": 0.34237195288961925,
+                "ci_high": 1
+              },
+              "spatial_layout": {
+                "value": 1,
+                "successes": 1,
+                "n": 1,
+                "ci_low": 0.20654329147389294,
+                "ci_high": 1
+              }
+            },
+            "by_difficulty": {
+              "easy": {
+                "value": 1,
+                "successes": 2,
+                "n": 2,
+                "ci_low": 0.34237195288961925,
+                "ci_high": 1
+              },
+              "hard": {
+                "value": 0.5,
+                "successes": 1,
+                "n": 2,
+                "ci_low": 0.09452865480086614,
+                "ci_high": 0.9054713451991339
+              },
+              "medium": {
+                "value": 0,
+                "successes": 0,
+                "n": 2,
+                "ci_low": 0,
+                "ci_high": 0.6576280471103807
+              }
+            },
+            "by_layout": {
+              "alarm_focused": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              },
+              "grid": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              },
+              "multi_column": {
+                "value": 0.5,
+                "successes": 1,
+                "n": 2,
+                "ci_low": 0.09452865480086614,
+                "ci_high": 0.9054713451991339
+              },
+              "sidebar": {
+                "value": 1,
+                "successes": 2,
+                "n": 2,
+                "ci_low": 0.34237195288961925,
+                "ci_high": 1
+              }
+            },
+            "by_resolution": {
+              "1440x900": {
+                "value": 0,
+                "successes": 0,
+                "n": 2,
+                "ci_low": 0,
+                "ci_high": 0.6576280471103807
+              },
+              "1600x900": {
+                "value": 0.75,
+                "successes": 3,
+                "n": 4,
+                "ci_low": 0.3006360524426366,
+                "ci_high": 0.9544139373553637
+              }
+            },
+            "by_complexity": {
+              "dense": {
+                "value": 0.5,
+                "successes": 1,
+                "n": 2,
+                "ci_low": 0.09452865480086614,
+                "ci_high": 0.9054713451991339
+              },
+              "moderate": {
+                "value": 0.3333333333333333,
+                "successes": 1,
+                "n": 3,
+                "ci_low": 0.0614903152761605,
+                "ci_high": 0.7923450448735121
+              },
+              "simple": {
+                "value": 1,
+                "successes": 1,
+                "n": 1,
+                "ci_low": 0.20654329147389294,
+                "ci_high": 1
+              }
+            },
+            "by_cross_panel": {
+              "cross_panel": {
+                "value": 0,
+                "successes": 0,
+                "n": 1,
+                "ci_low": 0,
+                "ci_high": 0.7934567085261071
+              },
+              "single_panel": {
+                "value": 0.6,
+                "successes": 3,
+                "n": 5,
+                "ci_low": 0.23071993220883708,
+                "ci_high": 0.8823817688407467
+              }
+            },
+            "confusion": {
+              "F-179": {
+                "F-179": 1
+              },
+              "P-445": {
+                "H-175": 1
+              },
+              "30.7": {
+                "30.7": 1
+              },
+              "M-184": {
+                "T-161": 1
+              },
+              "Line D": {
+                "Line B": 1
+              },
+              "70.9": {
+                "70.9": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

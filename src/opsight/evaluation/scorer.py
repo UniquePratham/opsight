@@ -19,6 +19,7 @@ def _normalize(text: str) -> str:
 def score_prediction(package: TaskPackage, prediction: Prediction) -> Prediction:
     """Return a copy of the prediction with its final status resolved."""
     if prediction.status in (
+        PredictionStatus.ABSTAINED,
         PredictionStatus.TIMEOUT,
         PredictionStatus.UNSUPPORTED,
         PredictionStatus.PROVIDER_ERROR,

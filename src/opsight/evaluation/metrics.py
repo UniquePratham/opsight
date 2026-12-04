@@ -62,6 +62,8 @@ def rate(successes: int, n: int) -> Rate:
 class ModelMetrics:
     model: str
     total_tasks: int = 0
+    attempted: int = 0
+    recorded: int = 0
     scorable: int = 0
     correct: int = 0
     status_counts: dict[str, int] = field(default_factory=dict)
@@ -107,8 +109,8 @@ class ModelMetrics:
 
     @property
     def parse_rate(self) -> Rate:
-        """Share of attempts that produced any parseable answer (correct or incorrect)."""
-        return rate(self.scorable, self.total_tasks)
+        """Valid decisions, including explicit abstention, per attempted prediction."""
+        return rate(self.scorable + self.status_counts.get("abstained", 0), self.attempted)
 
     @property
     def abstention_rate(self) -> Rate:
@@ -162,12 +164,19 @@ class ModelMetrics:
             "input_mode": self.input_mode,
             "experiment_kind": self.experiment_kind,
             "total_tasks": self.total_tasks,
+            "requested": self.total_tasks,
+            "attempted": self.attempted,
+            "recorded": self.recorded,
+            "not_attempted": self.total_tasks - self.attempted,
+            "successful_predictions": self.scorable,
+            "incorrect": self.scorable - self.correct,
             "scorable": self.scorable,
             "correct": self.correct,
             "accuracy": self.accuracy.as_dict(),
             "coverage": self.coverage.as_dict(),
             "exact_match_rate": self.exact_match_rate.as_dict(),
             "parse_rate": self.parse_rate.as_dict(),
+            "response_validity": self.parse_rate.as_dict(),
             "abstention_rate": self.abstention_rate.as_dict(),
             "invalid_output_rate": self.invalid_output_rate.as_dict(),
             "failure_rate": self.failure_rate.as_dict(),
@@ -197,17 +206,36 @@ def compute_metrics(
 ) -> ModelMetrics:
     """Aggregate predictions into metrics, keyed by the task they belong to."""
     by_task = {package.task.task_id: package for package in packages}
+    if len(by_task) != len(packages):
+        raise ValueError("duplicate requested task IDs")
+    seen: set[str] = set()
+    for prediction in predictions:
+        if prediction.task_id not in by_task:
+            raise ValueError(f"unknown prediction task {prediction.task_id}")
+        if prediction.task_id in seen:
+            raise ValueError(f"duplicate prediction task {prediction.task_id}")
+        if prediction.model != model:
+            raise ValueError(f"prediction model {prediction.model!r} differs from {model!r}")
+        seen.add(prediction.task_id)
+    modes = {p.input_mode.value for p in predictions if p.input_mode is not None}
+    if len(modes) > 1 or (modes and input_mode is not None and input_mode not in modes):
+        raise ValueError("mixed prediction input modes")
+    input_mode = input_mode or next(iter(modes), None)
+    kinds = {p.metadata["experiment_kind"] for p in predictions if p.metadata.get("experiment_kind")}
+    if len(kinds) > 1 or (kinds and experiment_kind is not None and experiment_kind not in kinds):
+        raise ValueError("mixed experiment kinds")
+    experiment_kind = experiment_kind or next(iter(kinds), None)
     metrics = ModelMetrics(
         model=model,
-        total_tasks=len(predictions),
+        total_tasks=len(packages),
+        recorded=len(predictions),
+        attempted=sum(p.status not in (PredictionStatus.UNSUPPORTED, PredictionStatus.SKIPPED) for p in predictions),
         input_mode=input_mode,
         experiment_kind=experiment_kind,
     )
 
     for prediction in predictions:
-        package = by_task.get(prediction.task_id)
-        if package is None:
-            continue
+        package = by_task[prediction.task_id]
         status = prediction.status.value
         metrics.status_counts[status] = metrics.status_counts.get(status, 0) + 1
 
