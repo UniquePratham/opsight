@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0172-T01",
+  "image": "/tasks/OPS-0172-T01.png",
+  "question": "Using the displayed alarm thresholds, which equipment is at or above the critical vibration threshold?",
+  "options": [
+    "V-202",
+    "C-418",
+    "B-186",
+    "M-413"
+  ],
+  "family": "threshold_reasoning",
+  "split": "test"
+}

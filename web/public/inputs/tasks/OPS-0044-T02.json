@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0044-T02",
+  "image": "/tasks/OPS-0044-T02.png",
+  "question": "In the process schematic, which equipment appears between B-446 and T-479?",
+  "options": [
+    "T-479",
+    "F-484",
+    "V-312",
+    "B-446"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validatePublicData } from "./validate-public.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
@@ -36,6 +37,7 @@ function preparedDataExists() {
 
 if (!existsSync(datasetDir) || !existsSync(reportDir)) {
   if (preparedDataExists()) {
+    validatePublicData(readJson(join(outDir, "dataset.json")));
     console.log(
       "prepare-data: source dataset not present; using the committed prepared data. " +
         "Run `opssight generate` and `opssight report` to refresh it.",
@@ -171,6 +173,7 @@ for (const model of models) {
 }
 const researchTasksPath = join(researchDir, "tasks.json");
 const researchTasks = existsSync(researchTasksPath) ? readJson(researchTasksPath) : null;
+if (!researchTasks || researchTasks.length !== tasks.length) throw new Error("Complete task split metadata is required");
 
 // Merge the research metadata onto each task, so the browser can filter by
 // split, validation status and measured difficulty.
@@ -185,12 +188,44 @@ if (researchTasks) {
   }
 }
 
+const protectedIds = new Set(tasks.filter((task) => task.split === "test").map((task) => task.taskId));
+const protectedScenarios = new Set(tasks.filter((task) => task.split === "test").map((task) => task.scenarioId));
+for (const task of tasks) {
+  task.access = protectedIds.has(task.taskId) ? "protected_test" : "public_demo";
+  if (protectedIds.has(task.taskId)) {
+    for (const key of ["answer", "trace", "evidence", "seed", "difficultyScore"]) delete task[key];
+  }
+}
+for (const scenario of scenarios) {
+  scenario.protected = protectedScenarios.has(scenario.scenarioId);
+  if (scenario.protected) {
+    for (const key of ["equipmentCount", "alarmCount", "anomalyCount", "timestamp"]) delete scenario[key];
+  }
+}
+// Confusion matrices and difficulty margins can encode private references even
+// when task records are safe. Public reports use aggregate rates only.
+for (const model of models) delete model.metrics.confusion;
+for (const model of research.models) delete model.metrics.confusion;
+for (const taskId of protectedIds) delete research.difficulty[taskId];
+if (research.counterfactuals?.cases) {
+  research.counterfactuals.cases = research.counterfactuals.cases.filter((entry) => !protectedIds.has(entry.task_id));
+}
+const publicCounterfactuals = counterfactuals.filter((entry) => !protectedIds.has(entry.task_id));
+
 // ---------------------------------------------------------------------------
 // Copy images
 // ---------------------------------------------------------------------------
 ensure(join(publicDir, "tasks"));
 ensure(join(publicDir, "scenarios"));
 ensure(join(publicDir, "charts"));
+ensure(join(publicDir, "inputs", "tasks"));
+
+for (const task of tasks) {
+  writeFileSync(join(publicDir, "inputs", "tasks", `${task.taskId}.json`), JSON.stringify({
+    task_id: task.taskId, image: `/tasks/${task.taskId}.png`, question: task.question,
+    options: task.options, family: task.family, split: task.split,
+  }, null, 2));
+}
 
 for (const task of tasks) {
   const source = join(scenariosDir, task.scenarioId, "image.png");
@@ -227,27 +262,22 @@ const summary = {
   generatedAt: new Date().toISOString(),
 };
 
-writeFileSync(
-  join(outDir, "dataset.json"),
-  JSON.stringify(
-    {
+const publicData = {
       summary,
       tasks,
       scenarios,
       models,
       validation,
       mutations,
-      counterfactuals,
+      counterfactuals: publicCounterfactuals,
       generation,
       research,
       benchmark: readJson(join(reportDir, "benchmark_manifest.json")),
       activeRunId: report.run_id,
       history: readJson(join(reportDir, "history.json")),
-    },
-    null,
-    2,
-  ),
-);
+};
+validatePublicData(publicData);
+writeFileSync(join(outDir, "dataset.json"), JSON.stringify(publicData, null, 2));
 
 console.log(
   `prepare-data: ${tasks.length} tasks, ${scenarios.length} scenarios, ${models.length} models, ` +

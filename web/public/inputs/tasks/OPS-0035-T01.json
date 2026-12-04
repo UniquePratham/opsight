@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0035-T01",
+  "image": "/tasks/OPS-0035-T01.png",
+  "question": "In the process schematic, which equipment appears immediately before M-122?",
+  "options": [
+    "P-268",
+    "H-233",
+    "F-156",
+    "V-343"
+  ],
+  "family": "spatial_layout",
+  "split": "validation"
+}

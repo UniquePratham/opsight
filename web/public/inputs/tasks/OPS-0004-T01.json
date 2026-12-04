@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0004-T01",
+  "image": "/tasks/OPS-0004-T01.png",
+  "question": "What is the exact displayed vibration for T-476? Answer in mm/s.",
+  "options": [
+    "0.6",
+    "0.8",
+    "0.4",
+    "0.7"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

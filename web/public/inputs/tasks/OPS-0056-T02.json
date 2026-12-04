@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0056-T02",
+  "image": "/tasks/OPS-0056-T02.png",
+  "question": "Which equipment appears in the maintenance queue and also has the highest vibration reading?",
+  "options": [
+    "V-318",
+    "T-282",
+    "H-370",
+    "F-306"
+  ],
+  "family": "cross_panel",
+  "split": "development"
+}

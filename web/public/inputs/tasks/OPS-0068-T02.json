@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0068-T02",
+  "image": "/tasks/OPS-0068-T02.png",
+  "question": "Which equipment occupies position 2 in the process schematic, counting from the left?",
+  "options": [
+    "F-453",
+    "B-429",
+    "M-448",
+    "T-113"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

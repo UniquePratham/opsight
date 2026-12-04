@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0073-T02",
+  "image": "/tasks/OPS-0073-T02.png",
+  "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in °C?",
+  "options": [
+    "54.3",
+    "54.1",
+    "54.0",
+    "54.2"
+  ],
+  "family": "cross_panel",
+  "split": "development"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0040-T02",
+  "image": "/tasks/OPS-0040-T02.png",
+  "question": "What is the exact displayed temperature for M-173? Answer in °C.",
+  "options": [
+    "70.7",
+    "71.0",
+    "71.2",
+    "70.9"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

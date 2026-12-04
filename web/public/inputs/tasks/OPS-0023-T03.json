@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0023-T03",
+  "image": "/tasks/OPS-0023-T03.png",
+  "question": "Which equipment identifier shows the highest vibration reading?",
+  "options": [
+    "F-103",
+    "V-148",
+    "P-324",
+    "M-488"
+  ],
+  "family": "ocr_identification",
+  "split": "validation"
+}

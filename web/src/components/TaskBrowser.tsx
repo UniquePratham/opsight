@@ -52,7 +52,7 @@ export function TaskBrowser() {
         task.taskId.toLowerCase().includes(needle) ||
         task.scenarioId.toLowerCase().includes(needle) ||
         task.template.toLowerCase().includes(needle) ||
-        task.answer.toLowerCase().includes(needle)
+        (task.answer?.toLowerCase().includes(needle) ?? false)
       );
     });
 
@@ -321,6 +321,7 @@ function TaskRow({ task }: { task: Task }) {
           <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
           {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
           {task.split ? <Badge tone="neutral">{task.split}</Badge> : null}
+          {task.access === "protected_test" ? <Badge tone="warning">reference withheld</Badge> : null}
           {task.valid === false ? <Badge tone="critical">rejected</Badge> : null}
         </span>
         <span className="taskrow__question">{task.question}</span>

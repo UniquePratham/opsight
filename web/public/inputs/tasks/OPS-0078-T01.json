@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0078-T01",
+  "image": "/tasks/OPS-0078-T01.png",
+  "question": "What is the exact displayed temperature for V-223? Answer in °C.",
+  "options": [
+    "66.6",
+    "66.1",
+    "66.9",
+    "66.4"
+  ],
+  "family": "ocr_identification",
+  "split": "test"
+}

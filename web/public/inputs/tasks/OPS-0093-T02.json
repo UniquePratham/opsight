@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0093-T02",
+  "image": "/tasks/OPS-0093-T02.png",
+  "question": "What is the exact displayed pressure for H-276? Answer in bar.",
+  "options": [
+    "8.4",
+    "8.3",
+    "8.0",
+    "7.9"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

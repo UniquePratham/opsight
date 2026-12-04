@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0049-T03",
+  "image": "/tasks/OPS-0049-T03.png",
+  "question": "What is the exact displayed vibration for M-213? Answer in mm/s.",
+  "options": [
+    "3.0",
+    "3.2",
+    "3.4",
+    "3.8"
+  ],
+  "family": "ocr_identification",
+  "split": "test"
+}

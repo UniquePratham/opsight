@@ -24,6 +24,8 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
   const { taskId } = await params;
   const task = dataset.tasks.find((item) => item.taskId === taskId);
   if (!task) notFound();
+  const evidence = task.evidence ?? [];
+  const protectedTest = task.access === "protected_test";
 
   const index = dataset.tasks.findIndex((item) => item.taskId === task.taskId);
   const previous = index > 0 ? dataset.tasks[index - 1] : null;
@@ -64,7 +66,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 <span aria-hidden="true">&middot;</span>
                 <span>{task.resolution}</span>
                 <span style={{ marginLeft: "auto" }} className="faint">
-                  {task.evidence.length} evidence regions
+                  {protectedTest ? "test input only" : `${evidence.length} evidence regions`}
                 </span>
               </div>
               <img
@@ -74,7 +76,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 height={900}
                 fetchPriority="high"
               />
-              {task.evidence.map((region) => (
+              {evidence.map((region) => (
                 <span
                   key={region.elementId}
                   className="viewer__box"
@@ -89,13 +91,14 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
               ))}
             </div>
             <figcaption className="chart__caption">
-              Evidence regions are outlined. Each box is a painted element the answer depends on,
-              measured from the live DOM during rendering.
+              {protectedTest
+                ? "Test reference, oracle trace and evidence mappings are withheld from this public export. This historical split was previously disclosed; withholding now does not establish an unseen test set."
+                : "Evidence regions are outlined. Each box is a painted element the answer depends on, measured from the live DOM during rendering."}
             </figcaption>
           </figure>
 
-          <div style={{ marginTop: "var(--space-6)" }}>
-            <Panel title="Evidence regions" aside={`${task.evidence.length}`} flush>
+          {!protectedTest ? <div style={{ marginTop: "var(--space-6)" }}>
+            <Panel title="Evidence regions" aside={`${evidence.length}`} flush>
               <div className="table-wrap table-wrap--flush">
                 <table>
                   <thead>
@@ -108,7 +111,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                     </tr>
                   </thead>
                   <tbody>
-                    {task.evidence.map((region) => (
+                    {evidence.map((region) => (
                       <tr key={region.elementId}>
                         <td>
                           <span className="mono">{region.elementId}</span>
@@ -123,13 +126,14 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 </table>
               </div>
             </Panel>
-          </div>
+          </div> : null}
         </div>
 
         <div>
           <div className="row" style={{ marginBottom: "var(--space-3)" }}>
             <Badge tone="neutral">{familyLabel(task.family)}</Badge>
             <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
+            <Badge tone={protectedTest ? "warning" : "neutral"}>{protectedTest ? "protected test input" : "public example"}</Badge>
             {/* The family label already reads "Cross-panel" for that family, so
              * the badge would repeat it. */}
             {task.crossPanel && task.family !== "cross_panel" ? (
@@ -160,13 +164,13 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
             })}
           </ol>
 
-          <Panel title="How the answer was computed">
+          {!protectedTest ? <Panel title="How the answer was computed">
             <ul className="trace">
-              {task.trace.map((line, traceIndex) => (
+              {task.trace?.map((line, traceIndex) => (
                 <li key={traceIndex}>{line}</li>
               ))}
             </ul>
-          </Panel>
+          </Panel> : <p className="prose">Scoring runs in the evaluator&apos;s private Python environment after a prediction has been recorded. Public task input: <a href={`/inputs/tasks/${task.taskId}.json`}>JSON</a>.</p>}
 
           <div style={{ marginTop: "var(--space-4)" }}>
             <Panel title="Task metadata">
@@ -187,8 +191,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
                 <dd>{task.theme}</dd>
                 <dt>Resolution</dt>
                 <dd className="num">{task.resolution}</dd>
-                <dt>Seed</dt>
-                <dd className="num">{task.seed}</dd>
+                {task.seed !== undefined ? <><dt>Seed</dt><dd className="num">{task.seed}</dd></> : null}
                 <dt>Image SHA-256</dt>
                 <dd className="mono" style={{ fontSize: 10 }}>
                   {task.imageSha256.slice(0, 32)}&hellip;

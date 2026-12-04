@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0059-T01",
+  "image": "/tasks/OPS-0059-T01.png",
+  "question": "In the process schematic, which equipment appears between P-454 and M-190?",
+  "options": [
+    "T-186",
+    "H-226",
+    "M-190",
+    "B-395"
+  ],
+  "family": "spatial_layout",
+  "split": "test"
+}

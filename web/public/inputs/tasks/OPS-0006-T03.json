@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0006-T03",
+  "image": "/tasks/OPS-0006-T03.png",
+  "question": "What is the exact displayed temperature for T-189? Answer in °C.",
+  "options": [
+    "96.8",
+    "97.0",
+    "96.4",
+    "96.7"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

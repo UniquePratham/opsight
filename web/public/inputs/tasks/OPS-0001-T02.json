@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0001-T02",
+  "image": "/tasks/OPS-0001-T02.png",
+  "question": "In the process schematic, which equipment appears immediately before F-453?",
+  "options": [
+    "V-278",
+    "F-453",
+    "P-127",
+    "B-425"
+  ],
+  "family": "spatial_layout",
+  "split": "test"
+}

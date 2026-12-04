@@ -129,8 +129,7 @@ export default function ScenariosPage() {
 
                 <div className="record__side">
                   <span>
-                    {scenario.equipmentCount} eq &middot; {scenario.alarmCount} alarms &middot;{" "}
-                    {scenario.anomalyCount} anom
+                    {scenario.protected ? "test image; metadata withheld" : `${scenario.equipmentCount} eq · ${scenario.alarmCount} alarms · ${scenario.anomalyCount} anom`}
                   </span>
                   {scenarioTasks.length > 0 ? (
                     <div className="record__tasks">

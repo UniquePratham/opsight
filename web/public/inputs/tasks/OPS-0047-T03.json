@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0047-T03",
+  "image": "/tasks/OPS-0047-T03.png",
+  "question": "Which equipment is above its warning temperature threshold but below its critical threshold?",
+  "options": [
+    "V-308",
+    "M-466",
+    "C-316",
+    "H-427"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

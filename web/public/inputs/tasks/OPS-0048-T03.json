@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0048-T03",
+  "image": "/tasks/OPS-0048-T03.png",
+  "question": "Which equipment identifier shows the highest pressure reading?",
+  "options": [
+    "F-282",
+    "C-499",
+    "B-138",
+    "P-457"
+  ],
+  "family": "ocr_identification",
+  "split": "test"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0046-T03",
+  "image": "/tasks/OPS-0046-T03.png",
+  "question": "What is the exact displayed temperature for C-113? Answer in °C.",
+  "options": [
+    "44.8",
+    "45.4",
+    "45.1",
+    "44.7"
+  ],
+  "family": "ocr_identification",
+  "split": "test"
+}

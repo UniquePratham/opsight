@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0038-T03",
+  "image": "/tasks/OPS-0038-T03.png",
+  "question": "The equipment named in the critical alarm belongs to which production line?",
+  "options": [
+    "Line D",
+    "Line A",
+    "Line C",
+    "Line B"
+  ],
+  "family": "cross_panel",
+  "split": "development"
+}

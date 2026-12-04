@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0114-T01",
+  "image": "/tasks/OPS-0114-T01.png",
+  "question": "In the pressure history chart, which equipment shows the largest increase from the first plotted point to the last?",
+  "options": [
+    "T-286",
+    "F-263",
+    "C-304",
+    "V-360"
+  ],
+  "family": "chart_trend",
+  "split": "development"
+}

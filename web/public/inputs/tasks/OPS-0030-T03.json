@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0030-T03",
+  "image": "/tasks/OPS-0030-T03.png",
+  "question": "Which equipment occupies position 4 in the process schematic, counting from the left?",
+  "options": [
+    "C-214",
+    "H-110",
+    "F-106",
+    "M-358"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

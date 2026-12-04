@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0070-T01",
+  "image": "/tasks/OPS-0070-T01.png",
+  "question": "Which equipment is above its warning vibration threshold but below its critical threshold?",
+  "options": [
+    "F-105",
+    "B-497",
+    "C-462",
+    "T-357"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0044-T03",
+  "image": "/tasks/OPS-0044-T03.png",
+  "question": "What is the exact displayed vibration for M-442? Answer in mm/s.",
+  "options": [
+    "1.8",
+    "1.7",
+    "1.6",
+    "1.4"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

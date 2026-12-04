@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0066-T02",
+  "image": "/tasks/OPS-0066-T02.png",
+  "question": "What is the exact displayed temperature for H-185? Answer in °C.",
+  "options": [
+    "71.4",
+    "72.0",
+    "71.1",
+    "71.6"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

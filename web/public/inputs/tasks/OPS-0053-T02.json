@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0053-T02",
+  "image": "/tasks/OPS-0053-T02.png",
+  "question": "In the process schematic, which equipment appears immediately before C-377?",
+  "options": [
+    "M-110",
+    "F-485",
+    "C-377",
+    "V-452"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

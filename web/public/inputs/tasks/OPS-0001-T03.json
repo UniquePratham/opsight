@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0001-T03",
+  "image": "/tasks/OPS-0001-T03.png",
+  "question": "In the vibration history chart, which equipment shows the largest increase from the first plotted point to the last?",
+  "options": [
+    "F-453",
+    "P-127",
+    "V-278",
+    "H-451"
+  ],
+  "family": "chart_trend",
+  "split": "test"
+}

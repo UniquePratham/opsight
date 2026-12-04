@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0074-T02",
+  "image": "/tasks/OPS-0074-T02.png",
+  "question": "What is the exact displayed temperature for H-254? Answer in °C.",
+  "options": [
+    "90.0",
+    "89.5",
+    "89.6",
+    "89.7"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

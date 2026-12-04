@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0026-T02",
+  "image": "/tasks/OPS-0026-T02.png",
+  "question": "Using the displayed alarm thresholds, which equipment is at or above the critical temperature threshold?",
+  "options": [
+    "M-218",
+    "T-368",
+    "H-247",
+    "P-209"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

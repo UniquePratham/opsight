@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0036-T02",
+  "image": "/tasks/OPS-0036-T02.png",
+  "question": "In the process schematic, which equipment appears immediately before P-345?",
+  "options": [
+    "M-434",
+    "P-345",
+    "B-415",
+    "T-213"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

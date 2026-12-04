@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0027-T02",
+  "image": "/tasks/OPS-0027-T02.png",
+  "question": "In the temperature history chart, which equipment has the highest current value at the rightmost plotted point?",
+  "options": [
+    "V-133",
+    "H-431",
+    "M-164",
+    "P-204"
+  ],
+  "family": "chart_trend",
+  "split": "development"
+}

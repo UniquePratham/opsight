@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0113-T01",
+  "image": "/tasks/OPS-0113-T01.png",
+  "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+  "options": [
+    "V-238",
+    "M-421",
+    "C-230",
+    "H-219"
+  ],
+  "family": "anomaly_detection",
+  "split": "development"
+}

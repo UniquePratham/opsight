@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0102-T02",
+  "image": "/tasks/OPS-0102-T02.png",
+  "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+  "options": [
+    "H-210",
+    "M-371",
+    "C-344",
+    "F-298"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0020-T02",
+  "image": "/tasks/OPS-0020-T02.png",
+  "question": "What is the exact displayed temperature for T-168? Answer in °C.",
+  "options": [
+    "30.3",
+    "30.8",
+    "30.4",
+    "30.7"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

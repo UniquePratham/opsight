@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0017-T02",
+  "image": "/tasks/OPS-0017-T02.png",
+  "question": "In the process schematic, which equipment appears between F-200 and P-105?",
+  "options": [
+    "V-338",
+    "H-224",
+    "P-105",
+    "F-200"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

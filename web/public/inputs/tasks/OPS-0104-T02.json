@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0104-T02",
+  "image": "/tasks/OPS-0104-T02.png",
+  "question": "In the vibration history chart, which equipment has the highest current value at the rightmost plotted point?",
+  "options": [
+    "V-152",
+    "H-488",
+    "M-289",
+    "B-270"
+  ],
+  "family": "chart_trend",
+  "split": "development"
+}

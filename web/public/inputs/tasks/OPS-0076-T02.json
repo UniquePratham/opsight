@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0076-T02",
+  "image": "/tasks/OPS-0076-T02.png",
+  "question": "What is the exact displayed pressure for F-179? Answer in bar.",
+  "options": [
+    "3.9",
+    "4.0",
+    "3.6",
+    "3.7"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

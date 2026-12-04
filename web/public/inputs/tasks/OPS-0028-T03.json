@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0028-T03",
+  "image": "/tasks/OPS-0028-T03.png",
+  "question": "Which equipment identifier is named in the critical alarm?",
+  "options": [
+    "V-468",
+    "B-393",
+    "F-179",
+    "C-101"
+  ],
+  "family": "ocr_identification",
+  "split": "test"
+}

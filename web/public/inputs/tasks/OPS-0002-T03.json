@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0002-T03",
+  "image": "/tasks/OPS-0002-T03.png",
+  "question": "In the vibration history chart, which equipment's series is decreasing across the plotted window?",
+  "options": [
+    "B-489",
+    "M-122",
+    "V-371",
+    "C-482"
+  ],
+  "family": "chart_trend",
+  "split": "test"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0053-T03",
+  "image": "/tasks/OPS-0053-T03.png",
+  "question": "What is the exact displayed temperature for F-485? Answer in °C.",
+  "options": [
+    "55.8",
+    "55.5",
+    "55.9",
+    "56.0"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

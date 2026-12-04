@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0006-T01",
+  "image": "/tasks/OPS-0006-T01.png",
+  "question": "Using the displayed alarm thresholds, which equipment is at or above the critical pressure threshold?",
+  "options": [
+    "T-189",
+    "H-462",
+    "C-480",
+    "V-490"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

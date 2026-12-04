@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0135-T01",
+  "image": "/tasks/OPS-0135-T01.png",
+  "question": "In the pressure history chart, which equipment has the highest current value at the rightmost plotted point?",
+  "options": [
+    "T-442",
+    "V-166",
+    "H-313",
+    "F-118"
+  ],
+  "family": "chart_trend",
+  "split": "test"
+}

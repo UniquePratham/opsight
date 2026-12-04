@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0016-T01",
+  "image": "/tasks/OPS-0016-T01.png",
+  "question": "What is the exact displayed vibration for C-159? Answer in mm/s.",
+  "options": [
+    "2.3",
+    "2.9",
+    "2.4",
+    "2.6"
+  ],
+  "family": "ocr_identification",
+  "split": "validation"
+}

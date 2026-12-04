@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0003-T02",
+  "image": "/tasks/OPS-0003-T02.png",
+  "question": "Which equipment occupies position 3 in the process schematic, counting from the left?",
+  "options": [
+    "H-256",
+    "V-281",
+    "B-486",
+    "C-403"
+  ],
+  "family": "spatial_layout",
+  "split": "test"
+}

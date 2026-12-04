@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0018-T03",
+  "image": "/tasks/OPS-0018-T03.png",
+  "question": "Which equipment is above its warning pressure threshold but below its critical threshold?",
+  "options": [
+    "F-494",
+    "B-276",
+    "C-348",
+    "P-388"
+  ],
+  "family": "threshold_reasoning",
+  "split": "development"
+}

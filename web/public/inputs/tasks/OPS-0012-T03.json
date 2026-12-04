@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0012-T03",
+  "image": "/tasks/OPS-0012-T03.png",
+  "question": "In the process schematic, which equipment appears immediately before P-408?",
+  "options": [
+    "T-205",
+    "B-368",
+    "V-430",
+    "M-298"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

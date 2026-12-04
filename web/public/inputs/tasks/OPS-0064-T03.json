@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0064-T03",
+  "image": "/tasks/OPS-0064-T03.png",
+  "question": "In the process schematic, which equipment appears immediately before V-429?",
+  "options": [
+    "H-178",
+    "B-488",
+    "P-109",
+    "V-429"
+  ],
+  "family": "spatial_layout",
+  "split": "test"
+}

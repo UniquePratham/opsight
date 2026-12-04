@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0032-T01",
+  "image": "/tasks/OPS-0032-T01.png",
+  "question": "In the process schematic, which equipment appears immediately before V-427?",
+  "options": [
+    "P-202",
+    "B-464",
+    "T-378",
+    "H-207"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

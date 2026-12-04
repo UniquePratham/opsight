@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0051-T01",
+  "image": "/tasks/OPS-0051-T01.png",
+  "question": "In the process schematic, which equipment appears immediately before V-138?",
+  "options": [
+    "C-378",
+    "V-138",
+    "H-315",
+    "M-265"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

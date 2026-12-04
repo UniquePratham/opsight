@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0039-T01",
+  "image": "/tasks/OPS-0039-T01.png",
+  "question": "In the process schematic, which equipment appears between C-442 and V-403?",
+  "options": [
+    "H-193",
+    "M-208",
+    "V-403",
+    "P-105"
+  ],
+  "family": "spatial_layout",
+  "split": "test"
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0022-T02",
+  "image": "/tasks/OPS-0022-T02.png",
+  "question": "In the process schematic, which equipment appears immediately before F-423?",
+  "options": [
+    "F-423",
+    "M-118",
+    "C-316",
+    "P-329"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

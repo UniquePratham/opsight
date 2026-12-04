@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0112-T02",
+  "image": "/tasks/OPS-0112-T02.png",
+  "question": "In the pressure history chart, which equipment's series is decreasing across the plotted window?",
+  "options": [
+    "B-114",
+    "H-345",
+    "M-280",
+    "F-478"
+  ],
+  "family": "chart_trend",
+  "split": "test"
+}

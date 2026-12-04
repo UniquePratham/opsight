@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0128-T02",
+  "image": "/tasks/OPS-0128-T02.png",
+  "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+  "options": [
+    "M-106",
+    "V-258",
+    "T-143",
+    "B-278"
+  ],
+  "family": "chart_trend",
+  "split": "development"
+}

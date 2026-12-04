@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0005-T01",
+  "image": "/tasks/OPS-0005-T01.png",
+  "question": "In the process schematic, which equipment appears between B-123 and M-275?",
+  "options": [
+    "M-275",
+    "F-179",
+    "T-318",
+    "P-445"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

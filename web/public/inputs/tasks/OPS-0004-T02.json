@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0004-T02",
+  "image": "/tasks/OPS-0004-T02.png",
+  "question": "In the process schematic, which equipment appears immediately before T-476?",
+  "options": [
+    "T-476",
+    "P-388",
+    "H-254",
+    "F-312"
+  ],
+  "family": "spatial_layout",
+  "split": "development"
+}

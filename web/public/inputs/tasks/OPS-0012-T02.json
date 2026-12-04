@@ -1,0 +1,13 @@
+{
+  "task_id": "OPS-0012-T02",
+  "image": "/tasks/OPS-0012-T02.png",
+  "question": "Which equipment identifier shows the highest temperature reading?",
+  "options": [
+    "T-205",
+    "V-430",
+    "F-454",
+    "B-368"
+  ],
+  "family": "ocr_identification",
+  "split": "development"
+}

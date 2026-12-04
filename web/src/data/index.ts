@@ -19,11 +19,12 @@ export type Task = {
   complexity: string;
   resolution: string;
   crossPanel: boolean;
-  answer: string;
-  trace: string[];
-  evidence: EvidenceRegion[];
+  access: "public_demo" | "protected_test";
+  answer?: string;
+  trace?: string[];
+  evidence?: EvidenceRegion[];
   imageSha256: string;
-  seed: number;
+  seed?: number;
   /** From the research bundle: which split this task belongs to. */
   split?: string;
   /** From the research bundle: whether the task passed validation. */
@@ -40,10 +41,11 @@ export type Scenario = {
   theme: string;
   complexity: string;
   resolution: string;
-  equipmentCount: number;
-  alarmCount: number;
-  anomalyCount: number;
-  timestamp: string;
+  protected: boolean;
+  equipmentCount?: number;
+  alarmCount?: number;
+  anomalyCount?: number;
+  timestamp?: string;
 };
 
 export type Rate = {
@@ -83,7 +85,7 @@ export type ModelMetrics = {
   by_resolution: Record<string, Rate>;
   by_complexity: Record<string, Rate>;
   by_cross_panel: Record<string, Rate>;
-  confusion: Record<string, Record<string, number>>;
+  confusion?: Record<string, Record<string, number>>;
 };
 
 export type Model = {
