@@ -1,4 +1,9 @@
-/* OpsSight design system — technical editorial.
+/* Hallmark · v2.0.0 · theme: technical-editorial (by request) · genre: modern-minimal
+ * Critique: a research instrument, not a dashboard — one measured grid, hairline rules
+ * instead of boxes, tabular numerals, one accent, a sequential ramp for ordered categories.
+ * Waived: 67 on thead th (uppercase table heads are a data-table affordance, not an eyebrow).
+ *
+ * OpsSight design system — technical editorial.
  *
  * The visual language is a research instrument, not a dashboard: a single
  * measured grid, hairline rules instead of boxes, tabular numerals, one accent,
@@ -287,7 +292,7 @@ a:hover {
 code {
   font-family: var(--font-mono);
   font-size: 0.92em;
-  padding: 1px 4px;
+  padding: 1px var(--space-1);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
   border: 1px solid var(--border-subtle);
@@ -298,7 +303,7 @@ code {
   left: -9999px;
   top: 0;
   z-index: 200;
-  padding: 10px 16px;
+  padding: var(--space-3) var(--space-4);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
@@ -403,7 +408,7 @@ code {
   display: flex;
   align-items: center;
   height: 100%;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   color: var(--text-muted);
   font-size: 12.5px;
   font-weight: 500;
@@ -483,7 +488,7 @@ code {
 }
 
 .mobile-nav__link {
-  padding: 11px 12px;
+  padding: var(--space-3);
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 500;
@@ -605,10 +610,10 @@ code {
 
 .section__index {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--accent);
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   flex-shrink: 0;
 }
 
@@ -717,6 +722,7 @@ code {
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
+  color: var(--text);
   min-width: 0;
 }
 
@@ -738,7 +744,7 @@ code {
 
 .panel__aside {
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -788,16 +794,15 @@ table {
 }
 
 thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+  /* Sticky only inside a vertically scrolling wrapper. `.table-wrap` scrolls on the x axis
+   * only, so a viewport-relative sticky offset would float the header down over the first
+   * data row. */
   background: var(--surface-sunken);
   text-align: left;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
   padding: 7px var(--space-3);
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
@@ -846,8 +851,8 @@ td .strong {
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 5px;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
   border-radius: var(--radius-sm);
   font-size: 10px;
   font-weight: 600;
@@ -878,7 +883,7 @@ td .strong {
   border-color: color-mix(in srgb, var(--info) 28%, transparent);
 }
 .badge--neutral {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--neutral-wash);
   border-color: var(--border);
 }
@@ -920,6 +925,17 @@ td .strong {
   border-color: var(--text-faint);
   text-decoration: none;
   color: var(--text);
+}
+
+/* A pressed state, so a click is acknowledged before the next paint. */
+.button:active {
+  background: var(--surface-sunken);
+  border-color: var(--border-strong);
+}
+
+.button--primary:active {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .button--primary {
@@ -989,7 +1005,7 @@ td .strong {
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -1022,6 +1038,8 @@ td .strong {
 .input:focus-visible,
 .select:focus-visible {
   border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .input::placeholder {
@@ -1132,6 +1150,18 @@ td .strong {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
+/* An explicit two-column grid, for a list of equal artifacts where auto-fit would
+ * produce a third column and leave a ragged gap. */
+.grid--pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .grid--pairs {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* An asymmetric split: a wide analytical column and a narrow reading column. */
 .grid--split {
   grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
@@ -1199,6 +1229,7 @@ td .strong {
   position: relative;
   border: 1px solid var(--border-strong);
   background: var(--surface-sunken);
+  color: var(--text);
   overflow: hidden;
 }
 
@@ -1286,7 +1317,7 @@ td .strong {
   flex-wrap: wrap;
   align-items: center;
   gap: 2px var(--space-3);
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 10px;
   color: var(--text-faint);
   font-family: var(--font-mono);
@@ -1332,7 +1363,7 @@ td .strong {
   font-size: 10px;
   padding: 1px 5px;
   border: 1px solid var(--border);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--surface);
 }
 
@@ -1418,7 +1449,7 @@ td .strong {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 10.5px;
   color: var(--text-faint);
 }
@@ -1429,7 +1460,7 @@ td .strong {
 
 .taskrow__status {
   margin-left: 2px;
-  padding-left: 8px;
+  padding-left: var(--space-2);
   border-left: 1px solid var(--border);
   color: var(--text-muted);
 }
@@ -1498,7 +1529,7 @@ td .strong {
   border-bottom: 1px solid var(--border-subtle);
   background: var(--surface);
   font-size: 10.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
 }
 
@@ -1551,7 +1582,7 @@ td .strong {
 .option--correct .option__key {
   background: var(--success);
   border-color: var(--success);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .option__value {
@@ -1758,9 +1789,9 @@ td .strong {
 
 .pipeline__index {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--text-faint);
-  letter-spacing: 0.06em;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0;
 }
 
 .pipeline__node--accent .pipeline__index {
@@ -1837,7 +1868,7 @@ td .strong {
   font-weight: 400;
   letter-spacing: 0;
   color: var(--text-muted);
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   border: 1px solid var(--border);
 }
 
@@ -1905,7 +1936,7 @@ td .strong {
 .studio__field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .studio__field label {
@@ -2032,7 +2063,7 @@ td .strong {
   font-weight: 500;
   letter-spacing: 0;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .studio__stat-value {
@@ -2082,11 +2113,10 @@ td .strong {
   padding: 6px var(--space-3);
   border-bottom: 1px solid var(--border);
   background: var(--surface-sunken);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
 }
 
 .studio__list-body {
@@ -2221,7 +2251,7 @@ td .strong {
 .studio__options li.is-correct .studio__option-key {
   background: var(--success);
   border-color: var(--success);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .studio__option-tag {
@@ -2330,7 +2360,7 @@ td .strong {
 .studio__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px var(--space-4);
+  gap: var(--space-1) var(--space-4);
   margin-top: var(--space-4);
   padding-top: var(--space-3);
   border-top: 1px solid var(--border-subtle);
@@ -2378,7 +2408,7 @@ td .strong {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   font-size: 11.5px;
   color: var(--text-secondary);
 }
@@ -2395,8 +2425,8 @@ td .strong {
     display: none;
   }
   body {
-    background: #fff;
-    color: #000;
+    background: var(--surface);
+    color: var(--text);
   }
   .panel {
     break-inside: avoid;

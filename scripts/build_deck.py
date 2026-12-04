@@ -313,10 +313,11 @@ def build(prs, data):
     if fresh:
         text(s, .45, 4.58, 9.1, .45,
              f"{fresh['model_id']}: {fresh['correct']}/{fresh['scorable']} correct ({percent(fresh['accuracy']['value'])}), "
-             f"below the 25% random-choice reference. {fresh['requested']} tasks, never published before this run.", 13, MUTED)
+             f"95% CI {ci(fresh['accuracy'])}. The interval includes the 25% chance reference, so this is not "
+             f"below-chance performance; it is no reliable reading ability. {fresh['requested']} tasks, never published before this run.", 12, MUTED)
     else:
         text(s, .45, 4.58, 9.1, .45, "No question-conditioned run recorded.", 13, MUTED)
-    notes(s, "Accuracy is correct divided by correct plus incorrect. Coverage is scorable divided by accepted tasks. Latency uses every recorded inference, including abstentions, and has a different denominator. Confidence intervals are Wilson 95%. Mirage decision form measures option discrimination; Mirage OCR measures option matching. These are not a model ranking. Both Mirage runs are historical and exclude the five tasks the current audit rejects. Test answers were previously disclosed. Explicit abstentions were recovered from immutable raw logs; they are not parse failures. The vision model received the image, the question and the options; on a freshly generated held-out set it scored below chance, which is the honest headline.")
+    notes(s, "Accuracy is correct divided by correct plus incorrect. Coverage is scorable divided by accepted tasks. Latency uses every recorded inference, including abstentions, and has a different denominator. Confidence intervals are Wilson 95%. Mirage decision form measures option discrimination; Mirage OCR measures option matching. These are not a model ranking. Both Mirage runs are historical and exclude the five tasks the current audit rejects. Test answers were previously disclosed. Explicit abstentions were recovered from immutable raw logs; they are not parse failures. The vision model received the image, the question and the options; on a freshly generated held-out set it answered 12 of 69 correctly, and the interval includes chance, so the honest claim is no reliable reading ability rather than below-chance performance.")
 
     s = slide(prs, "Estimated implementation cost", 11)
     stat(s, .45, 1.5, "0", "required paid API calls for the core pipeline", w=4.1)

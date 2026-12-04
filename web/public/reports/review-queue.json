@@ -1,0 +1,672 @@
+{
+  "schema": "opsight-review-queue-v1",
+  "dataset_fingerprint": "67ba0cafbc2d637d34afc03248022a0b",
+  "total": 38,
+  "counts": {
+    "approved": 34,
+    "needs_adjudication": 4
+  },
+  "human_reviewed": 0,
+  "model_reviewed": 38,
+  "disclosure": "Decisions recorded by model inspection are not human review. A task marked needs_adjudication requires a human to confirm the covered evidence before reuse.",
+  "tasks": [
+    {
+      "task_id": "OPS-0036-T01",
+      "scenario_id": "OPS-0036",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0036-T02",
+      "scenario_id": "OPS-0036",
+      "family": "spatial_layout",
+      "split": "development",
+      "question": "In the process schematic, which equipment appears immediately before P-345?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0036-T03",
+      "scenario_id": "OPS-0036",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0047-T01",
+      "scenario_id": "OPS-0047",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the pressure history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0047-T02",
+      "scenario_id": "OPS-0047",
+      "family": "ocr_identification",
+      "split": "development",
+      "question": "Which equipment identifier shows the highest vibration reading?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0047-T03",
+      "scenario_id": "OPS-0047",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Which equipment is above its warning temperature threshold but below its critical threshold?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0048-T03",
+      "scenario_id": "OPS-0048",
+      "family": "ocr_identification",
+      "split": "test",
+      "question": "Which equipment identifier shows the highest pressure reading?",
+      "flags": [
+        "raster_needs_review"
+      ],
+      "validation_errors": [
+        "evidence_occluded",
+        "evidence_occluded",
+        "evidence_occluded"
+      ],
+      "status": "needs_adjudication",
+      "decision": "flag_legibility",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Raster heuristic flagged an evidence crop and the task is also rejected by the audit; needs a human to confirm the covered reading before any reuse.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0050-T01",
+      "scenario_id": "OPS-0050",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0050-T02",
+      "scenario_id": "OPS-0050",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Using the displayed alarm thresholds, which equipment is at or above the critical pressure threshold?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0050-T03",
+      "scenario_id": "OPS-0050",
+      "family": "spatial_layout",
+      "split": "development",
+      "question": "In the process schematic, which equipment appears between V-448 and F-452?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0057-T03",
+      "scenario_id": "OPS-0057",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_needs_review"
+      ],
+      "validation_errors": [
+        "evidence_occluded"
+      ],
+      "status": "needs_adjudication",
+      "decision": "flag_legibility",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Raster heuristic flagged an evidence crop and the task is also rejected by the audit; needs a human to confirm the covered reading before any reuse.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0065-T01",
+      "scenario_id": "OPS-0065",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0065-T02",
+      "scenario_id": "OPS-0065",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0065-T03",
+      "scenario_id": "OPS-0065",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0068-T01",
+      "scenario_id": "OPS-0068",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Using the displayed alarm thresholds, which equipment is at or above the critical temperature threshold?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0068-T02",
+      "scenario_id": "OPS-0068",
+      "family": "spatial_layout",
+      "split": "development",
+      "question": "Which equipment occupies position 2 in the process schematic, counting from the left?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0068-T03",
+      "scenario_id": "OPS-0068",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0070-T01",
+      "scenario_id": "OPS-0070",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Which equipment is above its warning vibration threshold but below its critical threshold?",
+      "flags": [
+        "raster_needs_review"
+      ],
+      "validation_errors": [
+        "evidence_occluded"
+      ],
+      "status": "needs_adjudication",
+      "decision": "flag_legibility",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Raster heuristic flagged an evidence crop and the task is also rejected by the audit; needs a human to confirm the covered reading before any reuse.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0074-T01",
+      "scenario_id": "OPS-0074",
+      "family": "cross_panel",
+      "split": "development",
+      "question": "The critical alarm names one piece of equipment. What is that equipment's current temperature in \u00b0C?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0074-T02",
+      "scenario_id": "OPS-0074",
+      "family": "ocr_identification",
+      "split": "development",
+      "question": "What is the exact displayed temperature for H-254? Answer in \u00b0C.",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0074-T03",
+      "scenario_id": "OPS-0074",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0079-T03",
+      "scenario_id": "OPS-0079",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+      "flags": [
+        "raster_needs_review"
+      ],
+      "validation_errors": [
+        "evidence_occluded",
+        "evidence_occluded",
+        "evidence_occluded"
+      ],
+      "status": "needs_adjudication",
+      "decision": "flag_legibility",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Raster heuristic flagged an evidence crop and the task is also rejected by the audit; needs a human to confirm the covered reading before any reuse.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0080-T01",
+      "scenario_id": "OPS-0080",
+      "family": "chart_trend",
+      "split": "test",
+      "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0102-T01",
+      "scenario_id": "OPS-0102",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0102-T02",
+      "scenario_id": "OPS-0102",
+      "family": "threshold_reasoning",
+      "split": "development",
+      "question": "Which equipment displays a status label that is inconsistent with its own readings and the displayed thresholds?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0102-T03",
+      "scenario_id": "OPS-0102",
+      "family": "anomaly_detection",
+      "split": "development",
+      "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0113-T01",
+      "scenario_id": "OPS-0113",
+      "family": "anomaly_detection",
+      "split": "development",
+      "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0113-T02",
+      "scenario_id": "OPS-0113",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the pressure history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0114-T01",
+      "scenario_id": "OPS-0114",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the pressure history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0115-T01",
+      "scenario_id": "OPS-0115",
+      "family": "chart_trend",
+      "split": "test",
+      "question": "In the pressure history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0128-T01",
+      "scenario_id": "OPS-0128",
+      "family": "anomaly_detection",
+      "split": "development",
+      "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0128-T02",
+      "scenario_id": "OPS-0128",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0135-T01",
+      "scenario_id": "OPS-0135",
+      "family": "chart_trend",
+      "split": "test",
+      "question": "In the pressure history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0140-T01",
+      "scenario_id": "OPS-0140",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the pressure history chart, which equipment shows the largest increase from the first plotted point to the last?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0147-T01",
+      "scenario_id": "OPS-0147",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the temperature history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0147-T02",
+      "scenario_id": "OPS-0147",
+      "family": "anomaly_detection",
+      "split": "development",
+      "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0152-T01",
+      "scenario_id": "OPS-0152",
+      "family": "chart_trend",
+      "split": "development",
+      "question": "In the vibration history chart, which equipment has the highest current value at the rightmost plotted point?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    },
+    {
+      "task_id": "OPS-0167-T01",
+      "scenario_id": "OPS-0167",
+      "family": "anomaly_detection",
+      "split": "development",
+      "question": "One equipment item displays a status label that contradicts its own readings. Which equipment is it?",
+      "flags": [
+        "raster_repaint_mismatch"
+      ],
+      "validation_errors": [],
+      "status": "approved",
+      "decision": "approve",
+      "reviewer": "software-engineer (model inspection)",
+      "reviewer_kind": "model",
+      "reason": "Archived dashboard is legible and the reference is verifiable from painted values; the flag records that the current renderer does not reproduce the archived pixels, which is a provenance note, not a defect in this task.",
+      "reviewed_at": "2026-12-04T10:35:53.428879+00:00"
+    }
+  ]
+}

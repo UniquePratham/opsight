@@ -13,7 +13,7 @@ const BASE = "https://opsight-benchmark.vercel.app";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/studio/", "/tasks/", "/scenarios/", "/evaluation/", "/validation/"];
+  const routes = ["", "/studio/", "/tasks/", "/scenarios/", "/evaluation/", "/validation/", "/reports/", "/review/"];
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${BASE}${route}`,
     changeFrequency: route === "" ? "weekly" : "monthly",

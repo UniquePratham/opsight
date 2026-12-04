@@ -269,8 +269,10 @@ four options — the only question-conditioned experiment in this release.
 
 The fresh set was generated after the previous release: 72 tasks, 12 per family, 27 new
 scenarios, **zero shared image hashes and zero shared scenario identifiers** with the
-published dataset. On it the model scores **below the 25% random-choice reference**, so the
-honest conclusion is that this model does not read these dashboards reliably. The 63 aborts
+published dataset. On it the model answers 12 of 69 scorable tasks correctly (17.4%, 95% CI
+10.2–28.0%). The interval includes the 25% random-choice reference, so the result does not
+establish below-chance performance; it establishes that this model shows no reliable reading
+ability on these dashboards. The 63 aborts
 on the published split are Ollama's token-repeat limit; they are recorded as provider errors,
 not as wrong answers.
 
@@ -316,10 +318,12 @@ Three findings are supported by the data:
 3. **The independent derivation is what makes the benchmark trustworthy.** It found a real
    renderer bug that no amount of reading the chart code would have surfaced.
 
-4. **A real question-conditioned model scores below chance on fresh data.** On a held-out set
-   generated after the previous release, the vision model answered 12 of 69 scorable tasks
-   correctly (17.4%, 95% CI 10.2–28.0%). That is the result the benchmark exists to expose:
-   a model that describes a dashboard fluently still misreads its values.
+4. **A real question-conditioned model shows no reliable reading ability on fresh data.** On a
+   held-out set generated after the previous release, the vision model answered 12 of 69
+   scorable tasks correctly (17.4%, 95% CI 10.2–28.0%). The interval includes the 25%
+   random-choice reference, so this is not evidence of below-chance performance; it is
+   evidence that a model which describes a dashboard fluently still does not read its values
+   reliably.
 
 What the data does **not** support: any claim that one model is better than another. The two
 Mirage configurations are incompatible input modes, so the report emits **no cross-mode

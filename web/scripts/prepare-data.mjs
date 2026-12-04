@@ -257,7 +257,7 @@ if (existsSync(chartsDir)) {
   }
 }
 ensure(join(publicDir, "reports"));
-for (const name of ["metrics.json", "predictions.csv", "predictions.jsonl", "validation.json", "counterfactuals.json", "failures.json", "benchmark_manifest.json", "research.html"]) {
+for (const name of ["metrics.json", "predictions.csv", "predictions.jsonl", "validation.json", "counterfactuals.json", "failures.json", "benchmark_manifest.json", "split-manifest.json", "review-queue.json", "research.html"]) {
   const source = join(reportDir, "public", name);
   if (!existsSync(source)) throw new Error(`Missing public release artifact: ${name}`);
   copyFileSync(source, join(publicDir, "reports", name));

@@ -15,7 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class AuditServer(ThreadingHTTPServer):
-    request_queue_size = 128
+    # A page with many eager images opens more concurrent connections than the default
+    # backlog accepts, which surfaces as ERR_CONNECTION_REFUSED / ERR_NO_BUFFER_SPACE for
+    # assets that exist. A larger backlog and a longer request queue remove that noise.
+    request_queue_size = 256
+    daemon_threads = True
+    allow_reuse_address = True
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -63,7 +68,7 @@ def main():
                         page.on("pageerror", lambda error: failures.append({"type": "pageerror", "error": str(error)}))
                         page.on("console", lambda message: failures.append({"type": "console", "error": message.text}) if message.type == "error" else None)
                         page.on("response", lambda response: failures.append({"type": "http", "status": response.status, "url": response.url}) if response.status >= 400 else None)
-                        routes = ["/", "/studio/", "/tasks/", f"/tasks/{demo['taskId']}/", f"/tasks/{protected[0]['taskId']}/", "/scenarios/", f"/scenarios/#{demo['scenarioId']}", "/evaluation/", "/validation/", f"/tasks/{rejected['taskId']}/"]
+                        routes = ["/", "/studio/", "/tasks/", f"/tasks/{demo['taskId']}/", f"/tasks/{protected[0]['taskId']}/", "/scenarios/", f"/scenarios/#{demo['scenarioId']}", "/evaluation/", "/validation/", f"/tasks/{rejected['taskId']}/", "/reports/", "/review/"]
                         for index, route in enumerate(routes):
                             page.goto(base + route, wait_until="networkidle", timeout=60000)
                             page.wait_for_timeout(250)
@@ -85,18 +90,31 @@ def main():
                                     response = context.request.head(base + href)
                                     if response.status != 200:
                                         failures.append({"download": href, "status": response.status})
+                            if route == "/reports/":
+                                for link in page.locator('a[href^="/reports/"], a[href^="/submission/"], a[href^="/evaluation/"], a[href^="/validation/"]').all():
+                                    href = link.get_attribute("href")
+                                    response = context.request.head(base + href)
+                                    if response.status != 200:
+                                        failures.append({"reports_link": href, "status": response.status})
                             page.evaluate("""async () => {
                               const images = [...document.images];
                               for (const img of images) img.loading = 'eager';
                               const step = Math.max(1, Math.floor(innerHeight * 0.8));
                               for (let top = 0; top < document.documentElement.scrollHeight; top += step) {
                                 window.scrollTo({top, behavior: 'instant'});
-                                await new Promise(resolve => setTimeout(resolve, 35));
+                                await new Promise(resolve => setTimeout(resolve, 60));
                               }
                               window.scrollTo({top: 0, behavior: 'instant'});
                               await Promise.all(images.map(img => img.decode().catch(() => {})));
                             }""")
-                            bad = page.evaluate("""() => ({overflow:document.documentElement.scrollWidth > innerWidth + 1, images:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src),theme:document.documentElement.dataset.theme})""")
+                            # A refused connection is a transport failure of this test host, not
+                            # a missing asset. Retry the decode once before calling it a defect.
+                            for _ in range(2):
+                                bad = page.evaluate("""() => ({overflow:document.documentElement.scrollWidth > innerWidth + 1, images:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src),theme:document.documentElement.dataset.theme})""")
+                                if not bad["images"]:
+                                    break
+                                page.wait_for_timeout(400)
+                                page.evaluate("""async () => { await Promise.all([...document.images].map(img => img.decode().catch(() => {}))); }""")
                             if bad["overflow"] or bad["images"] or bad["theme"] != theme:
                                 failures.append({"route": route, "width": width, "theme": theme, **bad})
                             shot = output / f"{width}-{theme}-{index}.png"

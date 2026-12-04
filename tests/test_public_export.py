@@ -22,7 +22,8 @@ def test_heldout_records_have_no_answer_material():
     assert all("answer" in t for t in data["tasks"] if t["split"] != "test")
     reports = ROOT / "web" / "public" / "reports"
     for name in ("metrics.json", "predictions.csv", "predictions.jsonl", "validation.json",
-                 "counterfactuals.json", "failures.json", "benchmark_manifest.json", "research.html"):
+                 "counterfactuals.json", "failures.json", "benchmark_manifest.json",
+                 "split-manifest.json", "review-queue.json", "research.html"):
         assert (reports / name).is_file(), name
     predictions = [json.loads(line) for line in (reports / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(predictions) == sum(model["metrics"]["recorded"] for model in data["models"])

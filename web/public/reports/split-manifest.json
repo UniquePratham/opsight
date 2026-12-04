@@ -1,0 +1,731 @@
+{
+  "schema": "opsight-split-manifest-v1",
+  "created_at": "2026-12-04T14:58:41.795746+00:00",
+  "published": {
+    "dataset": "datasets/full",
+    "tasks": 309,
+    "scenarios": 136,
+    "splits": {
+      "development": 202,
+      "validation": 23,
+      "test": 84
+    },
+    "disclosure": "The published test split was released with references; it is not an unseen test set."
+  },
+  "heldout": {
+    "dataset": "datasets/heldout-002",
+    "tasks": 72,
+    "scenarios": 27,
+    "families": {
+      "ocr_identification": 12,
+      "threshold_reasoning": 12,
+      "chart_trend": 12,
+      "cross_panel": 12,
+      "spatial_layout": 12,
+      "anomaly_detection": 12
+    },
+    "generation": {
+      "method": "New scenarios generated with a disjoint seed and scenario-id range, rendered, then filtered to tasks that pass the registered validation checks.",
+      "seed_base": 2400000,
+      "scenario_id_range": [
+        9001,
+        9035
+      ],
+      "attempts": 35,
+      "scenarios_kept": 27,
+      "disclosure": "Generated after the previous release; no scenario, image or question is reused."
+    },
+    "disclosure": "Generated after the previous release; no scenario, image or question is reused."
+  },
+  "overlap_audit": {
+    "scenario_id": {
+      "key": "scenario_id",
+      "left": 136,
+      "right": 27,
+      "shared": 0,
+      "examples": []
+    },
+    "image_sha256": {
+      "key": "image_sha256",
+      "left": 136,
+      "right": 27,
+      "shared": 0,
+      "examples": []
+    },
+    "task_id": {
+      "key": "task_id",
+      "left": 309,
+      "right": 72,
+      "shared": 0,
+      "examples": []
+    },
+    "question_sha256": {
+      "key": "question_sha256",
+      "left": 66,
+      "right": 33,
+      "shared": 19,
+      "examples": [
+        "00795531934ac387",
+        "042fb36b341f4a97",
+        "0e3bfb326f265469",
+        "30fc9ce42c982d20",
+        "3ea232a88590c8a1"
+      ]
+    }
+  },
+  "leakage_risks": [
+    "Question text is template phrasing and legitimately repeats across scenarios; a shared question hash is not by itself leakage.",
+    "Layouts, themes and templates are shared across splits, so the held-out set tests new dashboards, not new interface designs.",
+    "The held-out sample is small (72 tasks), so its interval is wide."
+  ],
+  "tasks": [
+    {
+      "task_id": "OPS-9001-T01",
+      "scenario_id": "OPS-9001",
+      "family": "ocr_identification",
+      "template": "exact_reading",
+      "split": "development",
+      "image_sha256": "dcc852cd7bdfc72d21327f85f63a665b22b4cb4bb0c3b62e1401ea1149d509b2",
+      "question_sha256": "1fd5d29685f68485"
+    },
+    {
+      "task_id": "OPS-9001-T02",
+      "scenario_id": "OPS-9001",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "development",
+      "image_sha256": "dcc852cd7bdfc72d21327f85f63a665b22b4cb4bb0c3b62e1401ea1149d509b2",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9001-T03",
+      "scenario_id": "OPS-9001",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "development",
+      "image_sha256": "dcc852cd7bdfc72d21327f85f63a665b22b4cb4bb0c3b62e1401ea1149d509b2",
+      "question_sha256": "d7839f8e846ebda2"
+    },
+    {
+      "task_id": "OPS-9002-T01",
+      "scenario_id": "OPS-9002",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "development",
+      "image_sha256": "9a8111bd713aef47efa83a87e2faf3b3b36bba0aeb37683b280d3bd0c6cf6812",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9002-T02",
+      "scenario_id": "OPS-9002",
+      "family": "ocr_identification",
+      "template": "highest_metric",
+      "split": "development",
+      "image_sha256": "9a8111bd713aef47efa83a87e2faf3b3b36bba0aeb37683b280d3bd0c6cf6812",
+      "question_sha256": "3ea232a88590c8a1"
+    },
+    {
+      "task_id": "OPS-9002-T03",
+      "scenario_id": "OPS-9002",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "development",
+      "image_sha256": "9a8111bd713aef47efa83a87e2faf3b3b36bba0aeb37683b280d3bd0c6cf6812",
+      "question_sha256": "9180c183b86cc948"
+    },
+    {
+      "task_id": "OPS-9003-T01",
+      "scenario_id": "OPS-9003",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "test",
+      "image_sha256": "0f3679f847792b3f30645dfbb6a948e178e19425f20d98be555c1ca108caf8e1",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9003-T02",
+      "scenario_id": "OPS-9003",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "test",
+      "image_sha256": "0f3679f847792b3f30645dfbb6a948e178e19425f20d98be555c1ca108caf8e1",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9003-T03",
+      "scenario_id": "OPS-9003",
+      "family": "ocr_identification",
+      "template": "alarm_equipment",
+      "split": "test",
+      "image_sha256": "0f3679f847792b3f30645dfbb6a948e178e19425f20d98be555c1ca108caf8e1",
+      "question_sha256": "68a61e82768c01a6"
+    },
+    {
+      "task_id": "OPS-9004-T01",
+      "scenario_id": "OPS-9004",
+      "family": "chart_trend",
+      "template": "largest_trend",
+      "split": "development",
+      "image_sha256": "65e06fbdc8244f10f1d505dd41f028a75c54f24527eef3a3d468b47372b7b74b",
+      "question_sha256": "00795531934ac387"
+    },
+    {
+      "task_id": "OPS-9004-T02",
+      "scenario_id": "OPS-9004",
+      "family": "spatial_layout",
+      "template": "schematic_position",
+      "split": "development",
+      "image_sha256": "65e06fbdc8244f10f1d505dd41f028a75c54f24527eef3a3d468b47372b7b74b",
+      "question_sha256": "a13e73c67e6b4edc"
+    },
+    {
+      "task_id": "OPS-9004-T03",
+      "scenario_id": "OPS-9004",
+      "family": "ocr_identification",
+      "template": "alarm_equipment",
+      "split": "development",
+      "image_sha256": "65e06fbdc8244f10f1d505dd41f028a75c54f24527eef3a3d468b47372b7b74b",
+      "question_sha256": "68a61e82768c01a6"
+    },
+    {
+      "task_id": "OPS-9005-T01",
+      "scenario_id": "OPS-9005",
+      "family": "cross_panel",
+      "template": "alarm_line",
+      "split": "development",
+      "image_sha256": "fea9a27e0cdc4f92c73bec88f28cd30fddb07c41803c43c49d012bec5bdd961c",
+      "question_sha256": "ec4a8f9e9590405e"
+    },
+    {
+      "task_id": "OPS-9005-T02",
+      "scenario_id": "OPS-9005",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "development",
+      "image_sha256": "fea9a27e0cdc4f92c73bec88f28cd30fddb07c41803c43c49d012bec5bdd961c",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9005-T03",
+      "scenario_id": "OPS-9005",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "development",
+      "image_sha256": "fea9a27e0cdc4f92c73bec88f28cd30fddb07c41803c43c49d012bec5bdd961c",
+      "question_sha256": "a5e72f31e331d4e4"
+    },
+    {
+      "task_id": "OPS-9006-T01",
+      "scenario_id": "OPS-9006",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "validation",
+      "image_sha256": "e2d820c0a29b890895d39c549b9d665fa2eab94d9dd2ea96bbf25674a39c78a7",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9006-T02",
+      "scenario_id": "OPS-9006",
+      "family": "ocr_identification",
+      "template": "highest_metric",
+      "split": "validation",
+      "image_sha256": "e2d820c0a29b890895d39c549b9d665fa2eab94d9dd2ea96bbf25674a39c78a7",
+      "question_sha256": "5f76d1587f9151f4"
+    },
+    {
+      "task_id": "OPS-9006-T03",
+      "scenario_id": "OPS-9006",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "validation",
+      "image_sha256": "e2d820c0a29b890895d39c549b9d665fa2eab94d9dd2ea96bbf25674a39c78a7",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9007-T01",
+      "scenario_id": "OPS-9007",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "test",
+      "image_sha256": "3fcd069a21b3146e3c684ea51862749862f98dc71458b844ef1cfd107d01fc0c",
+      "question_sha256": "c86396622b121934"
+    },
+    {
+      "task_id": "OPS-9007-T02",
+      "scenario_id": "OPS-9007",
+      "family": "threshold_reasoning",
+      "template": "warning_band",
+      "split": "test",
+      "image_sha256": "3fcd069a21b3146e3c684ea51862749862f98dc71458b844ef1cfd107d01fc0c",
+      "question_sha256": "6ce3cf98a1dda0d2"
+    },
+    {
+      "task_id": "OPS-9007-T03",
+      "scenario_id": "OPS-9007",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "test",
+      "image_sha256": "3fcd069a21b3146e3c684ea51862749862f98dc71458b844ef1cfd107d01fc0c",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9008-T01",
+      "scenario_id": "OPS-9008",
+      "family": "cross_panel",
+      "template": "vibration_with_maintenance",
+      "split": "test",
+      "image_sha256": "65cd530c961d4bb9194e6851de89a39917a4f8d88a6f264ce30bd62b0c4b4414",
+      "question_sha256": "30fc9ce42c982d20"
+    },
+    {
+      "task_id": "OPS-9008-T02",
+      "scenario_id": "OPS-9008",
+      "family": "ocr_identification",
+      "template": "highest_metric",
+      "split": "test",
+      "image_sha256": "65cd530c961d4bb9194e6851de89a39917a4f8d88a6f264ce30bd62b0c4b4414",
+      "question_sha256": "e11964ad58f88a8a"
+    },
+    {
+      "task_id": "OPS-9008-T03",
+      "scenario_id": "OPS-9008",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "test",
+      "image_sha256": "65cd530c961d4bb9194e6851de89a39917a4f8d88a6f264ce30bd62b0c4b4414",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9009-T01",
+      "scenario_id": "OPS-9009",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "development",
+      "image_sha256": "70869427d81ded31218f880ec2a4dbac191ebae5f29caf5cfeafe0334f801001",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9009-T02",
+      "scenario_id": "OPS-9009",
+      "family": "ocr_identification",
+      "template": "alarm_equipment",
+      "split": "development",
+      "image_sha256": "70869427d81ded31218f880ec2a4dbac191ebae5f29caf5cfeafe0334f801001",
+      "question_sha256": "68a61e82768c01a6"
+    },
+    {
+      "task_id": "OPS-9009-T03",
+      "scenario_id": "OPS-9009",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "development",
+      "image_sha256": "70869427d81ded31218f880ec2a4dbac191ebae5f29caf5cfeafe0334f801001",
+      "question_sha256": "0a22671169c710cd"
+    },
+    {
+      "task_id": "OPS-9010-T01",
+      "scenario_id": "OPS-9010",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "development",
+      "image_sha256": "323307e3597fedb5216c37349d86531cc9b4870370496c7f9220170ddb0b90c7",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9010-T02",
+      "scenario_id": "OPS-9010",
+      "family": "ocr_identification",
+      "template": "alarm_equipment",
+      "split": "development",
+      "image_sha256": "323307e3597fedb5216c37349d86531cc9b4870370496c7f9220170ddb0b90c7",
+      "question_sha256": "68a61e82768c01a6"
+    },
+    {
+      "task_id": "OPS-9010-T03",
+      "scenario_id": "OPS-9010",
+      "family": "threshold_reasoning",
+      "template": "exceeds_critical",
+      "split": "development",
+      "image_sha256": "323307e3597fedb5216c37349d86531cc9b4870370496c7f9220170ddb0b90c7",
+      "question_sha256": "660e979e69aecc14"
+    },
+    {
+      "task_id": "OPS-9011-T01",
+      "scenario_id": "OPS-9011",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "development",
+      "image_sha256": "a31400d86a93578bd4cbcfe039ffcfa19310e2a62d74a03e736420a2b34b663b",
+      "question_sha256": "a5e72f31e331d4e4"
+    },
+    {
+      "task_id": "OPS-9011-T02",
+      "scenario_id": "OPS-9011",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "development",
+      "image_sha256": "a31400d86a93578bd4cbcfe039ffcfa19310e2a62d74a03e736420a2b34b663b",
+      "question_sha256": "7b50cdfec3eefa5c"
+    },
+    {
+      "task_id": "OPS-9011-T03",
+      "scenario_id": "OPS-9011",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "development",
+      "image_sha256": "a31400d86a93578bd4cbcfe039ffcfa19310e2a62d74a03e736420a2b34b663b",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9012-T01",
+      "scenario_id": "OPS-9012",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "validation",
+      "image_sha256": "091575e5d30ac39a4947e5327fd3de5457f9281a4c2fbd27543c945e18ba3407",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9012-T02",
+      "scenario_id": "OPS-9012",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "validation",
+      "image_sha256": "091575e5d30ac39a4947e5327fd3de5457f9281a4c2fbd27543c945e18ba3407",
+      "question_sha256": "cf0b37efe44f504e"
+    },
+    {
+      "task_id": "OPS-9012-T03",
+      "scenario_id": "OPS-9012",
+      "family": "ocr_identification",
+      "template": "exact_reading",
+      "split": "validation",
+      "image_sha256": "091575e5d30ac39a4947e5327fd3de5457f9281a4c2fbd27543c945e18ba3407",
+      "question_sha256": "01de5a69f26dcf51"
+    },
+    {
+      "task_id": "OPS-9013-T01",
+      "scenario_id": "OPS-9013",
+      "family": "ocr_identification",
+      "template": "exact_reading",
+      "split": "test",
+      "image_sha256": "9fd141a1dddaa541d91e1ed4073d7964d32c313ffaf0b3be29d0d6225449ef5f",
+      "question_sha256": "a2250d030c439334"
+    },
+    {
+      "task_id": "OPS-9013-T02",
+      "scenario_id": "OPS-9013",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "test",
+      "image_sha256": "9fd141a1dddaa541d91e1ed4073d7964d32c313ffaf0b3be29d0d6225449ef5f",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9013-T03",
+      "scenario_id": "OPS-9013",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "test",
+      "image_sha256": "9fd141a1dddaa541d91e1ed4073d7964d32c313ffaf0b3be29d0d6225449ef5f",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9014-T01",
+      "scenario_id": "OPS-9014",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "development",
+      "image_sha256": "0ef37e85c032cdde1cd2ed3fcc27ad656be2f9a68837c8bddb3ba6bf163c9a32",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9014-T02",
+      "scenario_id": "OPS-9014",
+      "family": "chart_trend",
+      "template": "largest_trend",
+      "split": "development",
+      "image_sha256": "0ef37e85c032cdde1cd2ed3fcc27ad656be2f9a68837c8bddb3ba6bf163c9a32",
+      "question_sha256": "bff0a27b2f579472"
+    },
+    {
+      "task_id": "OPS-9014-T03",
+      "scenario_id": "OPS-9014",
+      "family": "ocr_identification",
+      "template": "exact_reading",
+      "split": "development",
+      "image_sha256": "0ef37e85c032cdde1cd2ed3fcc27ad656be2f9a68837c8bddb3ba6bf163c9a32",
+      "question_sha256": "32e6199ecaa51923"
+    },
+    {
+      "task_id": "OPS-9015-T01",
+      "scenario_id": "OPS-9015",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "test",
+      "image_sha256": "b7c02d9333b5bd83d1c3642b80276d7fd30a8b88ecdb12485a9f9de4bcdb8813",
+      "question_sha256": "ad1f4cbcb2107f4a"
+    },
+    {
+      "task_id": "OPS-9015-T02",
+      "scenario_id": "OPS-9015",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "test",
+      "image_sha256": "b7c02d9333b5bd83d1c3642b80276d7fd30a8b88ecdb12485a9f9de4bcdb8813",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9015-T03",
+      "scenario_id": "OPS-9015",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "test",
+      "image_sha256": "b7c02d9333b5bd83d1c3642b80276d7fd30a8b88ecdb12485a9f9de4bcdb8813",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9016-T01",
+      "scenario_id": "OPS-9016",
+      "family": "cross_panel",
+      "template": "vibration_with_maintenance",
+      "split": "test",
+      "image_sha256": "c00de95c72461c1d0d3af86e8387255109bf2b7afe88b153062fbb3939db4aaf",
+      "question_sha256": "30fc9ce42c982d20"
+    },
+    {
+      "task_id": "OPS-9016-T02",
+      "scenario_id": "OPS-9016",
+      "family": "spatial_layout",
+      "template": "schematic_neighbour",
+      "split": "test",
+      "image_sha256": "c00de95c72461c1d0d3af86e8387255109bf2b7afe88b153062fbb3939db4aaf",
+      "question_sha256": "b54cfe726d959a3f"
+    },
+    {
+      "task_id": "OPS-9016-T03",
+      "scenario_id": "OPS-9016",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "test",
+      "image_sha256": "c00de95c72461c1d0d3af86e8387255109bf2b7afe88b153062fbb3939db4aaf",
+      "question_sha256": "a5e72f31e331d4e4"
+    },
+    {
+      "task_id": "OPS-9017-T01",
+      "scenario_id": "OPS-9017",
+      "family": "chart_trend",
+      "template": "largest_trend",
+      "split": "validation",
+      "image_sha256": "48e70697ad144451b549778db2e49210ba0781f2786961376d84b04c700a8f18",
+      "question_sha256": "00795531934ac387"
+    },
+    {
+      "task_id": "OPS-9017-T02",
+      "scenario_id": "OPS-9017",
+      "family": "ocr_identification",
+      "template": "exact_reading",
+      "split": "validation",
+      "image_sha256": "48e70697ad144451b549778db2e49210ba0781f2786961376d84b04c700a8f18",
+      "question_sha256": "5bd5d00008ddbcdf"
+    },
+    {
+      "task_id": "OPS-9017-T03",
+      "scenario_id": "OPS-9017",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "validation",
+      "image_sha256": "48e70697ad144451b549778db2e49210ba0781f2786961376d84b04c700a8f18",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9018-T01",
+      "scenario_id": "OPS-9018",
+      "family": "spatial_layout",
+      "template": "schematic_position",
+      "split": "development",
+      "image_sha256": "c323a08442bb4c6277dbb6252bbd7621fa6689ce7ef84afdc35805669d81a6cf",
+      "question_sha256": "aea2cbc6fb3d7bc5"
+    },
+    {
+      "task_id": "OPS-9018-T02",
+      "scenario_id": "OPS-9018",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "development",
+      "image_sha256": "c323a08442bb4c6277dbb6252bbd7621fa6689ce7ef84afdc35805669d81a6cf",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9018-T03",
+      "scenario_id": "OPS-9018",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "development",
+      "image_sha256": "c323a08442bb4c6277dbb6252bbd7621fa6689ce7ef84afdc35805669d81a6cf",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9019-T01",
+      "scenario_id": "OPS-9019",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "validation",
+      "image_sha256": "283ff883d1f07eeb1c83b07b7655ff7f293d35b6909070615f5409eb31053fd8",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9019-T02",
+      "scenario_id": "OPS-9019",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "validation",
+      "image_sha256": "283ff883d1f07eeb1c83b07b7655ff7f293d35b6909070615f5409eb31053fd8",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9019-T03",
+      "scenario_id": "OPS-9019",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "validation",
+      "image_sha256": "283ff883d1f07eeb1c83b07b7655ff7f293d35b6909070615f5409eb31053fd8",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9020-T01",
+      "scenario_id": "OPS-9020",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "development",
+      "image_sha256": "de973f26759f56aa8d4ccec89ed6f0c6bf329aa4d844c2cacb3b2610fac8edc7",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9020-T02",
+      "scenario_id": "OPS-9020",
+      "family": "cross_panel",
+      "template": "vibration_with_maintenance",
+      "split": "development",
+      "image_sha256": "de973f26759f56aa8d4ccec89ed6f0c6bf329aa4d844c2cacb3b2610fac8edc7",
+      "question_sha256": "30fc9ce42c982d20"
+    },
+    {
+      "task_id": "OPS-9020-T03",
+      "scenario_id": "OPS-9020",
+      "family": "threshold_reasoning",
+      "template": "status_inconsistent",
+      "split": "development",
+      "image_sha256": "de973f26759f56aa8d4ccec89ed6f0c6bf329aa4d844c2cacb3b2610fac8edc7",
+      "question_sha256": "4009113f83667326"
+    },
+    {
+      "task_id": "OPS-9021-T01",
+      "scenario_id": "OPS-9021",
+      "family": "anomaly_detection",
+      "template": "anomaly_equipment",
+      "split": "validation",
+      "image_sha256": "86268be16cc11dfbe2e90b7241b18fa5f16acfc27ea6b72ca9775f8b542a9d25",
+      "question_sha256": "fe31a1931c6398a3"
+    },
+    {
+      "task_id": "OPS-9021-T02",
+      "scenario_id": "OPS-9021",
+      "family": "spatial_layout",
+      "template": "schematic_position",
+      "split": "validation",
+      "image_sha256": "86268be16cc11dfbe2e90b7241b18fa5f16acfc27ea6b72ca9775f8b542a9d25",
+      "question_sha256": "042fb36b341f4a97"
+    },
+    {
+      "task_id": "OPS-9022-T01",
+      "scenario_id": "OPS-9022",
+      "family": "cross_panel",
+      "template": "vibration_with_maintenance",
+      "split": "test",
+      "image_sha256": "23e9c8777de955b647c19a327c0da5dbf05bf2cc057eb8649c163ed4c76ce729",
+      "question_sha256": "30fc9ce42c982d20"
+    },
+    {
+      "task_id": "OPS-9022-T02",
+      "scenario_id": "OPS-9022",
+      "family": "chart_trend",
+      "template": "decreasing_series",
+      "split": "test",
+      "image_sha256": "23e9c8777de955b647c19a327c0da5dbf05bf2cc057eb8649c163ed4c76ce729",
+      "question_sha256": "c362cc46f6583a6b"
+    },
+    {
+      "task_id": "OPS-9022-T03",
+      "scenario_id": "OPS-9022",
+      "family": "spatial_layout",
+      "template": "schematic_position",
+      "split": "test",
+      "image_sha256": "23e9c8777de955b647c19a327c0da5dbf05bf2cc057eb8649c163ed4c76ce729",
+      "question_sha256": "a13e73c67e6b4edc"
+    },
+    {
+      "task_id": "OPS-9023-T01",
+      "scenario_id": "OPS-9023",
+      "family": "spatial_layout",
+      "template": "between_equipment",
+      "split": "development",
+      "image_sha256": "cd1f52816750db91687fd86b37876b5a8ffc310a8fa685477c2bc908c859e6cb",
+      "question_sha256": "79e2c53769c9fbb6"
+    },
+    {
+      "task_id": "OPS-9023-T02",
+      "scenario_id": "OPS-9023",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "development",
+      "image_sha256": "cd1f52816750db91687fd86b37876b5a8ffc310a8fa685477c2bc908c859e6cb",
+      "question_sha256": "a5e72f31e331d4e4"
+    },
+    {
+      "task_id": "OPS-9023-T03",
+      "scenario_id": "OPS-9023",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "development",
+      "image_sha256": "cd1f52816750db91687fd86b37876b5a8ffc310a8fa685477c2bc908c859e6cb",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9024-T01",
+      "scenario_id": "OPS-9024",
+      "family": "cross_panel",
+      "template": "alarm_temperature",
+      "split": "test",
+      "image_sha256": "ed896e0eb3bdc7cca7bcaf6543f08240d1afcba8679aed549bd6353427a34152",
+      "question_sha256": "f8dfbd1475816ce4"
+    },
+    {
+      "task_id": "OPS-9026-T01",
+      "scenario_id": "OPS-9026",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "development",
+      "image_sha256": "82ee02e2311fe86ecc463c5d5e9ed7cdfc994beb2bd06f36c1455b370ced916e",
+      "question_sha256": "9180c183b86cc948"
+    },
+    {
+      "task_id": "OPS-9028-T01",
+      "scenario_id": "OPS-9028",
+      "family": "chart_trend",
+      "template": "highest_chart_current",
+      "split": "validation",
+      "image_sha256": "d67f3ad779631c770e20a177a865beb136577d834454396ad758db0b803d75fa",
+      "question_sha256": "a5e72f31e331d4e4"
+    },
+    {
+      "task_id": "OPS-9035-T01",
+      "scenario_id": "OPS-9035",
+      "family": "chart_trend",
+      "template": "largest_trend",
+      "split": "test",
+      "image_sha256": "68057ce2b473b038b4d18b281284c3046ecd14e4e2d08eaab286feb916521f46",
+      "question_sha256": "0e3bfb326f265469"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ const NAV = [
   { href: "/scenarios/", label: "Scenarios" },
   { href: "/evaluation/", label: "Evaluation" },
   { href: "/validation/", label: "Validation" },
+  { href: "/reports/", label: "Reports" },
 ];
 
 function isActive(pathname: string, href: string): boolean {

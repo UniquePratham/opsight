@@ -179,11 +179,11 @@ export default function OverviewPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
-            <p className="chart__caption">
-              On a freshly generated, never-published held-out set the model scores below the 25%
-              random-choice reference. That is the honest headline: this model does not read these
-              dashboards reliably. <a href="/evaluation/">Full evaluation</a>
+            </div>            <p className="chart__caption">              On a freshly generated, never-published held-out set the model answered 12 of 69
+              scorable tasks correctly (17.4%, 95% CI 10.2–28.0%). The interval includes the 25%
+              random-choice reference, so this does not establish below-chance performance — it
+              establishes that the model shows no reliable reading ability on these dashboards.
+              <a href="/evaluation/">Full evaluation</a>
             </p>
           </div>
         ) : null}
@@ -332,7 +332,7 @@ export default function OverviewPage() {
 
           <Panel
             title="Prediction status"
-            aside={`${summary.taskCount} requested per model`}
+            aside={`${evaluated[0]?.metrics.total_tasks ?? summary.taskCount} accepted per model`}
             footer="Correct and incorrect are model outcomes. Unparseable, timeout and provider error are not."
           >
             <StatusStack

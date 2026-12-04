@@ -69,7 +69,7 @@ All bounded local test servers stopped; no background shell remains running.
 
 | Requirement | Honest status / next action |
 |---|---|
-| Genuine question-conditioned frontier run | **Done.** `qwen2.5vl:3b` via Ollama, image + question + options. Fresh held-out set: 12/69 correct (17.4%, 95% CI 10.2–28.0%), below the 25% random-choice reference. Published split: 7/21 (33.3%). |
+| Genuine question-conditioned frontier run | **Done.** `qwen2.5vl:3b` via Ollama, image + question + options. Fresh held-out set: 12/69 correct (17.4%, 95% CI 10.2–28.0%). The interval includes the 25% random-choice reference, so this does not establish below-chance performance; it establishes no reliable reading ability. Published split: 7/21 (33.3%). |
 | Human review | 38/38 flagged cases reviewed by model inspection: 34 approved, 4 still flagged. The general 30-task pack still has zero human decisions. |
 | Unseen-test claim | **Established for the new set.** `datasets/heldout-002` was generated after the previous release: 72 tasks, 12 per family, zero shared image hashes and zero shared scenario identifiers. |
 | Historical rejected images | Retained for provenance; repaired renders require a new version and inference. |

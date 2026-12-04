@@ -89,9 +89,11 @@ export default function EvaluationPage() {
           </div>
           <p className="chart__caption">
             The fresh held-out set was generated after the previous release: 72 tasks, 12 per family, zero shared
-            images or scenario identifiers with the published dataset. Its accuracy is below the 25% random-choice
-            reference, so this model does not read these dashboards reliably. The published-split run is labelled
-            because its references were public before it ran.
+            images or scenario identifiers with the published dataset. Accuracy is 12/69 (17.4%, 95% CI
+            10.2–28.0%) and coverage is 69/72 (95.8%). The interval includes the 25% random-choice reference, so
+            the result does not establish below-chance performance; it establishes that this model shows no
+            reliable reading ability on these dashboards. The published-split run is labelled because its
+            references were public before it ran, and it is not an unseen test set.
           </p>
         </Section>
       ) : null}
