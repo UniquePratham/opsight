@@ -79,6 +79,7 @@ class FakeClient:
 
     def post(self, path: str, json: dict) -> FakeResponse:  # noqa: A002 - matches httpx
         self.calls += 1
+        self.payload = json
         return self.response
 
 
@@ -204,3 +205,48 @@ def test_extract_json_handles_fenced_and_bare_objects():
     assert extract_json('prefix {"answer": "A"} suffix') == {"answer": "A"}
     assert extract_json("no json here") is None
     assert extract_json("") is None
+
+
+def test_request_contains_image_question_options_and_provider_schema(tmp_path):
+    adapter = _adapter(_completion('{"answer":"B"}'))
+    prediction = adapter.predict(_image(tmp_path), _task())
+    payload = adapter._client.payload
+    parts = payload["messages"][1]["content"]
+    assert _task().question in parts[0]["text"]
+    assert all(option in parts[0]["text"] for option in _task().options)
+    assert parts[1]["image_url"]["url"].startswith("data:image/png;base64,")
+    assert payload["response_format"]["json_schema"]["strict"] is True
+    assert prediction.predicted_answer == _task().options[1]
+
+
+def test_error_envelope_with_success_status_is_provider_error(tmp_path):
+    prediction = _adapter(FakeResponse(200, {"error": {"message": "quota exhausted"}})).predict(_image(tmp_path), _task())
+    assert prediction.status is PredictionStatus.PROVIDER_ERROR
+
+
+def test_invalid_confidence_is_unparseable(tmp_path):
+    prediction = _adapter(_completion('{"answer":"P-204","confidence":9}')).predict(_image(tmp_path), _task())
+    assert prediction.status is PredictionStatus.UNPARSEABLE
+
+
+def test_gemini_sends_schema_and_records_explicit_abstention(tmp_path):
+    from opsight.adapters.gemini import GeminiAdapter
+    adapter = GeminiAdapter(AdapterConfig(name="gemini", model_id="test", api_key="test-key"))
+    class Client:
+        def post(self, path, json, headers):
+            self.payload = json
+            return FakeResponse(200, {"candidates": [{"content": {"parts": [{"text": '{"answer":"ABSTAIN"}'}]}}]})
+    adapter._client = Client()
+    prediction = adapter.predict(_image(tmp_path), _task())
+    assert prediction.status is PredictionStatus.ABSTAINED
+    assert adapter._client.payload["generationConfig"]["responseMimeType"] == "application/json"
+    assert adapter._client.payload["generationConfig"]["responseJsonSchema"]["required"]
+
+
+def test_retry_limit_is_enforced_without_scoring_provider_failure(tmp_path, monkeypatch):
+    from opsight.adapters import openai_compatible
+    monkeypatch.setattr(openai_compatible.time, "sleep", lambda _: None)
+    adapter = _adapter(FakeResponse(429, "rate limited"))
+    prediction = adapter.predict(_image(tmp_path), _task())
+    assert adapter._client.calls == adapter.config.max_retries + 1
+    assert prediction.status is PredictionStatus.PROVIDER_ERROR

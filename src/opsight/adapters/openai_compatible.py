@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import httpx
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..schemas import ModelMetadata, Prediction, PredictionStatus, Task
 from .base import AdapterConfig, Timer, VisionModelAdapter, normalize_answer
@@ -43,15 +44,22 @@ RESPONSE_SCHEMA = {
         "reasoning_summary": {"type": "string"},
         "confidence": {"type": "number"},
     },
-    "required": ["answer"],
+    "required": ["answer", "reasoning_summary", "confidence"],
     "additionalProperties": False,
 }
 
 ABSTAIN = "ABSTAIN"
 
 
+class StructuredDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    answer: str
+    reasoning_summary: str | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+
+
 def build_user_prompt(task: Task) -> str:
-    options = "\n".join(f"- {option}" for option in task.options)
+    options = "\n".join(f"{letter}. {option}" for letter, option in zip("ABCD", task.options))
     return f"Question: {task.question}\n\nOptions:\n{options}\n\nReturn only the JSON object."
 
 
@@ -163,6 +171,9 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
             ],
             "temperature": 0,
             "max_tokens": 200,
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": "dashboard_answer", "strict": True, "schema": RESPONSE_SCHEMA,
+            }},
         }
 
         last_error = ""
@@ -196,8 +207,14 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
 
             try:
                 body = response.json()
+                if isinstance(body, dict) and body.get("error"):
+                    return self._provider_error(task, f"provider error: {json.dumps(body['error'])[:300]}", timer.elapsed_ms)
+                if body["choices"][0]["message"].get("refusal"):
+                    return self._abstained(task, json.dumps(body), "provider refusal", timer.elapsed_ms)
                 content = body["choices"][0]["message"]["content"]
-            except (KeyError, IndexError, ValueError) as exc:
+                if not isinstance(content, str):
+                    raise ValueError("message content is not text")
+            except (KeyError, IndexError, ValueError, TypeError) as exc:
                 return self._unparseable(
                     task, response.text[:2000], f"unexpected response shape: {exc}", timer.elapsed_ms
                 )
@@ -206,6 +223,10 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
             parsed = extract_json(content)
             if parsed is None:
                 return self._unparseable(task, content, "response is not valid JSON", timer.elapsed_ms)
+            try:
+                StructuredDecision.model_validate(parsed)
+            except ValidationError as exc:
+                return self._unparseable(task, content, f"invalid decision: {exc}", timer.elapsed_ms)
 
             # An explicit refusal is a decision, not a parse failure.
             raw_answer = str(parsed.get("answer", "")).strip()

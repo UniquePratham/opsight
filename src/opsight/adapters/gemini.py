@@ -11,11 +11,12 @@ import time
 from pathlib import Path
 
 import httpx
+from pydantic import ValidationError
 
 from ..schemas import ModelMetadata, Prediction, Task
 from .base import AdapterConfig, Timer, VisionModelAdapter, normalize_answer
 from .capabilities import GEMINI, ModelCapabilities
-from .openai_compatible import SYSTEM_PROMPT, build_user_prompt, extract_json
+from .openai_compatible import ABSTAIN, RESPONSE_SCHEMA, SYSTEM_PROMPT, StructuredDecision, build_user_prompt, extract_json
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta"
 
@@ -89,7 +90,8 @@ class GeminiAdapter(VisionModelAdapter):
                     ],
                 }
             ],
-            "generationConfig": {"temperature": 0, "maxOutputTokens": 200},
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 200,
+                                 "responseMimeType": "application/json", "responseJsonSchema": RESPONSE_SCHEMA},
         }
         url = f"{API_ROOT}/models/{self.config.model_id}:generateContent"
 
@@ -126,8 +128,12 @@ class GeminiAdapter(VisionModelAdapter):
 
             try:
                 body = response.json()
+                if isinstance(body, dict) and body.get("error"):
+                    return self._provider_error(task, f"provider error: {body['error']}", timer.elapsed_ms)
                 content = body["candidates"][0]["content"]["parts"][0]["text"]
-            except (KeyError, IndexError, ValueError) as exc:
+                if not isinstance(content, str):
+                    raise ValueError("candidate content is not text")
+            except (KeyError, IndexError, ValueError, TypeError) as exc:
                 return self._unparseable(
                     task, response.text[:2000], f"unexpected response shape: {exc}", timer.elapsed_ms
                 )
@@ -135,6 +141,12 @@ class GeminiAdapter(VisionModelAdapter):
             parsed = extract_json(content)
             if parsed is None:
                 return self._unparseable(task, content, "response is not valid JSON", timer.elapsed_ms)
+            try:
+                decision = StructuredDecision.model_validate(parsed)
+            except ValidationError as exc:
+                return self._unparseable(task, content, f"invalid decision: {exc}", timer.elapsed_ms)
+            if decision.answer.upper() == ABSTAIN:
+                return self._abstained(task, content, "model declined to answer", timer.elapsed_ms)
 
             answer = normalize_answer(str(parsed.get("answer", "")), task.options)
             if answer is None:

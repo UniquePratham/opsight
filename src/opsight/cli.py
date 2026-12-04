@@ -147,6 +147,7 @@ def evaluate(
     models: str = typer.Option("mirage", help="Comma-separated model names from configs/models.yaml."),
     output: Path = typer.Option(Path("runs/latest"), help="Run output directory."),
     limit: int = typer.Option(0, help="Evaluate at most N tasks (0 = all)."),
+    split: str = typer.Option("", help="Scenario split: development, validation or test; blank means all."),
     log_level: str = typer.Option("INFO", help="Log level."),
 ) -> None:
     """Evaluate one or more models against a dataset."""
@@ -154,6 +155,15 @@ def evaluate(
     config = load_config()
 
     packages = load_dataset(dataset / "tasks")
+    if split:
+        from .generator.quotas import Split, assign_split
+
+        try:
+            selected_split = Split(split)
+        except ValueError as exc:
+            raise typer.BadParameter("split must be development, validation or test") from exc
+        scenarios = load_scenarios(dataset / "scenarios")
+        packages = [p for p in packages if assign_split(scenarios[p.task.scenario_id]) is selected_split]
     if not packages:
         raise typer.BadParameter(f"no tasks found under {dataset / 'tasks'}")
     if limit:

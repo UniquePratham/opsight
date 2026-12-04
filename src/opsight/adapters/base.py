@@ -71,6 +71,7 @@ class VisionModelAdapter(abc.ABC):
             model=self.config.name,
             status=PredictionStatus.UNSUPPORTED,
             error=reason,
+            input_mode=self.get_capabilities().input_mode,
         )
 
     def _provider_error(self, task: Task, reason: str, latency_ms: float | None = None) -> Prediction:
@@ -80,6 +81,7 @@ class VisionModelAdapter(abc.ABC):
             status=PredictionStatus.PROVIDER_ERROR,
             error=reason,
             latency_ms=latency_ms,
+            input_mode=self.get_capabilities().input_mode,
         )
 
     def _timeout(self, task: Task, reason: str, latency_ms: float | None = None) -> Prediction:
@@ -89,6 +91,7 @@ class VisionModelAdapter(abc.ABC):
             status=PredictionStatus.TIMEOUT,
             error=reason,
             latency_ms=latency_ms,
+            input_mode=self.get_capabilities().input_mode,
         )
 
     def _abstained(self, task: Task, raw: str, reason: str, latency_ms: float | None = None) -> Prediction:
