@@ -23,7 +23,7 @@ def _adapter_config(model: ModelConfig) -> AdapterConfig:
         name=model.name,
         model_id=model.model_id,
         base_url=model.base_url,
-        api_key=api_key or None,
+        api_key=api_key or model.api_key or None,
         timeout=model.timeout,
         max_retries=model.max_retries,
         requests_per_minute=model.requests_per_minute,

@@ -58,6 +58,8 @@ class ModelConfig:
     model_id: str | None = None
     base_url: str | None = None
     api_key_env: str | None = None
+    api_key: str | None = None
+    """A literal key for a local endpoint that ignores it. Never used for a hosted provider."""
     timeout: float = 60.0
     max_retries: int = 2
     requests_per_minute: int = 60
@@ -105,6 +107,7 @@ def load_config(config_dir: Path | None = None) -> AppConfig:
             model_id=spec.get("model_id") or os.environ.get(spec.get("model_id_env", ""), None),
             base_url=spec.get("base_url") or os.environ.get(spec.get("base_url_env", ""), None),
             api_key_env=spec.get("api_key_env"),
+            api_key=spec.get("api_key"),
             timeout=float(spec.get("timeout", os.environ.get("OPSIGHT_REQUEST_TIMEOUT", 60))),
             max_retries=int(spec.get("max_retries", os.environ.get("OPSIGHT_MAX_RETRIES", 2))),
             requests_per_minute=int(

@@ -203,14 +203,26 @@ def scenario_fingerprint(scenario: Scenario) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
-def assign_split(scenario: Scenario, *, test_fraction: float = 0.2, validation_fraction: float = 0.15) -> Split:
+def assign_split(
+    scenario: Scenario,
+    *,
+    test_fraction: float = 0.2,
+    validation_fraction: float = 0.15,
+    salt: str = "",
+) -> Split:
     """Assign a split by scenario, deterministically.
 
     Splitting by scenario rather than by task is what prevents two questions about the same
     dashboard from landing on opposite sides of a boundary, which would leak the image into
     the test set.
+
+    ``salt`` versions the assignment. A published test split cannot be reused as an
+    undisclosed one, so a new release changes the salt and gets a genuinely different
+    partition of the same scenarios rather than a relabelled copy of the old one.
     """
     digest = scenario_fingerprint(scenario)
+    if salt:
+        digest = hashlib.sha256(f"{salt}|{digest}".encode()).hexdigest()[:16]
     bucket = int(digest[:8], 16) / 0xFFFFFFFF
     if bucket < test_fraction:
         return Split.TEST

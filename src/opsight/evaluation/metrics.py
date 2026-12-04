@@ -66,6 +66,7 @@ class ModelMetrics:
     recorded: int = 0
     scorable: int = 0
     correct: int = 0
+    excluded: int = 0
     status_counts: dict[str, int] = field(default_factory=dict)
     latencies_ms: list[float] = field(default_factory=list)
     costs_usd: list[float] = field(default_factory=list)
@@ -167,6 +168,7 @@ class ModelMetrics:
             "requested": self.total_tasks,
             "attempted": self.attempted,
             "recorded": self.recorded,
+            "excluded": self.excluded,
             "not_attempted": self.total_tasks - self.attempted,
             "successful_predictions": self.scorable,
             "incorrect": self.scorable - self.correct,
@@ -203,11 +205,22 @@ def compute_metrics(
     *,
     input_mode: str | None = None,
     experiment_kind: str | None = None,
+    excluded: set[str] | None = None,
 ) -> ModelMetrics:
-    """Aggregate predictions into metrics, keyed by the task they belong to."""
+    """Aggregate predictions into metrics, keyed by the task they belong to.
+
+    ``excluded`` names tasks the validation audit rejected. They are removed from every
+    denominator before aggregation, so a generated task that failed validation can never
+    contribute to accuracy, coverage or a per-family rate. The exclusion is counted and
+    reported rather than silently dropped.
+    """
+    excluded = excluded or set()
     by_task = {package.task.task_id: package for package in packages}
     if len(by_task) != len(packages):
         raise ValueError("duplicate requested task IDs")
+    unknown = excluded - set(by_task)
+    if unknown:
+        raise ValueError(f"excluded tasks are not in the requested set: {sorted(unknown)[:3]}")
     seen: set[str] = set()
     for prediction in predictions:
         if prediction.task_id not in by_task:
@@ -227,15 +240,23 @@ def compute_metrics(
     experiment_kind = experiment_kind or next(iter(kinds), None)
     metrics = ModelMetrics(
         model=model,
-        total_tasks=len(packages),
+        total_tasks=len(packages) - len(excluded),
         recorded=len(predictions),
-        attempted=sum(p.status not in (PredictionStatus.UNSUPPORTED, PredictionStatus.SKIPPED) for p in predictions),
+        attempted=sum(
+            p.status not in (PredictionStatus.UNSUPPORTED, PredictionStatus.SKIPPED)
+            and p.task_id not in excluded
+            for p in predictions
+        ),
+        excluded=len(excluded),
         input_mode=input_mode,
         experiment_kind=experiment_kind,
     )
 
     for prediction in predictions:
         package = by_task[prediction.task_id]
+        if prediction.task_id in excluded:
+            metrics.status_counts["excluded"] = metrics.status_counts.get("excluded", 0) + 1
+            continue
         status = prediction.status.value
         metrics.status_counts[status] = metrics.status_counts.get(status, 0) + 1
 

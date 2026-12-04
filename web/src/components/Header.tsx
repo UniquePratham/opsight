@@ -43,11 +43,17 @@ export function Header({ taskCount }: { taskCount: number }) {
         <div className="shell header__inner">
           <Link className="brand" href="/" aria-label="OpsSight home">
             <span className="brand__mark" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <rect x="1" y="1" width="4" height="4" fill="currentColor" />
-                <rect x="7" y="1" width="4" height="4" fill="currentColor" opacity="0.55" />
-                <rect x="1" y="7" width="4" height="4" fill="currentColor" opacity="0.55" />
-                <rect x="7" y="7" width="4" height="4" fill="currentColor" />
+              {/* Viewfinder brackets around an aperture: the product reads a rendered
+                  dashboard and checks what is actually visible inside the frame. */}
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M2 6.5V3.5A1.5 1.5 0 0 1 3.5 2h3M13.5 2h3A1.5 1.5 0 0 1 18 3.5v3M18 13.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M6.5 18h-3A1.5 1.5 0 0 1 2 16.5v-3"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="square"
+                />
+                <circle cx="10" cy="10" r="3.1" stroke="currentColor" strokeWidth="1.6" />
+                <circle cx="10" cy="10" r="1.05" fill="currentColor" />
               </svg>
             </span>
             <span className="brand__name">OpsSight</span>

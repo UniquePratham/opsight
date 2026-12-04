@@ -29,8 +29,9 @@ const STATUS_ORDER = [
 export default function EvaluationPage() {
   const { models, research } = dataset;
   const evaluated = models.filter((model) => !model.skipped);
-  const sectionIndex = (offset: number) => String(evaluated.length + offset).padStart(2, "0");
+  const sectionIndex = (offset: number) => String(evaluated.length + offset + 1).padStart(2, "0");
   const comparisonSections = research?.comparisons.length ? 1 : 0;
+  const frontierSections = dataset.frontierRuns.length > 0 ? 1 : 0;
 
   return (
     <>
@@ -39,8 +40,62 @@ export default function EvaluationPage() {
         title="Evaluation"
         lede="Accuracy is computed over scorable predictions only. An abstention, a timeout or a provider error is reported in its own bucket and never counted as a wrong answer. Every figure carries its sample size and a Wilson score interval."
       />
-      <p className="chart__caption">Active run <code>{dataset.activeRunId}</code> · {dataset.benchmark.benchmark_version} · {dataset.summary.taskCount} requested tasks per evaluated mode.</p>
-      {dataset.frontier ? <p className="prose">Question-conditioned frontier evaluation: <strong>not run</strong>. {dataset.frontier.requested_tasks} test tasks selected; {dataset.frontier.raw_predictions} raw predictions. Provider credentials and model identifiers are required.</p> : null}
+      <p className="chart__caption">Active run <code>{dataset.activeRunId}</code> · {dataset.benchmark.benchmark_version} · {dataset.summary.taskCount} generated tasks, {dataset.research?.validation.scoring_population ?? dataset.summary.taskCount} accepted after audit.</p>
+      {dataset.frontierRuns.length > 0 ? (
+        <Section
+          index="01"
+          title="Question-conditioned vision model"
+          note="real run, image + question + options"
+          lede="A local vision model received the dashboard image, the question and the four options. It is the only question-conditioned experiment here, so it is the only one that measures visual reasoning rather than option discrimination. Both runs are reported with their own population and disclosure."
+        >
+          <div className="table-wrap">
+            <table className="table--lead">
+              <thead>
+                <tr>
+                  <th scope="col">Run</th>
+                  <th scope="col">Model</th>
+                  <th scope="col" className="num">Correct / scorable</th>
+                  <th scope="col" className="num">Accuracy</th>
+                  <th scope="col" className="num">Coverage</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dataset.frontierRuns.map((run) => (
+                  <tr key={run.label}>
+                    <td>
+                      <span className="strong">{run.label}</span>
+                      <div className="faint" style={{ fontSize: 10.5, marginTop: 2 }}>{run.disclosure}</div>
+                    </td>
+                    <td>
+                      <span className="mono">{run.model_id ?? run.model}</span>
+                      <div className="faint" style={{ fontSize: 10.5, marginTop: 2 }}>{run.input_mode}</div>
+                    </td>
+                    <td className="num">{run.correct} / {run.scorable}</td>
+                    <td className="num">
+                      {formatPercent(run.accuracy.value, 1)}
+                      <div className="faint" style={{ fontSize: 10.5 }}>
+                        {run.accuracy.ci_low != null ? `CI ${Math.round(run.accuracy.ci_low * 100)}\u2013${Math.round((run.accuracy.ci_high ?? 0) * 100)}%` : ""}
+                      </div>
+                    </td>
+                    <td className="num">{formatPercent(run.coverage.value, 1)}</td>
+                    <td className="faint" style={{ fontSize: 10.5 }}>
+                      {Object.entries(run.status_counts).map(([status, count]) => `${count} ${status}`).join(" \u00b7 ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="chart__caption">
+            The fresh held-out set was generated after the previous release: 72 tasks, 12 per family, zero shared
+            images or scenario identifiers with the published dataset. Its accuracy is below the 25% random-choice
+            reference, so this model does not read these dashboards reliably. The published-split run is labelled
+            because its references were public before it ran.
+          </p>
+        </Section>
+      ) : null}
+      {dataset.frontier ? <p className="prose">Earlier frontier attempt: <strong>not run</strong>. {dataset.frontier.requested_tasks} test tasks selected; {dataset.frontier.raw_predictions} raw predictions. Provider credentials and model identifiers were absent.</p> : null}
 
       {evaluated.length === 0 ? (
         <div className="empty" style={{ marginTop: "var(--space-8)" }}>
@@ -54,7 +109,7 @@ export default function EvaluationPage() {
       {evaluated.length > 0 ? (
         <>
           <Section
-            index="01"
+            index="02"
             title="Separate baseline experiments"
             note="accuracy with 95% intervals"
             lede="Decision-form option discrimination and OCR matching use incompatible input modes. The summaries below are separate experiments, not a ranking or paired reasoning comparison."
@@ -120,7 +175,7 @@ export default function EvaluationPage() {
             return (
               <Section
                 key={model.name}
-                index={`0${modelIndex + 2}`}
+                index={`0${modelIndex + 3}`}
                 title={model.name}
                 note={<Badge tone="neutral">{model.provider}</Badge>}
                 lede={model.notes}

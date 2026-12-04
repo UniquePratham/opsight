@@ -191,6 +191,28 @@ def test_server_error_is_provider_error(tmp_path):
     assert prediction.is_infrastructure_failure is True
 
 
+def test_empty_completion_is_a_provider_error_not_a_parse_failure(tmp_path):
+    """A 200 with no content and zero tokens is an aborted generation.
+
+    Ollama reports a token-repeat abort this way. Recording it as unparseable would blame
+    the model's formatting for an infrastructure failure and hide the real cause.
+    """
+    adapter = _adapter(
+        FakeResponse(
+            200,
+            {
+                "choices": [{"message": {"content": ""}, "finish_reason": None}],
+                "usage": {"prompt_tokens": 0, "completion_tokens": 0},
+            },
+        )
+    )
+    prediction = adapter.predict(_image(tmp_path), _task())
+
+    assert prediction.status is PredictionStatus.PROVIDER_ERROR
+    assert prediction.is_infrastructure_failure is True
+    assert "empty completion" in (prediction.error or "")
+
+
 def test_missing_credentials_reports_unsupported(tmp_path):
     adapter = OpenAICompatibleAdapter(AdapterConfig(name="f", model_id=None, api_key=None))
     prediction = adapter.predict(_image(tmp_path), _task())

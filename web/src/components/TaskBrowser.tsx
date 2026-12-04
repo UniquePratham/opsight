@@ -302,6 +302,17 @@ export function TaskBrowser() {
 }
 
 function TaskRow({ task }: { task: Task }) {
+  // The question is what a reader scans for, so it leads. Status is one quiet line
+  // beneath it: repeating "reference withheld" on all 84 test rows as a badge made the
+  // labels louder than the content.
+  const status = [
+    task.split,
+    task.access === "protected_test" ? "reference withheld" : null,
+    task.valid === false ? "rejected by audit" : null,
+  ]
+    .filter(Boolean)
+    .join(" \u00b7 ");
+
   return (
     <Link className="taskrow" href={`/tasks/${task.taskId}/`}>
       <span className="taskrow__thumb">
@@ -316,18 +327,33 @@ function TaskRow({ task }: { task: Task }) {
       </span>
 
       <span className="taskrow__main">
-        <span className="taskrow__id">
-          {task.taskId}
-          <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
-          {task.crossPanel ? <Badge tone="info">cross-panel</Badge> : null}
-          {task.split ? <Badge tone="neutral">{task.split}</Badge> : null}
-          {task.access === "protected_test" ? <Badge tone="warning">reference withheld</Badge> : null}
-          {task.valid === false ? <Badge tone="critical">rejected</Badge> : null}
-        </span>
         <span className="taskrow__question">{task.question}</span>
+        <span className="taskrow__meta">
+          <span className="mono">{task.taskId}</span>
+          <span className="taskrow__sep" aria-hidden="true">
+            /
+          </span>
+          <span>{familyShort(task.family)}</span>
+          <span className="taskrow__sep" aria-hidden="true">
+            /
+          </span>
+          <span>{task.difficulty}</span>
+          {task.crossPanel ? (
+            <>
+              <span className="taskrow__sep" aria-hidden="true">
+                /
+              </span>
+              <span>cross-panel</span>
+            </>
+          ) : null}
+          {status ? (
+            <span className={task.valid === false ? "taskrow__status is-rejected" : "taskrow__status"}>
+              {status}
+            </span>
+          ) : null}
+        </span>
       </span>
 
-      <span className="taskrow__family">{familyShort(task.family)}</span>
       <span className="taskrow__layout">{task.layout}</span>
     </Link>
   );

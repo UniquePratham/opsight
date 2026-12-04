@@ -46,21 +46,30 @@ def test_the_manifest_agrees_with_the_dataset(site):
     assert research["manifest"]["task_count"] == research["dataset"]["tasks"]
 
 
-def test_every_model_was_evaluated_on_the_active_dataset(site):
-    """A model evaluated on a different task count is a stale result.
+def test_every_model_was_evaluated_on_the_accepted_dataset(site):
+    """A model evaluated on a different population is a stale result.
 
     This is the exact defect that shipped once: 302 tasks on the overview, 120-task
-    model metrics on the evaluation page.
+    model metrics on the evaluation page. The population is the accepted set — generated
+    tasks minus the ones the validation audit rejected — because a rejected task must not
+    contribute to an accuracy denominator.
     """
     research = site.get("research")
     if not research or not research.get("models"):
         pytest.skip("no research bundle with models")
 
-    active = research["dataset"]["tasks"]
+    generated = research["dataset"]["tasks"]
+    rejected = research["validation"]["invalid"]
+    accepted = research["validation"]["scoring_population"]
+    assert accepted == generated - rejected
     for model in research["models"]:
-        assert model["metrics"]["total_tasks"] == active, (
+        assert model["metrics"]["total_tasks"] == accepted, (
             f"{model['model']} was evaluated on {model['metrics']['total_tasks']} tasks "
-            f"but the active dataset has {active}"
+            f"but the accepted population is {accepted}"
+        )
+        assert model["metrics"]["excluded"] == rejected, (
+            f"{model['model']} excluded {model['metrics']['excluded']} tasks, "
+            f"but the audit rejected {rejected}"
         )
 
 

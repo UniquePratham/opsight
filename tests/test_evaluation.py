@@ -80,6 +80,39 @@ def _prediction(status: PredictionStatus, answer: str | None = None, task_id: st
     return Prediction(task_id=task_id, model="test", status=status, predicted_answer=answer)
 
 
+def test_rejected_tasks_are_excluded_from_the_scoring_population():
+    """A task the audit rejects must not contribute to any accuracy denominator.
+
+    The release advertised 309 generated tasks while only 304 passed validation, yet the
+    model metrics still divided by 309. That mixes a generated population with an accepted
+    one, so a rejected task could be scored correct and inflate the headline.
+    """
+    accepted = _package("OPS-0001-T01")
+    rejected = _package("OPS-0002-T01")
+    predictions = [
+        _prediction(PredictionStatus.CORRECT, "P-204", "OPS-0001-T01"),
+        _prediction(PredictionStatus.CORRECT, "P-204", "OPS-0002-T01"),
+    ]
+    metrics = compute_metrics("test", [accepted, rejected], predictions, excluded={"OPS-0002-T01"})
+    assert metrics.total_tasks == 1
+    assert metrics.scorable == 1
+    assert metrics.correct == 1
+    assert metrics.excluded == 1
+    assert metrics.status_counts.get("excluded") == 1
+    assert len(metrics.by_family.get("ocr_identification", [])) == 1
+
+
+def test_excluded_task_cannot_be_scored_correct():
+    """An excluded prediction is recorded as excluded, never as a correct answer."""
+    accepted = _package("OPS-0001-T01")
+    rejected = _package("OPS-0002-T01")
+    predictions = [_prediction(PredictionStatus.CORRECT, "P-204", "OPS-0002-T01")]
+    metrics = compute_metrics("test", [accepted, rejected], predictions, excluded={"OPS-0002-T01"})
+    assert metrics.correct == 0
+    assert metrics.scorable == 0
+    assert metrics.accuracy.value is None
+
+
 # -- scoring ---------------------------------------------------------------------
 def test_correct_answer_is_scored_correct():
     package = _package()

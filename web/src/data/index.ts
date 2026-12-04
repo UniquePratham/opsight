@@ -161,6 +161,26 @@ export type Dataset = {
   benchmark: {benchmark_version: string; dataset_fingerprint: string; task_count: number; scenario_count: number; split_counts: Record<string, number>};
   activeRunId: string;
   frontier: {status: string; requested_tasks: number; raw_predictions: number; reason: string} | null;
+  frontierRuns: Array<{
+    label: string;
+    run_id: string;
+    model: string;
+    model_id: string | null;
+    provider: string;
+    input_mode: string | null;
+    experiment_kind: string | null;
+    question_conditioned: boolean | null;
+    requested: number;
+    attempted: number;
+    scorable: number;
+    correct: number;
+    accuracy: Rate;
+    coverage: Rate;
+    status_counts: Record<string, number>;
+    latency: {n: number; mean_ms: number | null; median_ms: number | null; p95_ms: number | null};
+    by_family: Record<string, Rate>;
+    disclosure: string;
+  }>;
   history: Array<{label: string; run_id: string; task_count: number; models: Array<{name: string; metrics: ModelMetrics}>}>;
   summary: Summary;
   tasks: Task[];
@@ -199,7 +219,8 @@ export type Research = {
     registry: Array<{id: string; name: string; description: string; inputs: string[]; criterion: string; version: string; implementation: string; test: string}>;
     check_summary: Record<string, Record<string, number>>;
     review_required: number;
-    results: Array<{
+    rejected_task_ids: string[];
+    scoring_population: number;    results: Array<{
       task_id: string;
       valid: boolean;
       checks: string[];
@@ -285,6 +306,16 @@ export type Research = {
     }>;
   };
   review: {
+    total_tasks: number;
+    reviewed: number;
+    coverage: number | null;
+    approved: number;
+    rejected: number;
+    flagged: number;
+    acceptance_rate: number | null;
+    decisions: number;
+  };
+  flagged_review: {
     total_tasks: number;
     reviewed: number;
     coverage: number | null;

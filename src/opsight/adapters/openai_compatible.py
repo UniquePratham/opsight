@@ -214,6 +214,17 @@ class OpenAICompatibleAdapter(VisionModelAdapter):
                 content = body["choices"][0]["message"]["content"]
                 if not isinstance(content, str):
                     raise ValueError("message content is not text")
+                # A provider can answer 200 with an empty message when it aborts generation
+                # (Ollama reports "token repeat limit reached" this way, with zero usage).
+                # That is an infrastructure failure, not a parse failure: recording it as
+                # unparseable would blame the model's formatting for a provider abort.
+                usage = body.get("usage") or {}
+                if not content.strip() and not (usage.get("completion_tokens") or 0):
+                    return self._provider_error(
+                        task,
+                        "provider returned an empty completion (generation aborted)",
+                        timer.elapsed_ms,
+                    )
             except (KeyError, IndexError, ValueError, TypeError) as exc:
                 return self._unparseable(
                     task, response.text[:2000], f"unexpected response shape: {exc}", timer.elapsed_ms

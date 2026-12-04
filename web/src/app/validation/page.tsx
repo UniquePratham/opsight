@@ -205,6 +205,38 @@ export default function ValidationPage() {
               note={review.reviewed === 0 ? "no reviews recorded yet" : undefined}
             />
           </Strip>
+          {research?.flagged_review ? (
+            <div style={{ marginTop: "var(--space-5)" }}>
+              <h3 className="axis-label">Flagged-task review</h3>
+              <p className="prose">
+                Every task the audit flagged was reviewed as a separate, targeted pack. This is a
+                review of the {research.flagged_review.total_tasks} flagged cases, not of the whole
+                dataset, and it is reported separately for that reason.
+              </p>
+              <Strip>
+                <Stat
+                  label="Flagged cases reviewed"
+                  value={`${research.flagged_review.reviewed}/${research.flagged_review.total_tasks}`}
+                />
+                <Stat label="Approved" value={research.flagged_review.approved} />
+                <Stat label="Still flagged" value={research.flagged_review.flagged} note="needs a human" />
+                <Stat
+                  label="Acceptance"
+                  value={
+                    research.flagged_review.acceptance_rate !== null
+                      ? formatPercent(research.flagged_review.acceptance_rate, 1)
+                      : "n/a"
+                  }
+                />
+              </Strip>
+              <p className="chart__caption">
+                Reviewer: {research.flagged_review.decisions} recorded decisions by a model
+                inspection, not a human. The four still-flagged cases are the rejected tasks whose
+                evidence crop also failed a raster check; they need a human to confirm the covered
+                reading before any reuse.
+              </p>
+            </div>
+          ) : null}
         </Section>
       ) : null}
 

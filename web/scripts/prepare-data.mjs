@@ -167,8 +167,17 @@ for (const model of models) {
   if (!canonical || JSON.stringify(canonical.metrics) !== JSON.stringify(model.metrics)) {
     throw new Error(`Contradictory metrics for ${model.name}`);
   }
-  if (!model.skipped && model.metrics.total_tasks !== tasks.length) {
-    throw new Error(`Stale run for ${model.name}: ${model.metrics.total_tasks} versus ${tasks.length} tasks`);
+  // Metrics are computed over the accepted population: generated tasks minus the ones the
+  // validation audit rejected. Asserting equality with the generated count would force a
+  // rejected task back into the denominator.
+  const accepted = tasks.length - research.validation.invalid;
+  if (!model.skipped && model.metrics.total_tasks !== accepted) {
+    throw new Error(
+      `Stale run for ${model.name}: ${model.metrics.total_tasks} scored versus ${accepted} accepted tasks`,
+    );
+  }
+  if (!model.skipped && model.metrics.excluded !== research.validation.invalid) {
+    throw new Error(`Exclusion count for ${model.name} does not match the audit`);
   }
 }
 const researchTasksPath = join(researchDir, "tasks.json");
@@ -285,6 +294,7 @@ const publicData = {
       benchmark: readJson(join(reportDir, "benchmark_manifest.json")),
       activeRunId: report.run_id,
       frontier: report.frontier,
+      frontierRuns: report.frontier_runs ?? [],
       history: readJson(join(reportDir, "history.json")),
 };
 validatePublicData(publicData);

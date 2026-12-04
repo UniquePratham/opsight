@@ -9,102 +9,104 @@
         "model": "mirage",
         "input_mode": "constrained_decision",
         "experiment_kind": "option_discrimination",
-        "total_tasks": 309,
-        "requested": 309,
-        "attempted": 309,
+        "total_tasks": 304,
+        "requested": 304,
+        "attempted": 304,
         "recorded": 309,
+        "excluded": 5,
         "not_attempted": 0,
-        "successful_predictions": 88,
+        "successful_predictions": 86,
         "incorrect": 59,
-        "scorable": 88,
-        "correct": 29,
+        "scorable": 86,
+        "correct": 27,
         "accuracy": {
-          "value": 0.32954545454545453,
-          "successes": 29,
-          "n": 88,
-          "ci_low": 0.240276916679746,
-          "ci_high": 0.4330737218108727
+          "value": 0.313953488372093,
+          "successes": 27,
+          "n": 86,
+          "ci_low": 0.22561154650050072,
+          "ci_high": 0.4182060168554501
         },
         "coverage": {
-          "value": 0.284789644012945,
-          "successes": 88,
-          "n": 309,
-          "ci_low": 0.23735074956859326,
-          "ci_high": 0.33751397430444674
+          "value": 0.28289473684210525,
+          "successes": 86,
+          "n": 304,
+          "ci_low": 0.23521627027421257,
+          "ci_high": 0.33599177957999815
         },
         "exact_match_rate": {
-          "value": 0.09385113268608414,
-          "successes": 29,
-          "n": 309,
-          "ci_low": 0.06614023842799216,
-          "ci_high": 0.13153679685120345
+          "value": 0.08881578947368421,
+          "successes": 27,
+          "n": 304,
+          "ci_low": 0.06175639601696326,
+          "ci_high": 0.1261376377978298
         },
         "parse_rate": {
           "value": 1.0,
-          "successes": 309,
-          "n": 309,
-          "ci_low": 0.9877203031821855,
-          "ci_high": 1.0
+          "successes": 304,
+          "n": 304,
+          "ci_low": 0.9875208548812114,
+          "ci_high": 0.9999999999999999
         },
         "response_validity": {
           "value": 1.0,
-          "successes": 309,
-          "n": 309,
-          "ci_low": 0.9877203031821855,
-          "ci_high": 1.0
+          "successes": 304,
+          "n": 304,
+          "ci_low": 0.9875208548812114,
+          "ci_high": 0.9999999999999999
         },
         "abstention_rate": {
-          "value": 0.7152103559870551,
-          "successes": 221,
-          "n": 309,
-          "ci_low": 0.6624860256955534,
-          "ci_high": 0.7626492504314069
+          "value": 0.7171052631578947,
+          "successes": 218,
+          "n": 304,
+          "ci_low": 0.6640082204200017,
+          "ci_high": 0.7647837297257873
         },
         "invalid_output_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "failure_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "timeout_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "provider_error_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "unsupported_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "status_counts": {
           "incorrect": 59,
-          "correct": 29,
-          "abstained": 221
+          "correct": 27,
+          "abstained": 218,
+          "excluded": 5
         },
         "latency": {
-          "n": 309,
-          "mean_ms": 16062.321520065094,
-          "median_ms": 4142.6337999873795,
-          "p95_ms": 70606.13953999698
+          "n": 304,
+          "mean_ms": 16255.063202631916,
+          "median_ms": 4140.613399998983,
+          "p95_ms": 71407.68226500356
         },
         "cost": {
           "n": 0,
@@ -127,18 +129,18 @@
             "ci_high": 0.769280067791163
           },
           "cross_panel": {
-            "value": 0.3076923076923077,
-            "successes": 12,
-            "n": 39,
-            "ci_low": 0.1856575344598306,
-            "ci_high": 0.464215486155646
+            "value": 0.2894736842105263,
+            "successes": 11,
+            "n": 38,
+            "ci_low": 0.17003106263656131,
+            "ci_high": 0.44757438266189764
           },
           "ocr_identification": {
-            "value": 0.38095238095238093,
-            "successes": 8,
-            "n": 21,
-            "ci_low": 0.20750767797982506,
-            "ci_high": 0.5912170418449848
+            "value": 0.35,
+            "successes": 7,
+            "n": 20,
+            "ci_low": 0.18118954786794464,
+            "ci_high": 0.5671494897805354
           },
           "spatial_layout": {
             "value": 0.3333333333333333,
@@ -157,18 +159,18 @@
         },
         "by_difficulty": {
           "easy": {
-            "value": 0.38095238095238093,
-            "successes": 8,
-            "n": 21,
-            "ci_low": 0.20750767797982506,
-            "ci_high": 0.5912170418449848
+            "value": 0.35,
+            "successes": 7,
+            "n": 20,
+            "ci_low": 0.18118954786794464,
+            "ci_high": 0.5671494897805354
           },
           "hard": {
-            "value": 0.3392857142857143,
-            "successes": 19,
-            "n": 56,
-            "ci_low": 0.22919799319334652,
-            "ci_high": 0.4700079103921191
+            "value": 0.32727272727272727,
+            "successes": 18,
+            "n": 55,
+            "ci_low": 0.21812895688825168,
+            "ci_high": 0.45897023823900523
           },
           "medium": {
             "value": 0.18181818181818182,
@@ -201,11 +203,11 @@
             "ci_high": 0.7333526542559703
           },
           "grid": {
-            "value": 0.25,
-            "successes": 4,
-            "n": 16,
-            "ci_low": 0.10181901984237346,
-            "ci_high": 0.49498768929398645
+            "value": 0.14285714285714285,
+            "successes": 2,
+            "n": 14,
+            "ci_low": 0.040093073737921175,
+            "ci_high": 0.39941907763863693
           },
           "multi_column": {
             "value": 0.26666666666666666,
@@ -224,11 +226,11 @@
         },
         "by_resolution": {
           "1280x720": {
-            "value": 0.30434782608695654,
-            "successes": 7,
-            "n": 23,
-            "ci_low": 0.15603828020972454,
-            "ci_high": 0.5086612906057261
+            "value": 0.23809523809523808,
+            "successes": 5,
+            "n": 21,
+            "ci_low": 0.10627856389112261,
+            "ci_high": 0.45091581972345923
           },
           "1440x900": {
             "value": 0.3333333333333333,
@@ -247,18 +249,18 @@
         },
         "by_complexity": {
           "dense": {
-            "value": 0.29411764705882354,
-            "successes": 10,
-            "n": 34,
-            "ci_low": 0.16834452609931952,
-            "ci_high": 0.4616922588146376
+            "value": 0.2727272727272727,
+            "successes": 9,
+            "n": 33,
+            "ci_low": 0.15067272656322814,
+            "ci_high": 0.44217883254386814
           },
           "moderate": {
-            "value": 0.3684210526315789,
-            "successes": 14,
-            "n": 38,
-            "ci_low": 0.23384013155413794,
-            "ci_high": 0.5271632717573987
+            "value": 0.35135135135135137,
+            "successes": 13,
+            "n": 37,
+            "ci_low": 0.2182540663110087,
+            "ci_high": 0.5124127048243043
           },
           "simple": {
             "value": 0.3125,
@@ -270,18 +272,18 @@
         },
         "by_cross_panel": {
           "cross_panel": {
-            "value": 0.3076923076923077,
-            "successes": 12,
-            "n": 39,
-            "ci_low": 0.1856575344598306,
-            "ci_high": 0.464215486155646
+            "value": 0.2894736842105263,
+            "successes": 11,
+            "n": 38,
+            "ci_low": 0.17003106263656131,
+            "ci_high": 0.44757438266189764
           },
           "single_panel": {
-            "value": 0.3469387755102041,
-            "successes": 17,
-            "n": 49,
-            "ci_low": 0.2292420960931444,
-            "ci_high": 0.4868906478056021
+            "value": 0.3333333333333333,
+            "successes": 16,
+            "n": 48,
+            "ci_low": 0.2167660137089678,
+            "ci_high": 0.47460153667527943
           }
         }
       }
@@ -292,10 +294,11 @@
         "model": "mirage-ocr",
         "input_mode": "ocr_only",
         "experiment_kind": "ocr",
-        "total_tasks": 309,
-        "requested": 309,
-        "attempted": 309,
+        "total_tasks": 304,
+        "requested": 304,
+        "attempted": 304,
         "recorded": 309,
+        "excluded": 5,
         "not_attempted": 0,
         "successful_predictions": 25,
         "incorrect": 16,
@@ -309,85 +312,86 @@
           "ci_high": 0.5548184539895337
         },
         "coverage": {
-          "value": 0.08090614886731391,
+          "value": 0.08223684210526316,
           "successes": 25,
-          "n": 309,
-          "ci_low": 0.05539947894540359,
-          "ci_high": 0.1167055096494636
+          "n": 304,
+          "ci_low": 0.056320937291239166,
+          "ci_high": 0.11857940106459061
         },
         "exact_match_rate": {
-          "value": 0.02912621359223301,
+          "value": 0.029605263157894735,
           "successes": 9,
-          "n": 309,
-          "ci_low": 0.015397443751561452,
-          "ci_high": 0.054419358105992036
+          "n": 304,
+          "ci_low": 0.015651938681624983,
+          "ci_high": 0.05529883600249828
         },
         "parse_rate": {
           "value": 1.0,
-          "successes": 309,
-          "n": 309,
-          "ci_low": 0.9877203031821855,
-          "ci_high": 1.0
+          "successes": 304,
+          "n": 304,
+          "ci_low": 0.9875208548812114,
+          "ci_high": 0.9999999999999999
         },
         "response_validity": {
           "value": 1.0,
-          "successes": 309,
-          "n": 309,
-          "ci_low": 0.9877203031821855,
-          "ci_high": 1.0
+          "successes": 304,
+          "n": 304,
+          "ci_low": 0.9875208548812114,
+          "ci_high": 0.9999999999999999
         },
         "abstention_rate": {
-          "value": 0.919093851132686,
-          "successes": 284,
-          "n": 309,
-          "ci_low": 0.8832944903505364,
-          "ci_high": 0.9446005210545965
+          "value": 0.9177631578947368,
+          "successes": 279,
+          "n": 304,
+          "ci_low": 0.8814205989354094,
+          "ci_high": 0.9436790627087608
         },
         "invalid_output_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "failure_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "timeout_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "provider_error_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "unsupported_rate": {
           "value": 0.0,
           "successes": 0,
-          "n": 309,
+          "n": 304,
           "ci_low": 0.0,
-          "ci_high": 0.01227969681781451
+          "ci_high": 0.012479145118788362
         },
         "status_counts": {
-          "abstained": 284,
+          "abstained": 279,
           "incorrect": 16,
-          "correct": 9
+          "correct": 9,
+          "excluded": 5
         },
         "latency": {
-          "n": 309,
-          "mean_ms": 7609.045040777233,
-          "median_ms": 6823.8318000221625,
-          "p95_ms": 11436.942640010966
+          "n": 304,
+          "mean_ms": 7620.736378947951,
+          "median_ms": 6835.341499987408,
+          "p95_ms": 11440.74386501161
         },
         "cost": {
           "n": 0,
@@ -575,5 +579,168 @@
     "requested_tasks": 84,
     "raw_predictions": 0,
     "reason": "OPENAI_API_KEY and OPENAI_MODEL are not both set. See .env.example.; GEMINI_API_KEY and GEMINI_MODEL are not both set. See .env.example."
-  }
+  },
+  "frontier_runs": [
+    {
+      "label": "published-test-split",
+      "run_id": "run-20261204-153332",
+      "model": "qwen-vl",
+      "model_id": "qwen2.5vl:3b",
+      "provider": "openai_compatible",
+      "input_mode": "question_conditioned",
+      "experiment_kind": "visual_reasoning",
+      "question_conditioned": true,
+      "requested": 84,
+      "attempted": 84,
+      "scorable": 21,
+      "correct": 7,
+      "accuracy": {
+        "value": 0.3333333333333333,
+        "successes": 7,
+        "n": 21,
+        "ci_low": 0.17194536432683688,
+        "ci_high": 0.5462692434278971
+      },
+      "coverage": {
+        "value": 0.25,
+        "successes": 21,
+        "n": 84,
+        "ci_low": 0.16972188801500593,
+        "ci_high": 0.35214474465106566
+      },
+      "status_counts": {
+        "incorrect": 14,
+        "correct": 7,
+        "provider_error": 63
+      },
+      "latency": {
+        "n": 84,
+        "mean_ms": 453.6976083332515,
+        "median_ms": 284.83589999996184,
+        "p95_ms": 1123.412059999464
+      },
+      "by_family": {
+        "anomaly_detection": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 2,
+          "ci_low": 0.0,
+          "ci_high": 0.6576280471103807
+        },
+        "chart_trend": {
+          "value": 0.3333333333333333,
+          "successes": 1,
+          "n": 3,
+          "ci_low": 0.0614903152761605,
+          "ci_high": 0.7923450448735121
+        },
+        "cross_panel": {
+          "value": 0.3333333333333333,
+          "successes": 2,
+          "n": 6,
+          "ci_low": 0.09676933255921683,
+          "ci_high": 0.7000116786584712
+        },
+        "ocr_identification": {
+          "value": 0.6,
+          "successes": 3,
+          "n": 5,
+          "ci_low": 0.23071993220883708,
+          "ci_high": 0.8823817688407467
+        },
+        "spatial_layout": {
+          "value": 0.2,
+          "successes": 1,
+          "n": 5,
+          "ci_low": 0.03622316096978745,
+          "ci_high": 0.6244717358814613
+        }
+      },
+      "disclosure": "Previously published test split; references were public before this run."
+    },
+    {
+      "label": "fresh-heldout-002",
+      "run_id": "run-20261204-154328",
+      "model": "qwen-vl",
+      "model_id": "qwen2.5vl:3b",
+      "provider": "openai_compatible",
+      "input_mode": "question_conditioned",
+      "experiment_kind": "visual_reasoning",
+      "question_conditioned": true,
+      "requested": 72,
+      "attempted": 72,
+      "scorable": 69,
+      "correct": 12,
+      "accuracy": {
+        "value": 0.17391304347826086,
+        "successes": 12,
+        "n": 69,
+        "ci_low": 0.10238268593034995,
+        "ci_high": 0.27983846242443633
+      },
+      "coverage": {
+        "value": 0.9583333333333334,
+        "successes": 69,
+        "n": 72,
+        "ci_low": 0.8845053539454768,
+        "ci_high": 0.98572945122741
+      },
+      "status_counts": {
+        "incorrect": 57,
+        "unparseable": 3,
+        "correct": 12
+      },
+      "latency": {
+        "n": 72,
+        "mean_ms": 2533.267355555583,
+        "median_ms": 2687.394350001341,
+        "p95_ms": 4060.4172200000908
+      },
+      "by_family": {
+        "anomaly_detection": {
+          "value": 0.18181818181818182,
+          "successes": 2,
+          "n": 11,
+          "ci_low": 0.05136660067100063,
+          "ci_high": 0.4769861375782448
+        },
+        "chart_trend": {
+          "value": 0.08333333333333333,
+          "successes": 1,
+          "n": 12,
+          "ci_low": 0.014864709450773478,
+          "ci_high": 0.35388592179859524
+        },
+        "cross_panel": {
+          "value": 0.08333333333333333,
+          "successes": 1,
+          "n": 12,
+          "ci_low": 0.014864709450773478,
+          "ci_high": 0.35388592179859524
+        },
+        "ocr_identification": {
+          "value": 0.25,
+          "successes": 3,
+          "n": 12,
+          "ci_low": 0.08894003962896138,
+          "ci_high": 0.53231033912066
+        },
+        "spatial_layout": {
+          "value": 0.45454545454545453,
+          "successes": 5,
+          "n": 11,
+          "ci_low": 0.21270957543988045,
+          "ci_high": 0.7199122443100118
+        },
+        "threshold_reasoning": {
+          "value": 0.0,
+          "successes": 0,
+          "n": 11,
+          "ci_low": 2.7755575615628914e-17,
+          "ci_high": 0.2588400172488141
+        }
+      },
+      "disclosure": "Generated after the previous release; no scenario, image or question is reused."
+    }
+  ]
 }

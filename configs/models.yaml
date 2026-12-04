@@ -38,6 +38,18 @@ models:
     max_retries: 2
     requests_per_minute: 60
 
+  # A real question-conditioned vision model served locally by Ollama. It receives the
+  # image, the question and the options, so it is the comparable reasoning mode. The key is
+  # a local placeholder: Ollama ignores it, but the adapter requires one to be present.
+  qwen-vl:
+    provider: openai_compatible
+    model_id: qwen2.5vl:3b
+    base_url: http://127.0.0.1:11434/v1
+    api_key: ollama-local
+    timeout: 300
+    max_retries: 1
+    requests_per_minute: 0
+
   # Deterministic offline adapter used by the test suite and for pipeline demonstrations.
   mock:
     provider: mock

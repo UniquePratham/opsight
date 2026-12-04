@@ -365,8 +365,7 @@ code {
   place-items: center;
   width: 20px;
   height: 20px;
-  background: var(--text);
-  color: var(--bg);
+  color: var(--text);
   flex-shrink: 0;
 }
 
@@ -377,9 +376,8 @@ code {
 .brand__tag {
   color: var(--text-faint);
   font-weight: 400;
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0;
   padding-left: var(--space-3);
   border-left: 1px solid var(--border);
   margin-left: var(--space-1);
@@ -577,11 +575,10 @@ code {
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 .eyebrow::before {
@@ -663,11 +660,10 @@ code {
 
 .strip__label {
   display: block;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
   margin-bottom: 6px;
   white-space: nowrap;
   overflow: hidden;
@@ -998,11 +994,10 @@ td .strong {
 }
 
 .field__label {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 .input,
@@ -1114,11 +1109,10 @@ td .strong {
 /* A small caption above a faceted chart. */
 .axis-label {
   margin-bottom: var(--space-2);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1358,7 +1352,7 @@ td .strong {
 
 .taskrow {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) 128px 96px;
+  grid-template-columns: 96px minmax(0, 1fr) 96px;
   gap: var(--space-4);
   align-items: center;
   padding: var(--space-3) 0;
@@ -1380,13 +1374,12 @@ td .strong {
     align-items: start;
     padding: var(--space-3) 0;
   }
-  .taskrow__family,
   .taskrow__layout {
     display: none;
   }
   .taskrow__question {
     -webkit-line-clamp: 3;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }
 
@@ -1410,30 +1403,39 @@ td .strong {
   min-width: 0;
 }
 
-.taskrow__id {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-faint);
-}
-
 .taskrow__question {
-  margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
 }
 
-.taskrow__family {
-  font-size: 11px;
-  color: var(--text-secondary);
+.taskrow__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+
+.taskrow__sep {
+  color: var(--border-strong);
+}
+
+.taskrow__status {
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.taskrow__status.is-rejected {
+  color: var(--critical);
 }
 
 .taskrow__layout {
@@ -1831,11 +1833,10 @@ td .strong {
 
 .two-views__tag {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  letter-spacing: 0;
+  color: var(--text-muted);
   padding: 0 4px;
   border: 1px solid var(--border);
 }
@@ -1858,10 +1859,9 @@ td .strong {
   top: 5px;
   transform: translateX(8px);
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: var(--text-faint);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0;
 }
 
 .two-views__verdict {
@@ -1909,11 +1909,10 @@ td .strong {
 }
 
 .studio__field label {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 .studio__field input {
@@ -2029,11 +2028,10 @@ td .strong {
 
 .studio__stat-label {
   display: block;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
@@ -2228,10 +2226,9 @@ td .strong {
 
 .studio__option-tag {
   margin-left: auto;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--success);
 }
 
@@ -2247,11 +2244,10 @@ td .strong {
 .studio__derivation h4,
 .studio__checks h4 {
   margin-bottom: var(--space-2);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 .studio__trace ul,
@@ -2370,10 +2366,9 @@ td .strong {
 
 .studio__survivors h4 {
   margin-bottom: var(--space-2);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--critical);
 }
 

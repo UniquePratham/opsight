@@ -34,10 +34,9 @@ from ..generator.quotas import (
     split_summary,
 )
 from ..schemas import Prediction, PredictionStatus
-from ..validation.review import read_reviews
+from ..validation.review import ReviewQueue, read_reviews
 from ..validation.task_quality import validate_package
 from ..validation.registry import registry
-
 
 def _load_predictions(run_path: Path) -> dict[str, list[Prediction]]:
     """Read per-model predictions from an evaluation run."""
@@ -53,22 +52,17 @@ def _load_predictions(run_path: Path) -> dict[str, list[Prediction]]:
     return out
 
 
-def build_research_bundle(
-    dataset_root: Path,
-    *,
-    run_path: Path | None = None,
-    counterfactual_path: Path | None = None,
-    review_path: Path | None = None,
-    output: Path,
-    seed: int | None = None,
-) -> dict:
+def compute_validations(dataset_root: Path, output: Path) -> list[dict]:
+    """Run the registered checks over every task and return per-task verdicts.
+
+    Shared by the research bundle and the release builder so the accepted population is
+    computed once, from the same code, and cannot differ between the metrics and the site.
+    """
     packages = load_dataset(dataset_root / "tasks")
     scenarios = load_scenarios(dataset_root / "scenarios")
     audit_path = output.parent.parent / "render-audit" / "render-audit.json"
     render_audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else None
     audited = {r["task_id"]: r for r in render_audit["results"]} if render_audit else {}
-
-    # -- validation -----------------------------------------------------------
     validations = []
     for package in packages:
         verdict = validate_package(package, scenarios[package.task.scenario_id], crop_dir=output / "evidence-crops")
@@ -92,6 +86,26 @@ def build_research_bundle(
                 "raster": verdict.raster,
             }
         )
+    return validations
+
+
+def build_research_bundle(
+    dataset_root: Path,
+    *,
+    run_path: Path | None = None,
+    counterfactual_path: Path | None = None,
+    review_path: Path | None = None,
+    output: Path,
+    seed: int | None = None,
+) -> dict:
+    packages = load_dataset(dataset_root / "tasks")
+    scenarios = load_scenarios(dataset_root / "scenarios")
+    audit_path = output.parent.parent / "render-audit" / "render-audit.json"
+    render_audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else None
+
+    # -- validation -----------------------------------------------------------
+    validations = compute_validations(dataset_root, output)
+    rejected = {v["task_id"] for v in validations if not v["valid"]}
 
     # -- difficulty -----------------------------------------------------------
     difficulties = {
@@ -111,7 +125,8 @@ def build_research_bundle(
         capabilities = metadata_by_name.get(name, {}).get("capabilities") or {}
         metrics = compute_metrics(name, packages, predictions,
                                   input_mode=capabilities.get("input_mode"),
-                                  experiment_kind=capabilities.get("experiment_kind"))
+                                  experiment_kind=capabilities.get("experiment_kind"),
+                                  excluded=rejected)
         models.append(
             {
                 "model": name,
@@ -141,6 +156,11 @@ def build_research_bundle(
     # -- human review ---------------------------------------------------------
     reviews = read_reviews(review_path) if review_path else read_reviews(Path("/nonexistent"))
     review_stats = reviews.statistics(total_tasks=len(packages))
+    # The flagged-task pack resolves the cases the audit could not settle. It is reported
+    # separately so a 38-task targeted review is never presented as a review of all 309.
+    flagged_path = Path(__file__).resolve().parents[3] / "reports" / "review-flagged" / "reviews.json"
+    flagged_reviews = read_reviews(flagged_path) if flagged_path.exists() else ReviewQueue()
+    flagged_stats = flagged_reviews.statistics(total_tasks=sum(1 for v in validations if v["review_required"]))
 
     # -- manifest -------------------------------------------------------------
     manifest = build_manifest(
@@ -179,6 +199,8 @@ def build_research_bundle(
             "tasks": len(validations),
             "valid": sum(1 for v in validations if v["valid"]),
             "invalid": sum(1 for v in validations if not v["valid"]),
+            "rejected_task_ids": sorted(rejected),
+            "scoring_population": len(packages) - len(rejected),
             "checks": sorted({c for v in validations for c in v["checks"]}),
             "registry": registry(),
             "review_required": sum(v["review_required"] for v in validations),
@@ -193,6 +215,7 @@ def build_research_bundle(
         "counterfactuals": counterfactuals,
         "render_audit": {k: v for k, v in render_audit.items() if k != "results"} if render_audit else None,
         "review": review_stats,
+        "flagged_review": flagged_stats,
         "manifest": manifest.as_dict(),
     }
 

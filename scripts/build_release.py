@@ -12,7 +12,7 @@ from opsight.benchmark import build_benchmark_manifest, write_benchmark_manifest
 from opsight.dataset import load_dataset
 from opsight.evaluation.metrics import compute_metrics
 from opsight.evaluation.scorer import score_prediction
-from opsight.reporting.research import build_research_bundle
+from opsight.reporting.research import build_research_bundle, compute_validations
 from opsight.schemas import Prediction, PredictionStatus
 from opsight.generator.quotas import assign_split
 from opsight.dataset import load_scenarios
@@ -30,6 +30,8 @@ def main() -> None:
     manifest = build_benchmark_manifest(args.dataset, args.version)
     packages = load_dataset(args.dataset / "tasks")
     by_id = {p.task.task_id: p for p in packages}
+    validations = compute_validations(args.dataset, args.output)
+    rejected = {v["task_id"] for v in validations if not v["valid"]}
     raw = json.loads(args.run.read_text(encoding="utf-8"))
     run = {**raw, "run_id": raw["run_id"] + "-rescored-v2", "benchmark": manifest,
            "source_run_id": raw["run_id"], "source_run": str(args.run),
@@ -61,9 +63,12 @@ def main() -> None:
             predictions.append(score_prediction(by_id[prediction.task_id], prediction))
         metrics = compute_metrics(name, packages, predictions,
                                   input_mode=capabilities.get("input_mode"),
-                                  experiment_kind=capabilities.get("experiment_kind"))
+                                  experiment_kind=capabilities.get("experiment_kind"),
+                                  excluded=rejected)
         if metrics.recorded != len(packages):
             raise ValueError(f"active run {name} does not cover the whole benchmark")
+        if metrics.total_tasks != len(packages) - len(rejected):
+            raise ValueError(f"active run {name} scoring population is inconsistent")
         model["metrics"] = metrics.as_dict()
         model["predictions"] = [p.model_dump(mode="json") for p in predictions]
         models.append(model)
@@ -75,7 +80,15 @@ def main() -> None:
                                   counterfactual_path=ROOT / "reports" / "counterfactual" / "counterfactual.json",
                                   review_path=ROOT / "reports" / "review-pack" / "reviews.json",
                                   output=args.output / "research", seed=42)
-    run["validation"] = {"validation": {key: bundle["validation"][key] for key in ("tasks", "valid", "invalid")}}
+    run["validation"] = {"validation": {key: bundle["validation"][key] for key in ("tasks", "valid", "invalid", "scoring_population")}}
+    # The research bundle is the single source of truth for the accepted population. Copy
+    # its metrics back onto the run so report.json and research.json cannot disagree; the
+    # site build refuses to publish when they do.
+    canonical = {entry["model"]: entry["metrics"] for entry in bundle["models"]}
+    for model in run["models"]:
+        name = model["metadata"]["name"]
+        if name in canonical:
+            model["metrics"] = canonical[name]
     mutation_path = args.output / "mutations.json"
     if mutation_path.exists():
         run["validation"]["mutations"] = json.loads(mutation_path.read_text(encoding="utf-8"))["legacy"]
@@ -83,6 +96,41 @@ def main() -> None:
     frontier = json.loads(frontier_path.read_text(encoding="utf-8")) if frontier_path.exists() else None
     run["frontier"] = {"status": "not_run", "requested_tasks": frontier["task_count"], "raw_predictions": sum(len(m["predictions"]) for m in frontier["models"]),
                        "reason": "; ".join(m["skip_reason"] for m in frontier["models"])} if frontier else None
+
+    # Real question-conditioned runs. The first is on the previously published test split and
+    # is labelled as such; the second is on a freshly generated, never-published held-out set.
+    run["frontier_runs"] = []
+    for label, path, disclosure in (
+        ("published-test-split", ROOT / "runs" / "frontier-qwen" / "run.json",
+         "Previously published test split; references were public before this run."),
+        ("fresh-heldout-002", ROOT / "runs" / "heldout-002-qwen" / "run.json",
+         "Generated after the previous release; no scenario, image or question is reused."),
+    ):
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for model in payload["models"]:
+            metrics = model["metrics"]
+            run["frontier_runs"].append({
+                "label": label,
+                "run_id": payload["run_id"],
+                "model": model["metadata"]["name"],
+                "model_id": model["metadata"]["model_id"],
+                "provider": model["metadata"]["provider"],
+                "input_mode": metrics.get("input_mode"),
+                "experiment_kind": metrics.get("experiment_kind"),
+                "question_conditioned": model["metadata"].get("supports_question_conditioning"),
+                "requested": metrics["total_tasks"],
+                "attempted": metrics["attempted"],
+                "scorable": metrics["scorable"],
+                "correct": metrics["correct"],
+                "accuracy": metrics["accuracy"],
+                "coverage": metrics["coverage"],
+                "status_counts": metrics["status_counts"],
+                "latency": metrics["latency"],
+                "by_family": metrics["by_family"],
+                "disclosure": disclosure,
+            })
     (args.output / "report.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
     legacy_path = ROOT / "runs" / "legacy-120" / "run.json"
     if legacy_path.exists():
@@ -97,7 +145,8 @@ def main() -> None:
     protected = {p.task.task_id for p in packages if assign_split(scenarios[p.task.scenario_id]).value == "test"}
     envelope = {"run_id": run["run_id"], "benchmark_version": manifest["benchmark_version"], "dataset_fingerprint": manifest["dataset_fingerprint"]}
     public_metrics = [{"name": m["metadata"]["name"], "metrics": {k: v for k, v in m["metrics"].items() if k != "confusion"}} for m in models]
-    (public / "metrics.json").write_text(json.dumps({**envelope, "models": public_metrics, "frontier": run["frontier"]}, indent=2), encoding="utf-8")
+    (public / "metrics.json").write_text(json.dumps({**envelope, "models": public_metrics, "frontier": run["frontier"],
+                                                     "frontier_runs": run["frontier_runs"]}, indent=2), encoding="utf-8")
     predictions = []
     failures = []
     for model in models:
