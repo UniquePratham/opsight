@@ -298,6 +298,7 @@ export function renderDashboard(scenario: Scenario, host: HTMLElement): RenderMa
       padding: "3px 0",
       borderBottom: index < Math.min(scenario.alarms.length, 4) - 1 ? `1px solid ${theme.border}` : "none",
     });
+    row.setAttribute("data-element-id", `alarm-${index}`);
     row.appendChild(
       el(
         "span",
@@ -315,9 +316,11 @@ export function renderDashboard(scenario: Scenario, host: HTMLElement): RenderMa
       { fontSize: "10px", fontFamily: "ui-monospace, monospace", fontWeight: "600" },
       alarm.equipmentId,
     );
-    if (index === 0) equipmentId.setAttribute("data-element-id", "alarm-0-equipment");
+    equipmentId.setAttribute("data-element-id", `alarm-${index}-equipment`);
     row.appendChild(equipmentId);
-    row.appendChild(el("span", { fontSize: "9.5px", color: theme.muted, flex: "1" }, alarm.message));
+    const message = el("span", { fontSize: "9.5px", color: theme.muted, flex: "1" }, alarm.message);
+    message.setAttribute("data-element-id", `alarm-${index}-message`);
+    row.appendChild(message);
     alarmList.appendChild(row);
   });
   if (scenario.alarms.length === 0) {
@@ -336,12 +339,14 @@ export function renderDashboard(scenario: Scenario, host: HTMLElement): RenderMa
   maintenancePanel.setAttribute("data-element-id", "panel-maintenance");
   maintenancePanel.appendChild(panelTitle("MAINTENANCE QUEUE", theme));
   const maintenanceList = el("div", { display: "flex", flexDirection: "column", padding: "4px 8px 8px" });
-  for (const note of scenario.maintenance) {
+  for (const [index, note] of scenario.maintenance.entries()) {
     const row = el("div", { display: "flex", alignItems: "center", gap: "6px", padding: "2px 0" });
-    row.appendChild(
-      el("span", { fontSize: "10px", fontFamily: "ui-monospace, monospace", fontWeight: "600" }, note.equipmentId),
-    );
-    row.appendChild(el("span", { fontSize: "9.5px", color: theme.muted, flex: "1" }, note.note));
+    const equipmentId = el("span", { fontSize: "10px", fontFamily: "ui-monospace, monospace", fontWeight: "600" }, note.equipmentId);
+    equipmentId.setAttribute("data-element-id", `maintenance-${index}-equipment`);
+    row.appendChild(equipmentId);
+    const noteText = el("span", { fontSize: "9.5px", color: theme.muted, flex: "1" }, note.note);
+    noteText.setAttribute("data-element-id", `maintenance-${index}-note`);
+    row.appendChild(noteText);
     row.appendChild(el("span", { fontSize: "9px", color: theme.faint }, `${note.dueInDays}d`));
     maintenanceList.appendChild(row);
   }
@@ -583,8 +588,13 @@ export function renderDashboard(scenario: Scenario, host: HTMLElement): RenderMa
       fontVariantNumeric: "tabular-nums",
     });
     row.appendChild(el("span", { color: theme.text }, line.line));
-    row.appendChild(el("span", { color: theme.muted }, line.unitsProduced.toLocaleString("en-US")));
-    row.appendChild(el("span", { color: theme.muted }, `${line.efficiencyPct.toFixed(1)}%`));
+    const slug = line.line.toLowerCase().replace(/ /g, "-");
+    const units = el("span", { color: theme.muted }, line.unitsProduced.toLocaleString("en-US"));
+    units.setAttribute("data-element-id", `production-${slug}-units`);
+    row.appendChild(units);
+    const efficiency = el("span", { color: theme.muted }, `${line.efficiencyPct.toFixed(1)}%`);
+    efficiency.setAttribute("data-element-id", `production-${slug}-efficiency`);
+    row.appendChild(efficiency);
     productionBody.appendChild(row);
   }
   productionPanel.appendChild(productionBody);

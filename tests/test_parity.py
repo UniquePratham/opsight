@@ -134,3 +134,11 @@ def test_the_same_seed_produces_the_same_fixture(tmp_path):
     assert [t["correct_answer"] for t in first["tasks"]] == [
         t["correct_answer"] for t in second["tasks"]
     ]
+
+
+def test_option_order_and_missing_validation_cannot_pass_parity():
+    left = {"tasks": [{"task_id": "T", "options": ["A", "B", "C", "D"]}], "validation": [{"task_id": "T", "valid": True}]}
+    right = {"tasks": [{"task_id": "T", "options": ["B", "A", "C", "D"]}], "validation": []}
+    result = compare(left, right)
+    assert not result["parity"]
+    assert {m["field"] for m in result["mismatches"]} == {"options", "validation"}

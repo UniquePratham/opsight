@@ -28,6 +28,10 @@ import {
   type ScenarioView,
   type Status,
   type TaskPackage,
+  type Alarm,
+  type MaintenanceNote,
+  type ProductionLine,
+  type Severity,
 } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -68,14 +72,16 @@ export function viewFromManifest(manifest: RenderManifest, scenario: Scenario): 
 
   // Equipment readings, read from the painted tiles.
   const equipment = scenario.equipment.map((item) => {
+    const hero = manifest.elements.get("hero-id")?.text?.trim() === item.id
+      && !manifest.elements.has(`equip-${item.id}-temperature`);
     const readings = {} as Record<Metric, number>;
     for (const metric of METRICS) {
-      readings[metric] = readNumber(`equip-${item.id}-${metric}`);
+      readings[metric] = readNumber(hero ? `hero-${metric}` : `equip-${item.id}-${metric}`);
     }
-    const statusText = readText(`equip-${item.id}-status`).trim().toUpperCase();
+    const statusText = readText(hero ? "hero-status" : `equip-${item.id}-status`).trim().toUpperCase();
     const status: Status =
       statusText === "CRITICAL" ? "CRITICAL" : statusText === "WARNING" ? "WARNING" : "NORMAL";
-    return { ...item, readings, status };
+    return { ...item, readings, status, line: readText(hero ? "hero-line" : `equip-${item.id}-line`) };
   });
 
   // Thresholds, read from the painted threshold table.
@@ -90,17 +96,15 @@ export function viewFromManifest(manifest: RenderManifest, scenario: Scenario): 
 
   // Chart series, recovered by inverting the published y-axis mapping.
   const history: Record<string, Record<Metric, number[]>> = {};
-  for (const item of scenario.equipment) {
-    const series = {} as Record<Metric, number[]>;
-    for (const metric of ["temperature", "pressure", "vibration"] as const) {
-      const chartId = `chart-multi-${metric}`;
-      const chart = manifest.charts?.[chartId];
-      if (!chart) continue;
-      const points = chart.series[item.id];
-      if (!points) continue;
-      series[metric] = points.map((p) => invertY(chart.axis, p));
+  for (const item of scenario.equipment) history[item.id] = {} as Record<Metric, number[]>;
+  for (const [chartId, chart] of Object.entries(manifest.charts ?? {})) {
+    const metric = METRICS.find((m) => chartId.endsWith(`-${m}`));
+    if (!metric) continue;
+    for (const [equipmentId, points] of Object.entries(chart.series)) {
+      if (!history[equipmentId]) continue;
+      const values = points.map((p) => invertY(chart.axis, p));
+      if (values.length > (history[equipmentId][metric]?.length ?? 0)) history[equipmentId][metric] = values;
     }
-    history[item.id] = series;
   }
 
   // Schematic order, derived from painted x positions rather than from the scenario.
@@ -108,10 +112,29 @@ export function viewFromManifest(manifest: RenderManifest, scenario: Scenario): 
     .map((item) => {
       const element = manifest.elements.get(`schematic-node-${item.id}`);
       if (!element) return null;
-      return { id: item.id, x: element.bbox[0] };
+      return { id: item.id, x: Math.round(element.bbox[1] * 1000) * 1000 + Math.round(element.bbox[0] * 1000) };
     })
     .filter((n): n is { id: string; x: number } => n !== null)
     .sort((a, b) => a.x - b.x);
+
+  const alarms: Alarm[] = [];
+  for (let index = 0; manifest.elements.has(`alarm-${index}-equipment`); index++) {
+    const severity = readText(`alarm-${index}`).match(/\b(CRITICAL|WARNING|INFO)\b/)?.[1];
+    if (!severity) throw new EvidenceError(`alarm ${index} has no visible severity`);
+    alarms.push({equipmentId: readText(`alarm-${index}-equipment`), severity: severity as Severity,
+                 message: readText(`alarm-${index}-message`), metric: null});
+  }
+  const maintenance: MaintenanceNote[] = [];
+  for (let index = 0; manifest.elements.has(`maintenance-${index}-equipment`); index++) {
+    maintenance.push({equipmentId: readText(`maintenance-${index}-equipment`), note: readText(`maintenance-${index}-note`), dueInDays: 0, severity: "INFO"});
+  }
+  const production: ProductionLine[] = [];
+  for (const elementId of manifest.elements.keys()) {
+    const slug = elementId.match(/^production-(.+)-units$/)?.[1];
+    if (!slug) continue;
+    production.push({line: slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "),
+      unitsProduced: readNumber(elementId), efficiencyPct: readNumber(`production-${slug}-efficiency`), rateSeries: [], targetRate: 0});
+  }
 
   // Anomalies, derived from the painted page rather than copied from the scenario.
   //
@@ -137,12 +160,12 @@ export function viewFromManifest(manifest: RenderManifest, scenario: Scenario): 
   return {
     equipment,
     thresholds,
-    alarms: scenario.alarms,
+    alarms,
     history,
-    production: scenario.production,
-    maintenance: scenario.maintenance,
+    production,
+    maintenance,
     anomalies,
-    schematicOrder: nodes.length > 0 ? nodes.map((n) => n.id) : scenarioView(scenario).schematicOrder,
+    schematicOrder: nodes.map((n) => n.id),
   };
 }
 
@@ -247,7 +270,7 @@ export function validateTask(
   try {
     const painted = viewFromManifest(manifest, scenario);
     const recomputed = recomputeAnswer(pkg, painted);
-    derivationOk = recomputed === pkg.groundTruth.correctAnswer;
+    derivationOk = recomputed.trim().toLowerCase() === pkg.groundTruth.correctAnswer.trim().toLowerCase();
     derivationDetail = derivationOk
       ? `Re-derived "${recomputed}" from the painted page.`
       : `Painted page yields "${recomputed}", ground truth is "${pkg.groundTruth.correctAnswer}".`;

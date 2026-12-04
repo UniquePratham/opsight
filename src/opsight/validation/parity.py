@@ -115,7 +115,7 @@ def compare(python_side: dict, typescript_side: dict) -> dict:
         if right is None:
             mismatches.append({"task_id": task_id, "field": "task", "detail": "missing in TypeScript"})
             continue
-        for field in ("family", "template", "question", "correct_answer", "difficulty"):
+        for field in ("family", "template", "question", "correct_answer", "difficulty", "requires_cross_panel", "evidence"):
             if left.get(field) != right.get(field):
                 mismatches.append(
                     {
@@ -125,7 +125,7 @@ def compare(python_side: dict, typescript_side: dict) -> dict:
                         "typescript": right.get(field),
                     }
                 )
-        if sorted(left.get("options", [])) != sorted(right.get("options", [])):
+        if left.get("options", []) != right.get("options", []):
             mismatches.append(
                 {
                     "task_id": task_id,
@@ -137,7 +137,10 @@ def compare(python_side: dict, typescript_side: dict) -> dict:
 
     python_validation = {v["task_id"]: v for v in python_side.get("validation", [])}
     ts_validation = {v["task_id"]: v for v in typescript_side.get("validation", [])}
-    for task_id in sorted(set(python_validation) & set(ts_validation)):
+    for task_id in sorted(set(python_validation) | set(ts_validation)):
+        if task_id not in python_validation or task_id not in ts_validation:
+            mismatches.append({"task_id": task_id, "field": "validation", "detail": "missing validation record"})
+            continue
         if python_validation[task_id]["valid"] != ts_validation[task_id]["valid"]:
             mismatches.append(
                 {
