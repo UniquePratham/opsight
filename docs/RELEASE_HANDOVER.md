@@ -50,7 +50,17 @@ Deck inspection is a **model review**, distinct from the unperformed human task 
 
 Target: https://opsight-benchmark.vercel.app/ and its working `/studio/` route.
 Vercel project: `opsight`, project root `web`, Next.js static export. The repository remains
-private as requested. Final production verification will be recorded after deployment.
+private as requested, verified through GitHub's repository API. The verified code commit is
+`7caa892e7b1f7abbca56316d4128d657e09f5458` and its Ready deployment is
+https://opsight-89twswuqj-pratham-agarwals-projects.vercel.app/.
+
+Final production verification passed: all 11 artifact responses match committed Git
+blobs; all 84 test HTML pages and JSON input allowlists pass. Eight live desktop/mobile
+Light/Dark captures show a working 12/12-task Studio and JSON export, active-run evaluation,
+System controls and the research-report button, with zero browser errors or overflow.
+Vercel's report URL is `/reports/research/`; the `.html` filename is not its canonical
+hosted route. Machine-readable results are in `reports/release/live-verification.json`.
+All bounded local test servers stopped; no background shell remains running.
 
 ## Outstanding external requirements
 
