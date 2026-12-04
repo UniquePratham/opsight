@@ -29,6 +29,8 @@ const STATUS_ORDER = [
 export default function EvaluationPage() {
   const { models, research } = dataset;
   const evaluated = models.filter((model) => !model.skipped);
+  const sectionIndex = (offset: number) => String(evaluated.length + offset).padStart(2, "0");
+  const comparisonSections = research?.comparisons.length ? 1 : 0;
 
   return (
     <>
@@ -326,7 +328,7 @@ export default function EvaluationPage() {
             );
           })}
 
-          <Section index="04" title="Methodological limitations">
+          <Section index={sectionIndex(2)} title="Methodological limitations">
             <div className="grid grid--split">
               <div>
                 <h3 style={{ marginBottom: "var(--space-3)" }}>What these numbers do not show</h3>
@@ -359,7 +361,7 @@ export default function EvaluationPage() {
           {research ? (
             <>
               <Section
-                index="05"
+                index={sectionIndex(3)}
                 title="Coverage and error taxonomy"
                 note="what the model received, and how it fails"
                 lede="Accuracy alone lets a model that answers six tasks look competitive with one that answers all of them. Coverage is the share of attempts that produced a scorable answer, and the error taxonomy says what kind of mistake each wrong answer was."
@@ -476,7 +478,7 @@ export default function EvaluationPage() {
 
               {research.comparisons.length > 0 ? (
                 <Section
-                  index="06"
+                  index={sectionIndex(4)}
                   title="Paired comparison"
                   note="common task subset only"
                   lede="Paired comparisons require compatible input modes and identical task IDs. Only the common scorable subset contributes to the paired statistic."
@@ -554,7 +556,7 @@ export default function EvaluationPage() {
                   </p>
                 </Section>
               ) : null}
-              <Section index="08" title="Historical experiments" note="archive, never active results">
+              <Section index={sectionIndex(4 + comparisonSections)} title="Historical experiments" note="archive, never active results">
                 {dataset.history.map((entry) => <div key={entry.run_id}>
                   <h3>{entry.label}</h3><p className="chart__caption"><code>{entry.run_id}</code> · {entry.task_count} tasks per mode. Historical status classifications are preserved.</p>
                   <div className="table-wrap"><table><thead><tr><th>Mode</th><th className="num">Correct / scorable</th><th className="num">Requested</th></tr></thead><tbody>
@@ -562,13 +564,14 @@ export default function EvaluationPage() {
                   </tbody></table></div>
                 </div>)}
               </Section>
-              <Section index="09" title="Run artifacts" note="redacted public downloads">
+              <Section index={sectionIndex(5 + comparisonSections)} title="Run artifacts" note="redacted public downloads">
                 <p className="prose">All downloads identify the run and dataset fingerprint. Test answers, correctness-linked predictions and raw responses remain evaluator-only.</p>
                 <div className="row">{[["metrics.json", "Metrics JSON"], ["predictions.csv", "Predictions CSV"], ["predictions.jsonl", "Predictions JSONL"], ["validation.json", "Validation report"], ["counterfactuals.json", "Counterfactual report"], ["research.html", "Research HTML"]].map(([file, label]) => <a className="button" key={file} href={`/reports/${file}`}>{label}</a>)}</div>
+                <p className="prose" style={{ marginTop: "var(--space-4)" }}>Submission materials: <a href="/submission/OpsSight_Submission.pptx">PowerPoint</a> · <a href="/submission/OpsSight_Innodata_Final_Submission.pdf">PDF</a> · <a href="/submission/OpsSight_Demo.mp4">Captioned app walkthrough</a>.</p>
               </Section>
 
               <Section
-                index="07"
+                index={sectionIndex(6 + comparisonSections)}
                 title="Reproducibility"
                 note="run manifest"
                 lede="A result without its environment is an anecdote. The manifest records the code version, dependency versions, dataset fingerprint and per-model settings, so a reader can tell whether two results are comparable and can re-run one."

@@ -39,6 +39,7 @@ def main():
     data = json.loads((ROOT / "web" / "src" / "data" / "dataset.json").read_text(encoding="utf-8"))
     protected = [t for t in data["tasks"] if t["access"] == "protected_test"]
     demo = next(t for t in data["tasks"] if t["access"] == "public_demo")
+    rejected = next(t for t in data["tasks"] if t["valid"] is False)
     output = ROOT / "reports" / "web-qa"
     output.mkdir(parents=True, exist_ok=True)
     server = AuditServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(export)))
@@ -58,10 +59,15 @@ def main():
                         page.on("pageerror", lambda error: failures.append({"type": "pageerror", "error": str(error)}))
                         page.on("console", lambda message: failures.append({"type": "console", "error": message.text}) if message.type == "error" else None)
                         page.on("response", lambda response: failures.append({"type": "http", "status": response.status, "url": response.url}) if response.status >= 400 else None)
-                        routes = ["/", "/studio/", "/tasks/", f"/tasks/{demo['taskId']}/", f"/tasks/{protected[0]['taskId']}/", "/scenarios/", f"/scenarios/#{demo['scenarioId']}", "/evaluation/", "/validation/"]
+                        routes = ["/", "/studio/", "/tasks/", f"/tasks/{demo['taskId']}/", f"/tasks/{protected[0]['taskId']}/", "/scenarios/", f"/scenarios/#{demo['scenarioId']}", "/evaluation/", "/validation/", f"/tasks/{rejected['taskId']}/"]
                         for index, route in enumerate(routes):
                             page.goto(base + route, wait_until="networkidle", timeout=60000)
                             page.wait_for_timeout(250)
+                            numbers = page.locator(".section__index").all_text_contents()
+                            if numbers and numbers != [f"{n:02}" for n in range(1, len(numbers) + 1)]:
+                                failures.append({"route": route, "section_numbers": numbers})
+                            if route == f"/tasks/{rejected['taskId']}/" and not page.get_by_text("rejected by current audit", exact=True).count():
+                                failures.append({"route": route, "error": "Rejected task is not labelled"})
                             if route == "/studio/":
                                 page.locator("#count").fill("4")
                                 page.locator(".studio__run").click()
@@ -69,6 +75,12 @@ def main():
                                 stats = page.locator(".studio__stats").inner_text()
                                 if page.locator(".studio__error").count() or page.locator(".studio__row-result.is-fail").count():
                                     failures.append({"route": route, "width": width, "error": "Studio rejected generated tasks", "stats": stats})
+                            if route == "/evaluation/":
+                                for link in page.locator('a[href^="/reports/"], a[href^="/submission/"]').all():
+                                    href = link.get_attribute("href")
+                                    response = context.request.head(base + href)
+                                    if response.status != 200:
+                                        failures.append({"download": href, "status": response.status})
                             page.evaluate("""async () => {
                               const images = [...document.images];
                               for (const img of images) img.loading = 'eager';

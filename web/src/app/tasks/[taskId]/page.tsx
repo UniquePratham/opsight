@@ -134,6 +134,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
             <Badge tone="neutral">{familyLabel(task.family)}</Badge>
             <Badge tone={difficultyTone(task.difficulty)}>{task.difficulty}</Badge>
             <Badge tone={protectedTest ? "warning" : "neutral"}>{protectedTest ? "protected test input" : "public example"}</Badge>
+            {task.valid === false ? <Badge tone="critical">rejected by current audit</Badge> : null}
             {/* The family label already reads "Cross-panel" for that family, so
              * the badge would repeat it. */}
             {task.crossPanel && task.family !== "cross_panel" ? (
@@ -142,6 +143,7 @@ export default async function TaskPage({ params }: { params: Promise<{ taskId: s
           </div>
 
           <p className="question">{task.question}</p>
+          {task.valid === false ? <p className="prose">The current validation audit rejects this historical task. Its archived screenshot is retained for provenance; the task is excluded from the valid-task count.</p> : null}
 
           <ol className="options">
             {task.options.map((option, optionIndex) => {

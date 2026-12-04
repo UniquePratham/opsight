@@ -7,9 +7,11 @@
 This is not assumed. It is measured, and a task that fails the measurement is rejected rather
 than shipped.
 
-## The five checks
+## The six Python checks
 
-`validate_package` runs five independent checks on every task.
+`validate_package` records six registered checks per task, including implementation,
+version, inputs, timestamp and outcome. Studio has five DOM-level checks; it does not
+capture a PNG or run raster heuristics.
 
 ### 1. Option integrity
 
@@ -30,7 +32,8 @@ Every declared evidence region must:
 - resolve to an element that was actually rendered,
 - be visible (non-zero box, not `display: none`, not `visibility: hidden`),
 - lie inside the image bounds,
-- have non-zero area.
+- have non-zero area,
+- avoid ancestor clipping and sampled hit-test occlusion.
 
 A task that declares no evidence regions at all is invalid: it makes no claim about what
 supports its answer.
@@ -63,6 +66,12 @@ supports the question but implies a different answer, the task is invalid
 
 The screenshot must exist and its SHA-256 must match the manifest. A task whose image changed
 after generation is no longer the task that was validated.
+
+### 6. Raster evidence heuristics
+
+Actual PNG crops are checked for area, content, contrast and clipping risks. A risk is a
+review flag, not a human approval. An unreadable image is an error. These checks do not
+perform independent OCR and do not prove semantic text recovery.
 
 ## Chart inversion
 
@@ -118,7 +127,8 @@ it was already last.
 
 ### Current coverage
 
-On the 120-task demo dataset: **840/840 mutations detected (100%)**.
+Release audit: **7/7 standard and 8/8 targeted mutations detected**. The targeted cases
+corrupt the captured manifest; they are not eight full screenshot rerenders.
 
 ## Counterfactual sensitivity
 
@@ -129,13 +139,18 @@ altered:
 
 | Template | Mutation |
 |---|---|
-| Schematic questions | Reverse the schematic order |
-| `vibration_with_maintenance` | Move the maintenance note to another machine |
+| Schematic questions | Swap the relevant nodes to change the fixed question's answer |
+| `vibration_with_maintenance` | Add another maintained machine above the current leader |
 | `exact_reading` | Raise that machine's reading by 35% |
 | Metric-comparison questions | Swap the metric leader with the runner-up |
 
 The same template is then re-run against the mutated scenario. The reference answer must
 change.
+
+The answer-invariant direction changes irrelevant evidence while preserving the answer.
+Measured: **18/18 changing and 18/18 invariant**, three examples per family per direction,
+zero invalid, failed or exhausted cases. Every case preserves the question and verifies
+the rerendered evidence.
 
 A pair whose answer does not change is reported, not hidden. Two legitimate outcomes exist:
 

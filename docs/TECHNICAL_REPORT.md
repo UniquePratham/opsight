@@ -9,25 +9,33 @@
 
 OpsSight is a benchmark factory for visual reasoning over industrial operational dashboards.
 It generates synthetic plant dashboards, derives questions from them, computes every
-reference answer deterministically, and then **proves that each answer is recoverable from
-the rendered screenshot** before the task is published.
+reference answer deterministically, and checks whether it can be recovered from the
+rendered page. DOM derivation, geometry checks and PNG heuristics provide complementary
+evidence; they do not establish human text legibility.
 
-The contribution is not the dashboard. It is the ability to prove that a model's answer is
-correct or incorrect using independently verified visual evidence.
+The contribution is controlled generation with a deterministic oracle and a second
+derivation from painted evidence. Historical tasks that fail a later audit remain visible
+with their rejection status; their archived images and predictions are not rewritten.
+
+Release: `opsight-final-001`, fingerprint `67ba0cafbc2d637d34afc03248022a0b`,
+active run `run-20261203-161650-rescored-v2`. All active summaries derive from the same
+rescored raw predictions. The original 120-task experiment is labelled historical.
 
 Measured on the current dataset:
 
 | Figure | Value |
 |---|---|
 | Tasks | 309 |
-| Scenarios | 130+ |
+| Scenarios | 136 |
 | Families | 6, each with 50+ tasks |
-| Validated | 309 / 309 |
-| Mutation tests | 7 / 7 detected |
-| Counterfactuals | 12 / 12 (6 changing, 6 invariant) |
-| Held-out test split | 89 tasks, 12+ per family |
+| Current validation | 304 valid / 309; 5 rejected for covered evidence |
+| Requires review | 38 tasks; may overlap other statuses |
+| Mutation tests | 7 / 7 standard and 8 / 8 targeted detected |
+| Counterfactuals | 36 / 36 (18 changing, 18 invariant) |
+| Test split | 84 tasks, 12+ per family; historically disclosed |
 | Random-choice floor | 25.0% |
-| Answer-position balance | uniform (χ² = 2.56, 3 df) |
+| Answer-position balance | χ² = 2.573, 3 df; A68, B74, C87, D80 |
+| Human decisions | 0; 30-task review pack prepared |
 
 ---
 
@@ -79,8 +87,8 @@ independent sources, and the six families test different operations.
 
 ## 5. Why synthetic dashboards
 
-Real plant dashboards cannot be published: they carry operational data. Synthetic generation
-gives three properties a real dataset cannot:
+Real plant dashboards can carry restricted operational data. Synthetic generation
+provides controlled variation without publishing plant records:
 
 - **Ground truth is known by construction.** The generator knows which machine is critical,
   so the oracle can compute the answer rather than being told it.
@@ -177,18 +185,26 @@ looked plausible and was self-consistent; only the independent derivation expose
 
 ### The six checks
 
-| # | Check | What it proves |
+| # | Check | Recorded criterion |
 |---|---|---|
 | 1 | Option integrity | four unique options, exactly one correct |
 | 2 | Answer leakage | the question never contains its answer |
-| 3 | Evidence verification | every declared region was painted and is visible |
+| 3 | Evidence verification | bounds, area, ancestor clipping and sampled occlusion |
 | 4 | Independent derivation | the answer recomputed from the page matches |
 | 5 | Image integrity | the screenshot exists and its hash matches |
-| 6 | Raster legibility | the region is legible in the actual PNG |
+| 6 | Raster evidence heuristics | contrast, content and clipping risks in actual PNG crops |
 
-Check 6 is deliberately a **warning**, not an error: a raster heuristic is weaker evidence
-than the DOM re-derivation, so it flags for review rather than rejecting a task the oracle
-can still answer.
+Each check records its ID, implementation, version, inputs, timestamp and result. Raster
+heuristic risks flag a task for review; an unreadable/missing PNG is an error. These checks
+do not perform independent OCR. No human has approved the tasks.
+
+The fresh audit rejected five historical tasks whose equipment readings were covered.
+The renderer now prevents that 720p overlap and the factory rejects covered evidence.
+Repainting produced pixel-identical images for 275/309 tasks. The remaining 34 use an
+archived bar renderer that plotted the oldest history value instead of the latest. Those
+images and their inference remain tied to the original hashes and require versioned
+reevaluation. The current report does not silently substitute repaired images under old
+predictions. These differences contribute to the 38 review flags.
 
 ---
 
@@ -202,13 +218,15 @@ A question is genuinely visual only if two things hold:
 The second direction is the one that distinguishes a question that reads its evidence from
 one that merely correlates with it, and it was missing from the first implementation.
 
-Measured: **6/6 answer-changing, 6/6 answer-invariant, 0 invalid, 0 failed**, with both
-directions covered in all six families.
+Measured: **18/18 answer-changing, 18/18 answer-invariant, 0 invalid, 0 failed, 0
+exhausted**, with three examples per family per direction. The question stays fixed,
+mutated evidence is rendered, and the oracle and painted-evidence verification agree.
 
 A mutation that invalidates the template is recorded as `invalid` and never counted as a
-success. Getting to 6/6 required fixing two real bugs: a mutation that moved a maintenance
+success. Developing the suite exposed a mutation that moved a maintenance
 note instead of adding one (breaking the two-machine precondition), and one that passed a
-string where a `Status` enum was required.
+string where a `Status` enum was required. The eight additional targeted cases corrupt
+the captured evidence manifest; they are not eight full screenshot rerenders.
 
 ---
 
@@ -216,14 +234,31 @@ string where a `Status` enum was required.
 
 ### What was actually run
 
-| Model | Input mode | Experiment kind | Tasks | Scorable | Correct |
+| Model | Input mode | Requested / attempted | Correct / scorable | Incorrect | Abstained |
 |---|---|---|---|---|---|
-| Mirage (decision form) | constrained decision | option discrimination | 309 | 88 | 29 (33.0%) |
-| Mirage (OCR) | OCR only | OCR | 309 | 25 | 9 (36.0%) |
+| Mirage (decision form) | constrained decision | 309 / 309 | 29 / 88 (33.0%) | 59 | 221 |
+| Mirage (OCR) | OCR only | 309 / 309 | 9 / 25 (36.0%) | 16 | 284 |
+
+These are **618 model-task attempts**, 38 correct, 75 incorrect and 505 abstained.
+There are zero unparseable, timeout, unsupported, provider-error or skipped records in
+these two historical runs. The old scorer had incorrectly reclassified 505 explicit
+abstentions as unparseable; the correction log records each recovery without changing raw
+output. Accuracy excludes abstentions; response validity includes explicit abstentions.
+
+Decision form: 95% Wilson accuracy interval **24.0–43.3%**, coverage **88/309 (28.5%)**,
+exact match over all requested tasks **29/309 (9.4%)**. OCR: interval **20.2–55.5%**,
+coverage **25/309 (8.1%)**, exact match **9/309 (2.9%)**. These are different input modes,
+not a ranking or a paired reasoning comparison. Historical metrics include the five tasks
+the current audit rejects and do not establish an unseen-test result.
+
+Latency uses **309 recorded inferences per mode**, including abstentions. Decision-form
+median is **4,143 ms**, p95 **70,606 ms**; OCR median **6,824 ms**, p95 **11,437 ms**.
+The accuracy populations are 88 and 25 respectively. Their denominators differ by design.
 
 **No frontier model was evaluated.** No API credentials were available in the build
 environment. The adapter, its strict response schema and its parsing are implemented and
-tested against a fake client, but the run reports `not_run` rather than a fabricated metric.
+tested against a fake client. The actual held-out command selected **84 test tasks** and
+recorded **zero predictions**, with `not_run` and the missing credential/model-ID reasons.
 
 ### Mirage's capability, verified rather than assumed
 
@@ -239,11 +274,11 @@ experiment. Neither is comparable with a reasoning run.
 |---|---|
 | Random choice (4 options) | 25.0% |
 | Most-common option | 1.3% |
-| Answer-position balance | uniform, χ² = 2.56 (3 df) |
+| Answer-position balance | χ² = 2.573 (3 df) |
 
-Mirage's 33.0% is **8 points above chance** on 88 scorable predictions. That is a real but
-modest signal, and the coverage figure (88 of 309) is the more important number: it abstained
-on 71% of tasks.
+Mirage's conditional estimate is numerically above the 25% random-choice reference, but
+its 95% interval includes 25%. Selective coverage and incompatible interfaces prevent a
+stronger performance claim. Decision form abstained on **71.5%** of requested tasks.
 
 ---
 
@@ -251,9 +286,9 @@ on 71% of tasks.
 
 Three findings are supported by the data:
 
-1. **A compact on-device model can discriminate options above chance, but cannot be
-   question-conditioned.** Mirage scores 33.0% against a 25% floor, but its interface takes
-   no question, so the result measures option discrimination rather than reasoning.
+1. **The recorded Mirage interface is not question-conditioned.** Its 33.0% conditional
+   accuracy measures option discrimination; the confidence interval includes the 25%
+   reference rate.
 
 2. **Abstention dominates.** Mirage produced a scorable answer on 88 of 309 tasks. Any
    accuracy figure without its coverage is misleading, which is why both are reported
@@ -263,15 +298,15 @@ Three findings are supported by the data:
    renderer bug that no amount of reading the chart code would have surfaced.
 
 What the data does **not** support: any claim that one model is better than another. The two
-Mirage configurations share only a handful of scorable tasks, so the paired comparison
-correctly reports **not comparable**.
+Mirage configurations are incompatible input modes, so the report emits **no cross-mode
+paired comparison**.
 
 ---
 
 ## 13. Performance and limitations
 
-- Generation of 309 tasks takes roughly 25 minutes, dominated by Playwright rendering.
-- A full Mirage evaluation takes roughly 2 hours on CPU.
+- Rendering and local inference dominate runtime; no end-to-end wall-clock claim is made
+  without a recorded timing artifact.
 - Dashboards are synthetic; they are plausible operational interfaces, not real plant data.
 - Mirage is a 51M-parameter local model; its results are a baseline, not a frontier
   comparison.
@@ -279,6 +314,14 @@ correctly reports **not comparable**.
 - The raster checks are heuristics and flag for review rather than rejecting.
 - No human review has been recorded, so the acceptance rate is reported as `n/a` rather than
   100%.
+- Splits are scenario-disjoint: 202 development, 23 validation and 84 test tasks. Exact
+  duplicates and the recorded perceptual-hash screen found no cross-split duplicates;
+  this is not a proof of semantic independence.
+- Test answers were previously public. The current static export withholds references,
+  traces, evidence and answer-dependent test prediction records. A new undisclosed split
+  is required for a future unseen-test claim.
+- Materialized Python/TypeScript oracle and validation parity passes on all 309 tasks.
+  Browser seed generation and rendering differ; byte-identical seeded parity is not claimed.
 
 ---
 
@@ -304,14 +347,18 @@ python -m opsight.cli evaluate --dataset datasets/full --models mirage,mirage-oc
 # Counterfactuals
 python scripts/run_counterfactuals.py
 
-# Research bundle the site consumes
-python -c "from opsight.reporting.research import build_research_bundle; from pathlib import Path; \
-build_research_bundle(Path('datasets/full'), run_path=Path('runs/final-submission/run.json'), \
-counterfactual_path=Path('reports/counterfactual/counterfactual.json'), \
-output=Path('reports/research'), seed=42)"
+# Canonical release and public reports
+python scripts/build_release.py
+python scripts/audit_splits.py
+python scripts/verify_parity.py
 
 # Tests
-python -m pytest tests -q
+python -m pytest tests -q --junitxml=reports/release/tests.xml
+
+# Website, route/theme/leakage QA, and editable template deck
+npm --prefix web run build
+python scripts/qa_web.py
+python scripts/build_deck.py
 ```
 
 Generation, validation, reference-answer calculation and the test suite all run **without

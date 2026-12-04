@@ -7,6 +7,11 @@
 **[Architecture](docs/ARCHITECTURE.md)** &middot;
 **[Validation method](docs/VALIDATION.md)**
 
+Current release: **309 tasks, 136 scenarios; 304 valid and 5 rejected by the current
+audit**. The two historical Mirage modes attempted 309 tasks each. Frontier inference and
+human review remain pending. See [Technical report](docs/TECHNICAL_REPORT.md) for measured
+populations, historical disclosure and limitations.
+
 OpsSight is a reproducible **Visual Task Factory** for industrial operational dashboards. It
 generates synthetic monitoring interfaces, derives visual-reasoning questions from the same
 structured scenario that produced them, computes reference answers with deterministic Python,
@@ -131,6 +136,8 @@ A task is valid only when all of these hold:
 3. **Evidence exists** — every declared region was rendered, is visible, and lies inside the image.
 4. **Independent re-derivation** — the answer is recomputed from the *rendered DOM* and must match.
 5. **Image integrity** — the screenshot exists and its SHA-256 matches the manifest.
+6. **Raster evidence heuristics** — actual PNG crops are checked for content, contrast and
+   clipping risks. Flags require review; an unreadable image is an error.
 
 Check 4 is the important one. `view_from_manifest()` rebuilds a scenario view using only what
 was painted: text read from the DOM, chart values recovered by inverting the published SVG
@@ -152,7 +159,7 @@ Seven deliberate breaks are applied to a task copy, and the validator must catch
 | `image_hash_corrupted` | hash check |
 | `rendered_value_corrupted` | DOM re-derivation (template-aware) |
 
-Current coverage on the demo dataset: **840/840 mutations detected (100%)**.
+Current release audit: **7/7 standard and 8/8 targeted manifest mutations detected**.
 
 ### Counterfactual sensitivity
 
@@ -190,7 +197,7 @@ several options are always present, so abstention is the honest outcome.
 
 An infrastructure failure is never counted as a wrong answer:
 
-`correct` · `incorrect` · `unparseable` · `timeout` · `unsupported` · `provider_error` · `skipped`
+`correct` · `incorrect` · `abstained` · `unparseable` · `timeout` · `unsupported` · `provider_error` · `skipped`
 
 Accuracy is computed over `correct + incorrect` only. Every metric reports its sample size and
 a Wilson score interval.
@@ -293,20 +300,19 @@ returns output **byte-identical** to the call without the question, and the same
 
 ### Prediction states and coverage
 
-Seven exclusive statuses: `correct`, `incorrect`, `abstained`, `unparseable`, `timeout`,
-`unsupported`, `provider_error`. An abstention is a decision, not a parse failure, and an API
+Eight exclusive statuses: `correct`, `incorrect`, `abstained`, `unparseable`, `timeout`,
+`unsupported`, `provider_error`, `skipped`. An abstention is a decision, not a parse failure, and an API
 timeout is not a reasoning failure.
 
-Every prediction carries `input_mode`. Metrics include `coverage` (scorable ÷ attempts) and
-`exact_match_rate` (correct ÷ attempts), which is what stops a model that answers 6 of 120
+Every prediction carries `input_mode`. Metrics include `coverage` (scorable ÷ requested) and
+`exact_match_rate` (correct ÷ requested), which is what stops a model that answers 6 of 120
 from looking competitive on accuracy alone.
 
 ### Raster evidence validation
 
-The DOM check proves a fact exists in the page. `validation/raster.py` proves it is legible in
-the screenshot: it crops each evidence region out of the PNG and checks size, content,
-contrast and edge clipping. Crops are saved for inspection. A raster failure is a warning, not
-an error, because a raster heuristic is weaker evidence than the DOM re-derivation.
+The DOM check reads facts from the page. `validation/raster.py` crops actual PNG regions
+and checks size, content, contrast and edge clipping. These are heuristics, not semantic
+OCR or proof of human legibility. Risks flag review; an unreadable image is an error.
 
 ### Human review
 
@@ -322,13 +328,13 @@ answer reads; the answer must move) and answer-invariant mutations (change evide
 not read; the answer must stay). A mutation that invalidates the template is recorded as
 `invalid` and never counted as a success.
 
-Measured on the demo dataset, one task per family: **6/6 answer-changing, 6/6
-answer-invariant, 0 invalid, 0 failed**, with both directions covered in all six families.
+Measured on the release, three tasks per family per direction: **18/18 answer-changing,
+18/18 answer-invariant, 0 invalid, 0 failed**, with fixed questions and rerendered evidence.
 
 ### Dataset: 300+ tasks with quotas, calibration and splits
 
 `generator/quotas.py` and `generator/quota_pipeline.py` keep generating until every family
-reaches its quota. Measured result: **302 tasks, 50+ in each of the six families**, across 130
+reaches its quota. Measured result: **309 tasks, 50+ in each of the six families**, across 136
 scenarios, all six layouts and all three resolutions.
 
 Difficulty is computed from measurable properties (panels spanned, reasoning steps, runner-up
@@ -336,25 +342,25 @@ margin, entity count, density) rather than declared by the template, and the com
 stored so the score can be argued with.
 
 Splits are assigned **by scenario**, so two questions about one dashboard cannot straddle a
-boundary and leak the image into the test set. Two layouts are reserved for the test split.
-Result: 202 development / 23 validation / 77 test.
+boundary and leak the image into the test set. Layouts are shared across splits.
+Result: 202 development / 23 validation / 84 test. Test references were historically public;
+the current protected export does not establish an undisclosed test set.
 
 ### Statistics and reproducibility
 
 `evaluation/comparison.py` provides paired comparison on the common task subset, McNemar's
 test on the discordant pairs, a bootstrap interval for the difference, and an error taxonomy.
-A common subset below 10 tasks is marked **not comparable** rather than presented as a finding
-— which is what happens for mirage vs mirage-ocr, which share only 2 scorable tasks.
+A common subset below 10 tasks is marked **not comparable**. Incompatible input modes are
+excluded from comparisons; Mirage decision-form and OCR results are separate experiments.
 
 `evaluation/manifest.py` records git commit, dependency versions, dataset fingerprint and
 per-model settings, and refuses to overwrite a different run's manifest.
 
 ### Python/TypeScript parity
 
-`validation/parity.py` produces golden fixtures from the Python side. The two implementations
-use different PRNGs by design, so the contract is not a bit-identical scenario: it is that the
-*algorithms* agree. Given the same scenario, both must produce the same questions, options,
-answers and validation verdicts.
+`scripts/verify_parity.py` runs TypeScript on materialized Python scenarios, questions,
+options and DOM manifests. All **309 answers and validation verdicts match**. The PRNGs and
+renderers differ; full seeded generation, question and geometry parity is not claimed.
 
 ### Commands
 
@@ -367,11 +373,8 @@ generate_to_quota(QuotaPlan.uniform(50, max_scenarios=260), seed=42, output=Path
 # Counterfactuals in both directions
 python scripts/run_counterfactuals.py
 
-# Build the research bundle the site consumes
-python -c "from opsight.reporting.research import build_research_bundle; from pathlib import Path; \
-build_research_bundle(Path('datasets/full'), run_path=Path('runs/latest/run.json'), \
-counterfactual_path=Path('reports/counterfactual/counterfactual.json'), \
-output=Path('reports/research'), seed=42)"
+# Build the canonical release the site consumes
+python scripts/build_release.py
 
 # Tests
 python -m pytest tests -q
@@ -384,7 +387,7 @@ python -m pytest tests -q
   strict response schema and its parsing are implemented and tested against a fake client.
 - Mirage's decision form cannot be question-conditioned; that is a property of the model, not
   a gap in the harness, and it is reported as such.
-- The raster checks are heuristics. They flag for review rather than rejecting a task.
+- Raster risks flag review; missing or unreadable images are rejected.
 - Human review is implemented but no reviews have been recorded yet, so the acceptance rate is
   reported as `n/a` rather than as 100%.
 
@@ -416,8 +419,10 @@ the validator are ported to TypeScript in `web/src/lib/opsight/` and execute in 
 | question | `templates.ts`, `factory.ts` | derives tasks, rejecting ill-posed ones |
 | validate | `validation.ts` | re-derives every answer from the painted page |
 
-Pressing **Run pipeline** at 40 scenarios produces 120 tasks, validates all 120, and catches
-7 of 7 mutations in roughly 300 ms. The dataset and a task CSV can be exported from the page.
+The verified quick run (seed 42, four scenarios) produces **12/12 valid tasks and 7/7
+detected mutations**. Runtime depends on the device. JSON and CSV exports work in the page.
+Studio has five DOM-level checks; it does not perform the Python pipeline's PNG hash and
+raster validation.
 
 The port is faithful to the Python package but not bit-identical: the PRNG is
 xmur3 + mulberry32 rather than CPython's Mersenne Twister, so a given seed produces a
@@ -441,7 +446,7 @@ The site is deployed at
 The Vercel project root is `web/`, so the Git integration builds the app directly. Pushing to
 `main` deploys automatically.
 
-`npm run prepare-data` reads `datasets/demo` and `reports/latest` and writes
+`npm run prepare-data` reads `datasets/full` and `reports/release` and writes
 `web/src/data/dataset.json` plus the images. The prepared data is committed, because the
 Vercel project root is `web/` and the parent dataset is not uploaded; the script becomes a
 no-op when the source dataset is absent.

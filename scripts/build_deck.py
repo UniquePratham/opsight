@@ -1,1639 +1,360 @@
-"""Build the OpsSight submission deck from the Innodata hackathon template.
+"""Build the official-template deck exclusively from the measured release.
 
-The template supplies the branding (black header bar, hero and closing artwork) and the
-design tokens (ink #202729, blue #176EB8, orange #DC8335).  This script keeps that visual
-language and adds the content, native-shape diagrams and entrance animations.
-
-Run:
-    python scripts/build_deck.py
+Run after scripts/build_release.py and pytest --junitxml=reports/release/tests.xml.
 """
 
 from __future__ import annotations
 
-import copy
+import hashlib
 import json
+import zipfile
 from pathlib import Path
 
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Emu, Inches, Pt
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Inches, Pt
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE = ROOT / "reports" / "release"
 TEMPLATE = ROOT.parent / "Innodata _ IDEA SUBMISSION.pptx"
 OUTPUT = ROOT / "OpsSight_Submission.pptx"
 MEDIA = ROOT / "_tpl"
-SCREENSHOTS = ROOT / "datasets" / "demo" / "scenarios"
-REPORT = ROOT / "reports" / "latest" / "report.json"
+INK, BLUE, ORANGE = "202729", "176EB8", "DC8335"
+MUTED, PANEL, LINE, WHITE = "56616B", "F4F6F9", "DDE3EA", "FFFFFF"
+GREEN, RED = "158158", "B53B32"
+P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
 
-def load_report() -> dict:
-    """Read the evaluation report, so no figure in the deck is typed by hand.
-
-    A hardcoded statistic drifts silently the moment the run changes: this deck
-    previously claimed 43.6% accuracy and a 100% threshold-reasoning rate while the
-    report said 38.5% and 0%. Reading the report makes that class of error
-    impossible, and a missing report fails the build rather than shipping a guess.
-    """
-    if not REPORT.exists():
-        raise SystemExit(
-            f"missing {REPORT}. Run `opssight report --run runs/latest "
-            f"--dataset datasets/demo --output reports/latest` first."
-        )
-    return json.loads(REPORT.read_text(encoding="utf-8"))
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def primary_model(report: dict) -> dict:
-    """The first model that produced a scorable prediction."""
-    for model in report.get("models", []):
-        if model.get("metrics", {}).get("accuracy", {}).get("n", 0) > 0:
-            return model
-    raise SystemExit("the report contains no model with a scorable prediction")
+def load_release() -> dict:
+    paths = {
+        "report": RELEASE / "report.json",
+        "research": RELEASE / "research" / "research.json",
+        "benchmark": RELEASE / "benchmark_manifest.json",
+        "mutations": RELEASE / "mutations.json",
+        "parity": ROOT / "reports" / "parity" / "parity.json",
+        "demo": ROOT / "reports" / "demo-recording" / "receipt.json",
+    }
+    data = {name: read_json(path) for name, path in paths.items()}
+    suites = etree.parse(str(RELEASE / "tests.xml")).findall("testsuite")
+    tests = {key: sum(int(suite.get(key, "0")) for suite in suites)
+             for key in ("tests", "failures", "errors", "skipped")}
+    if not suites or tests["failures"] or tests["errors"]:
+        raise ValueError("A successful recorded test run is required")
+    tests["passed"] = tests["tests"] - tests["skipped"]
+    data["tests"] = tests
+    tasks = data["benchmark"]["task_count"]
+    if data["research"]["dataset"]["tasks"] != tasks:
+        raise ValueError("Dataset and research populations disagree")
+    for model in data["report"]["models"]:
+        metrics = model["metrics"]
+        if metrics["total_tasks"] != tasks or sum(metrics["status_counts"].values()) != tasks:
+            raise ValueError(f"Incomplete prediction accounting: {metrics['model']}")
+    data["sources"] = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                       for path in (*paths.values(), RELEASE / "tests.xml")}
+    return data
 
 
-def pct(value: float | None, digits: int = 1) -> str:
-    if value is None:
-        return "n/a"
-    return f"{value * 100:.{digits}f}%"
+def percent(value: float | None) -> str:
+    return "n/a" if value is None else f"{value * 100:.1f}%"
 
 
-def interval(rate: dict) -> str:
-    low, high = rate.get("ci_low"), rate.get("ci_high")
-    if low is None or high is None:
-        return "no interval"
-    return f"{round(low * 100)}\u2013{round(high * 100)}%"
+def ci(rate: dict) -> str:
+    return f"{rate['ci_low'] * 100:.1f}-{rate['ci_high'] * 100:.1f}%"
 
 
-
-def output_path() -> Path:
-    """Return a writable output path.
-
-    PowerPoint holds an exclusive lock on an open file, so fall back to a
-    versioned name rather than failing the build.
-    """
-    try:
-        if OUTPUT.exists():
-            with OUTPUT.open("r+b"):
-                pass
-        return OUTPUT
-    except OSError:
-        for index in range(2, 10):
-            candidate = OUTPUT.with_name(f"{OUTPUT.stem}_v{index}{OUTPUT.suffix}")
-            try:
-                if candidate.exists():
-                    with candidate.open("r+b"):
-                        pass
-                return candidate
-            except OSError:
-                continue
-        raise
-
-
-def ensure_media() -> None:
-    """Extract the template's branding images, so the build needs no manual step."""
-    if all((MEDIA / f"image{i}.png").exists() for i in (1, 2, 3)):
-        return
-    import zipfile
-
-    MEDIA.mkdir(exist_ok=True)
-    with zipfile.ZipFile(TEMPLATE) as archive:
-        for name in archive.namelist():
-            if name.startswith("ppt/media/"):
-                (MEDIA / Path(name).name).write_bytes(archive.read(name))
-
-# --------------------------------------------------------------------------------------
-# Design tokens, taken from the template theme and title slide
-# --------------------------------------------------------------------------------------
-INK = RGBColor(0x20, 0x27, 0x29)
-BLUE = RGBColor(0x17, 0x6E, 0xB8)
-ORANGE = RGBColor(0xDC, 0x83, 0x35)
-MUTED = RGBColor(0x6B, 0x72, 0x80)
-FAINT = RGBColor(0x9A, 0xA1, 0xAB)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-BLACK = RGBColor(0x00, 0x00, 0x00)
-PANEL = RGBColor(0xF4, 0xF6, 0xF9)
-PANEL_LINE = RGBColor(0xDD, 0xE3, 0xEA)
-GREEN = RGBColor(0x15, 0x81, 0x58)
-RED = RGBColor(0xC0, 0x39, 0x2B)
-DARK_PANEL = RGBColor(0x0F, 0x10, 0x16)
-DARK_TEXT = RGBColor(0xE3, 0xE3, 0xE3)
-
-FONT = "Arial"
-SLIDE_W = 10.0
-SLIDE_H = 5.625
-CONTENT_TOP = 0.62  # below the template's black header bar
-
-NS = {
-    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
-    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
-}
-
-
-# --------------------------------------------------------------------------------------
-# Primitives
-# --------------------------------------------------------------------------------------
-def _set_font(run, size, bold=False, color=INK, font=FONT, italic=False):
-    run.font.size = Pt(size)
-    run.font.bold = bold
-    run.font.italic = italic
-    run.font.name = font
-    run.font.color.rgb = color
-
-
-def textbox(
-    slide,
-    x,
-    y,
-    w,
-    h,
-    text,
-    size=12,
-    bold=False,
-    color=INK,
-    align=PP_ALIGN.LEFT,
-    anchor=MSO_ANCHOR.TOP,
-    line_spacing=1.0,
-    space_after=0,
-    font=FONT,
-):
-    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    frame = box.text_frame
+def text(slide, x, y, w, h, value, size=14, color=INK, bold=False, align=PP_ALIGN.LEFT):
+    shape = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    frame = shape.text_frame
     frame.word_wrap = True
-    frame.margin_left = 0
-    frame.margin_right = 0
-    frame.margin_top = 0
-    frame.margin_bottom = 0
-    frame.vertical_anchor = anchor
-    lines = text.split("\n") if isinstance(text, str) else list(text)
-    for index, line in enumerate(lines):
+    frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+    for index, line in enumerate(str(value).split("\n")):
         paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
         paragraph.alignment = align
-        paragraph.line_spacing = line_spacing
-        paragraph.space_after = Pt(space_after)
+        paragraph.space_after = Pt(5)
+        paragraph.line_spacing = 1.06
         run = paragraph.add_run()
         run.text = line
-        _set_font(run, size, bold, color, font)
-    return box
+        run.font.name = "Arial"
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        run.font.color.rgb = RGBColor.from_string(color)
+    return shape
 
 
-def rich_textbox(slide, x, y, w, h, segments, size=12, align=PP_ALIGN.LEFT, line_spacing=1.0):
-    """A textbox whose paragraphs are lists of (text, bold, color) runs."""
-    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    frame = box.text_frame
-    frame.word_wrap = True
-    frame.margin_left = 0
-    frame.margin_right = 0
-    frame.margin_top = 0
-    frame.margin_bottom = 0
-    for index, paragraph_runs in enumerate(segments):
-        paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
-        paragraph.alignment = align
-        paragraph.line_spacing = line_spacing
-        for text, bold, color in paragraph_runs:
-            run = paragraph.add_run()
-            run.text = text
-            _set_font(run, size, bold, color)
-    return box
+def box(slide, x, y, w, h, fill=PANEL):
+    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = RGBColor.from_string(fill)
+    shape.line.fill.background()
+    shape.shadow.inherit = False
+    return shape
 
 
-def rect(slide, x, y, w, h, fill=None, line=None, line_w=1.0, radius=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE):
-    if radius is None:
-        shape = MSO_SHAPE.RECTANGLE
-    box = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
-    if fill is None:
-        box.fill.background()
-    else:
-        box.fill.solid()
-        box.fill.fore_color.rgb = fill
-    if line is None:
-        box.line.fill.background()
-    else:
-        box.line.color.rgb = line
-        box.line.width = Pt(line_w)
-    box.shadow.inherit = False
-    if radius is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
-        box.adjustments[0] = radius
-    box.text_frame.word_wrap = True
-    return box
-
-
-def shape_text(box, text, size=11, bold=False, color=INK, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE):
-    frame = box.text_frame
-    frame.word_wrap = True
-    frame.margin_left = Inches(0.06)
-    frame.margin_right = Inches(0.06)
-    frame.margin_top = Inches(0.02)
-    frame.margin_bottom = Inches(0.02)
-    frame.vertical_anchor = anchor
-    lines = text.split("\n")
-    for index, line in enumerate(lines):
-        paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
-        paragraph.alignment = align
-        run = paragraph.add_run()
-        run.text = line
-        _set_font(run, size, bold, color)
-
-
-def pill(slide, x, y, w, h, text, fill, text_color=WHITE, size=9):
-    box = rect(slide, x, y, w, h, fill=fill, radius=0.5)
-    shape_text(box, text, size=size, bold=True, color=text_color)
-    return box
-
-
-def arrow(slide, x1, y1, x2, y2, color=FAINT, width=1.5):
-    from pptx.enum.shapes import MSO_CONNECTOR
-
-    connector = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    connector.line.color.rgb = color
-    connector.line.width = Pt(width)
-    return connector
-
-
-def chevron(slide, x, y, w, h, fill):
-    box = slide.shapes.add_shape(MSO_SHAPE.CHEVRON, Inches(x), Inches(y), Inches(w), Inches(h))
-    box.fill.solid()
-    box.fill.fore_color.rgb = fill
-    box.line.fill.background()
-    box.shadow.inherit = False
-    return box
-
-
-def picture(slide, path, x=0.0, y=0.0, w=SLIDE_W, h=SLIDE_H):
-    return slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
-
-
-def framed_picture(slide, path, x, y, w, h, caption=None):
-    """A screenshot in a thin frame, cropped to the frame's aspect ratio.
-
-    Cropping rather than stretching matters: a 16:9 dashboard forced into a 7:1 strip is
-    unreadable, and a squashed screenshot misrepresents the product.
-    """
-    cropped = _crop_to_aspect(path, w / h)
-    frame = rect(slide, x - 0.03, y - 0.03, w + 0.06, h + 0.06, fill=WHITE, line=PANEL_LINE, line_w=0.75, radius=0.03)
-    shot = slide.shapes.add_picture(str(cropped), Inches(x), Inches(y), Inches(w), Inches(h))
-    if caption:
-        textbox(slide, x, y + h + 0.05, w, 0.16, caption, size=6.5, color=FAINT)
-    return frame, shot
-
-
-_CROP_CACHE: dict[tuple[str, int], Path] = {}
-
-
-def _crop_to_aspect(path: Path, aspect: float) -> Path:
-    """Crop an image to ``aspect`` (width/height), keeping the top of the frame.
-
-    Dashboards put their most informative content at the top (equipment cards, alarms), so
-    the crop is anchored to the top rather than centred.
-    """
+def picture(slide, path, x, y, w, h, alt):
     from PIL import Image
 
-    key = (str(path), int(aspect * 1000))
-    if key in _CROP_CACHE:
-        return _CROP_CACHE[key]
-
     with Image.open(path) as image:
-        width, height = image.size
-        target_h = int(round(width / aspect))
-        if target_h >= height:
-            # The image is already wider than the target: crop the width instead.
-            target_w = int(round(height * aspect))
-            left = (width - target_w) // 2
-            box = (left, 0, left + target_w, height)
-        else:
-            box = (0, 0, width, target_h)
-        cropped = image.crop(box)
+        iw, ih = image.size
+    scale = min(w / iw, h / ih)
+    pw, ph = iw * scale, ih * scale
+    shape = slide.shapes.add_picture(str(path), Inches(x + (w - pw) / 2), Inches(y), Inches(pw), Inches(ph))
+    shape._element.xpath(".//p:cNvPr")[0].set("descr", alt)
+    return shape
+
+
+def connector(slide, x1, y1, x2, y2):
+    shape = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    shape.line.color.rgb = RGBColor.from_string(MUTED)
+    shape.line.width = Pt(1)
+
+
+def animate(slide, shapes):
+    """Automatic, restrained native fades; PDF always contains the final state."""
+    def element(parent, tag, **attrs):
+        return etree.SubElement(parent, f"{{{P}}}{tag}", **{key: str(value) for key, value in attrs.items()})
+
+    timing = element(slide._element, "timing")
+    root = element(element(element(timing, "tnLst"), "par"), "cTn", id=1, dur="indefinite", restart="never", nodeType="tmRoot")
+    sequence = element(element(root, "childTnLst"), "seq", concurrent=1, nextAc="seek")
+    main = element(sequence, "cTn", id=2, dur="indefinite", nodeType="mainSeq")
+    group = element(element(element(main, "childTnLst"), "par"), "cTn", id=3, fill="hold")
+    element(element(group, "stCondLst"), "cond", delay=0)
+    children = element(group, "childTnLst")
+    node_id = 4
+    for index, shape in enumerate(shapes):
+        effect = element(element(children, "par"), "cTn", id=node_id, presetID=10, presetClass="entr", presetSubtype=0, fill="hold", nodeType="afterEffect")
+        node_id += 1
+        element(element(effect, "stCondLst"), "cond", delay=index * 100)
+        behaviors = element(effect, "childTnLst")
+        visible = element(behaviors, "set")
+        behavior = element(visible, "cBhvr")
+        element(behavior, "cTn", id=node_id, dur=1, fill="hold")
+        node_id += 1
+        element(element(behavior, "tgtEl"), "spTgt", spid=shape.shape_id)
+        element(element(behavior, "attrNameLst"), "attrName").text = "style.visibility"
+        element(element(visible, "to"), "strVal", val="visible")
+        fade = element(behaviors, "animEffect", transition="in", filter="fade")
+        behavior = element(fade, "cBhvr")
+        element(behavior, "cTn", id=node_id, dur=300)
+        node_id += 1
+        element(element(behavior, "tgtEl"), "spTgt", spid=shape.shape_id)
+    for name, event in (("prevCondLst", "onPrev"), ("nextCondLst", "onNext")):
+        cond = element(element(sequence, name), "cond", evt=event, delay=0)
+        element(element(cond, "tgtEl"), "sldTgt")
+
+
+def slide(prs, title, number, source="Canonical release; evaluator artifacts retained privately."):
+    layout = next(layout for layout in prs.slide_layouts if layout.name == "BLANK")
+    layout._element.set("showMasterSp", "0")
+    result = prs.slides.add_slide(layout)
+    for placeholder in list(result.placeholders):
+        placeholder._element.getparent().remove(placeholder._element)
+    picture(result, MEDIA / "image1.png", 0, 0, 10, 5.625, "Official Innodata template branding")
+    text(result, .45, .72, 9.1, .6, title, 25, bold=True)
+    text(result, .45, 5.22, 8.4, .25, source, 9, MUTED)
+    text(result, 9.0, 5.22, .55, .25, f"{number}/13", 9, MUTED, align=PP_ALIGN.RIGHT)
+    return result
+
+
+def notes(slide, value):
+    slide.notes_slide.notes_text_frame.text = value
+
+
+def heading(slide, y, value, x=.45, w=9.1):
+    return text(slide, x, y, w, .34, value, 15, bold=True)
+
+
+def stat(slide, x, y, value, label, w=2.1, color=BLUE):
+    result = text(slide, x, y, w, .56, value, 28, color, True)
+    text(slide, x, y + .58, w, .42, label, 11, MUTED)
+    return result
+
+
+def build(prs, data):
+    report, research, benchmark = (data[key] for key in ("report", "research", "benchmark"))
+    validation, cf = research["validation"], research["counterfactuals"]["statistics"]
+    mutations, tests = data["mutations"], data["tests"]
+    tasks, scenarios = benchmark["task_count"], benchmark["scenario_count"]
+    models = report["models"]
+    demo = ROOT / "datasets" / "demo" / "scenarios" / "OPS-0004" / "image.png"
+
+    s = slide(prs, "", 1, "The Silicon OGs | Parthajit Das | Visual Task Factory")
+    picture(s, MEDIA / "image2.png", 0, 0, 10, 5.625, "Official Innodata hackathon title artwork")
+    title = text(s, .62, 3.16, 8.7, .6, "OpsSight", 40, bold=True)
+    text(s, .66, 3.85, 8.7, .55, "A reproducible benchmark factory for industrial dashboard reading", 17, BLUE)
+    text(s, .66, 4.58, 8.7, .5, "The Silicon OGs\nTeam leader: Parthajit Das", 14)
+    animate(s, [title])
+    notes(s, "OpsSight generates dashboards and questions, computes answers deterministically, and checks the evidence. This deck preserves the official Innodata template and its requested section sequence; validation and model results are additional evidence slides.")
+
+    s = slide(prs, "Brief about the idea", 2, f"{benchmark['benchmark_version']} | {report['run_id']}")
+    stat(s, .45, 1.48, str(tasks), "archived tasks")
+    stat(s, 2.78, 1.48, str(scenarios), "seeded scenarios")
+    picture(s, demo, 5.0, 1.45, 4.55, 2.7, "Actual generated industrial dashboard, chart-heavy layout")
+    text(s, .45, 2.72, 4.25, 1.7, "Generate a dashboard.\nAsk a precise visual question.\nCompute the reference in Python.\nCheck it against painted evidence.", 16)
+    text(s, .45, 4.55, 9.1, .45, "The evaluated model never supplies the reference answer.", 17, BLUE, True)
+    animate(s, [s.shapes[-1]])
+    notes(s, f"The canonical release contains {tasks} tasks across {scenarios} scenarios. The screenshot is an actual archived dashboard. Current validation rejects {validation['invalid']} historical tasks; the collection is not advertised as entirely valid.")
+
+    s = slide(prs, "Opportunity and USP", 3)
+    heading(s, 1.48, "The question", w=4.2)
+    text(s, .45, 1.95, 4.2, 1.45, "Can a model read the exact value, join an alarm to a machine, and follow a chart or schematic?", 21)
+    box(s, 5.1, 1.47, 4.45, 2.85)
+    heading(s, 1.7, "The contribution", 5.32, 4.0)
+    text(s, 5.32, 2.2, 4.0, 1.95, "Controlled synthetic variation.\nDeterministic reference answers.\nA second derivation from the page.\nExplicit rejection and abstention.", 15)
+    text(s, .45, 4.55, 9.1, .48, "Intended for benchmark research; transfer to real plants is unmeasured.", 14, MUTED)
+    notes(s, "The contribution is controlled generation with independently checked support, not an unsupported claim that other benchmarks do not exist. These are synthetic interfaces. Performance here does not establish real-world operational reliability.")
+
+    s = slide(prs, "Features offered by the solution", 4, "Family counts: release/research/research.json; counts remain authoritative.")
+    family_labels = {"ocr_identification": "OCR and identification", "threshold_reasoning": "Threshold reasoning", "chart_trend": "Chart and trend", "cross_panel": "Cross-panel", "spatial_layout": "Spatial layout", "anomaly_detection": "Anomaly detection"}
+    for index, (family, count) in enumerate(research["dataset"]["families"].items()):
+        y = 1.48 + index * .51
+        text(s, .45, y, 3.4, .35, family_labels[family], 14)
+        text(s, 3.85, y, .6, .35, count, 14, BLUE, True, PP_ALIGN.RIGHT)
+    heading(s, 1.48, "Variation and evidence", 5.1, 4.45)
+    text(s, 5.1, 2.02, 4.45, 2.3, "6 dashboard layouts\n4 rendering themes\n3 viewport resolutions\n19 implemented question templates\nPer-task trace and evidence regions", 15)
+    text(s, .45, 4.78, 9.1, .28, f"{data['parity']['templates']} templates occur in the archived release; unsupported combinations are rejected.", 11, MUTED)
+    notes(s, "Counts are generated from the dataset. Implemented templates and templates actually represented in the release are different populations. Private task packages retain traces and evidence. Public test inputs omit them.")
+
+    s = slide(prs, "Process flow", 5)
+    steps = [("Scenario", "Seeded structured record"), ("Render", "PNG and DOM manifest"), ("Question", "Template and distractors"), ("Reference", "Deterministic oracle"), ("Validate", "Recompute from the page")]
+    for index, (name, detail) in enumerate(steps):
+        x = .45 + index * 1.86
+        box(s, x, 1.68, 1.68, 1.55)
+        text(s, x + .12, 1.88, 1.44, .34, name, 15, BLUE, True)
+        text(s, x + .12, 2.38, 1.44, .7, detail, 12)
+        if index < len(steps) - 1:
+            connector(s, x + 1.7, 2.42, x + 1.84, 2.42)
+    heading(s, 3.65, "Validation errors reject the task")
+    text(s, .45, 4.13, 9.1, .75, "Model input: image, question and choices. Private evaluator: reference, trace, evidence and recorded prediction. Scoring starts after the submission is committed.", 15)
+    notes(s, "The private scorer creates received.jsonl exclusively before loading any references. The model cannot receive ground truth through that path. Test references were previously public; the current export boundary does not erase historical disclosure.")
+
+    s = slide(prs, "Interface and reports", 6, "Actual browser capture; the Studio executes locally in the tab.")
+    studio = ROOT / "reports" / "web-qa" / "1440-light-1.png"
+    if not studio.exists():
+        raise FileNotFoundError("Run scripts/qa_web.py before building the submission deck")
+    from PIL import Image
+    asset = ROOT / "_deck_assets" / "studio-overview.png"
+    asset.parent.mkdir(exist_ok=True)
+    with Image.open(studio) as image:
+        image.crop((0, 0, image.width, min(image.height, 1100))).save(asset)
+    picture(s, asset, .45, 1.42, 4.2, 3.57, "Top of actual Studio capture after generating and validating twelve tasks")
+    heading(s, 1.5, "Use the project", 5.1, 4.45)
+    text(s, 5.1, 2.0, 4.45, 1.55, "Studio: generate, validate, inspect, export.\nTasks: image, choices and public examples.\nEvaluation: denominators and intervals.", 15)
+    text(s, 5.1, 3.85, 4.45, .95, "Download metrics, predictions, validation, counterfactuals and the manifest.", 15, BLUE, True)
+    notes(s, "This is a screenshot of the working application, not a terminal mock-up. The Studio uses a browser-specific seed generator and renderer. It has five DOM-level checks and no captured-PNG hash or raster check; the Python release has six registered checks. Seeded Python/TypeScript byte parity is not claimed.")
+
+    s = slide(prs, "Architecture", 7)
+    for x, title, body in [( .45, "Scenario", "Authoritative structured data.\nNever sent to the evaluated model."), (5.1, "ScenarioView", "Painted text and chart geometry.\nSchematic order from bounding boxes.")]:
+        box(s, x, 1.58, 4.45, 1.6)
+        heading(s, 1.78, title, x + .2, 4.05)
+        text(s, x + .2, 2.28, 4.05, .75, body, 14)
+    connector(s, 2.67, 3.24, 4.7, 3.75)
+    connector(s, 7.32, 3.24, 5.3, 3.75)
+    heading(s, 3.82, "The same deterministic oracle", 2.4, 5.2)
+    text(s, .9, 4.43, 8.2, .55, "Disagreement is a validation failure. Agreement is one check, not proof of human legibility.", 16, BLUE, True)
+    notes(s, "Chart values are recovered from rendered geometry using the published axis mapping. Alarms, production and maintenance are read from painted elements, not copied from the generator. Raster heuristics and human inspection remain complementary, and human inspection is still pending.")
+
+    s = slide(prs, "Technologies", 8)
+    rows = [("Python 3.12 + Pydantic", "Generation, typed contracts and oracle"), ("Playwright + HTML/CSS/SVG", "Dashboard capture and DOM evidence"), ("Pillow + NumPy", "Raster heuristics and statistical analysis"), ("Next.js + TypeScript + Recharts", "Static site, Studio and research charts"), ("cactus-compute 4.3.1 + httpx", "Local baseline and hosted adapters"), ("pytest + Chromium + LibreOffice", "Tests, browser QA and deck rendering")]
+    for index, (technology, use) in enumerate(rows):
+        y = 1.48 + index * .56
+        if index % 2 == 0:
+            box(s, .45, y - .05, 9.1, .5)
+        text(s, .58, y, 4.25, .4, technology, 14, bold=True)
+        text(s, 5.1, y, 4.3, .4, use, 13, MUTED)
+    notes(s, "The website remains a Next.js static export compatible with Vercel. The Python pipeline and data structure are retained. Mirage is an optional dependency. No API credential is needed for generation, oracle, validation or unit tests.")
+
+    s = slide(prs, "Validation evidence", 9, "Executed audit, counterfactuals, mutations and recorded pytest results; distinct populations.")
+    stats = [(f"{validation['valid']}/{tasks}", "valid historical tasks", BLUE), (str(validation["invalid"]), "rejected: covered evidence", RED), (str(validation["review_required"]), "review flags; overlap possible", ORANGE), (str(tests["passed"]), f"tests passed; {tests['skipped']} skipped", BLUE)]
+    for index, (value, label, color) in enumerate(stats):
+        stat(s, .45 + index * 2.33, 1.45, value, label, color=color)
+    heading(s, 2.85, f"{len(validation['registry'])} recorded Python checks", w=4.25)
+    for index, check in enumerate(validation["registry"]):
+        text(s, .45, 3.34 + index * .24, 4.25, .28, check["name"], 11)
+    heading(s, 2.85, "Sensitivity evidence", 5.1, 4.45)
+    text(s, 5.1, 3.35, 4.45, 1.5,
+         f"{cf['answer_changing_succeeded']}/{cf['answer_changing_requested']} answer-changing; {cf['answer_invariant_succeeded']}/{cf['answer_invariant_requested']} invariant.\n"
+         f"{mutations['legacy']['detected']}/{mutations['legacy']['total']} standard and {mutations['targeted']['detected']}/{mutations['targeted']['total']} targeted mutations detected.\n"
+         f"Human decisions: {research['review']['reviewed']}; review pack awaits a reviewer.", 14)
+    notes(s, f"A fresh audit rejects {validation['invalid']} historical tasks with covered readings. {validation['review_required']} review flags include archived/current-render differences and raster concerns. Historical PNGs and predictions are unchanged. Mutations corrupt manifests; they are not fifteen full screenshot rerenders. Counterfactuals do rerender and verify the fixed question. The 30-task human review pack has zero decisions. Test totals are taken from a successful JUnit run.")
+
+    s = slide(prs, "Model evaluation", 10, f"{tasks} tasks per mode; {sum(m['metrics']['attempted'] for m in models)} total model-task attempts; incompatible modes.")
+    columns = [(.45, 2.4, "Mode"), (3.0, 1.65, "Accuracy"), (4.92, 1.7, "Scorable"), (6.7, 1.2, "Abstained"), (8.2, 1.3, "Median")]
+    for x, w, value in columns:
+        text(s, x, 1.55, w, .32, value, 12, MUTED, True)
+    for index, model in enumerate(models):
+        m = model["metrics"]
+        y = 2.05 + index * 1.02
+        text(s, .45, y, 2.4, .7, f"{model['metadata']['name']}\n{m['input_mode']}", 12, bold=True)
+        text(s, 3.0, y, 1.7, .4, percent(m["accuracy"]["value"]), 19, BLUE, True)
+        text(s, 3.0, y + .42, 1.75, .28, f"CI {ci(m['accuracy'])}", 9, MUTED)
+        text(s, 4.92, y, 1.7, .7, f"{m['correct']}/{m['scorable']} correct\n{percent(m['coverage']['value'])} coverage", 12)
+        text(s, 6.7, y, 1.2, .7, str(m["status_counts"].get("abstained", 0)), 19)
+        text(s, 8.2, y, 1.3, .7, f"{m['latency']['median_ms']/1000:.2f} s\nn={m['latency']['n']}", 12)
+    heading(s, 4.12, "Frontier evaluation: not run", w=9.1)
+    text(s, .45, 4.58, 9.1, .45, f"{report['frontier']['requested_tasks']} test inputs selected; credentials/model IDs absent. Mirage is not question-conditioned.", 13, MUTED)
+    notes(s, "Accuracy is correct divided by correct plus incorrect. Coverage is scorable divided by requested tasks. Latency uses every recorded inference, including abstentions, and has a different denominator. Confidence intervals are Wilson 95%. Mirage decision form measures option discrimination; Mirage OCR measures option matching. These are not a model ranking. Both runs are historical and include five tasks the current audit rejects. Test answers were previously disclosed. Explicit abstentions were recovered from immutable raw logs; they are not parse failures.")
+
+    s = slide(prs, "Estimated implementation cost", 11)
+    stat(s, .45, 1.5, "0", "required paid API calls for the core pipeline", w=4.1)
+    heading(s, 1.58, "Local resources", 5.1, 4.45)
+    text(s, 5.1, 2.1, 4.45, 1.1, "CPU, memory, storage and Chromium.\nHardware and electricity are not costed.", 15)
+    heading(s, 3.32, "Hosted inference is optional")
+    text(s, .45, 3.85, 9.1, 1.0, "No hosted run was executed. No provider bill or total implementation cost is claimed. Usage and configured pricing can be recorded when a real run is made.", 17)
+    notes(s, "Zero required API calls does not mean zero total cost. The implementation uses local compute. There is no verified cost estimate for developer time, infrastructure or hosted inference. A timeout can still be billable; missing usage is unknown, not free.")
+
+    s = slide(prs, "Deliverables", 12)
+    deliverables = [("Application", "Studio, task browser, evaluation and validation"), ("Source and reports", f"Private GitHub repository; {benchmark['benchmark_version']}"), ("Evidence", f"{tasks} archived tasks, manifest, split audit and parity"), ("Presentation", f"Editable PPTX/PDF; {data['demo']['duration_seconds']:.0f}-second captioned app recording")]
+    for index, (name, detail) in enumerate(deliverables):
+        y = 1.48 + index * .58
+        text(s, .45, y, 2.35, .35, name, 14, bold=True)
+        text(s, 2.95, y, 6.6, .4, detail, 14)
+    box(s, .45, 4.12, 9.1, .88)
+    text(s, .65, 4.26, 8.7, .6, "Submission blockers: frontier run, human review, approved repository access and portal upload.", 14, ORANGE, True)
+    notes(s, f"Materialized Python/TypeScript parity passed on {data['parity']['tasks']} tasks with zero oracle or validation mismatches. Full seeded generator or identical rendering parity is not claimed. The repository remains private as requested; a public-repository requirement needs the owner's access decision. No portal submission or video hosting has been performed.")
+
+    s = slide(prs, "", 13)
+    picture(s, MEDIA / "image3.png", 0, 0, 10, 5.625, "Official Innodata closing artwork")
+    text(s, .65, 4.78, 8.7, .35, "opsight-benchmark.vercel.app", 17, WHITE, True)
+    notes(s, "Open Studio to run the project. Read Evaluation with its coverage and denominators. The next experimental steps are a genuine question-conditioned frontier run and independent human review. Both remain pending rather than being represented as completed evidence.")
 
-    out_dir = ROOT / "_deck_assets"
-    out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"{path.parent.name}-{key[1]}.png"
-    cropped.save(out)
-    _CROP_CACHE[key] = out
-    return out
 
-
-def slide_title(slide, text, kicker=None):
-    """The section heading used on every content slide."""
-    if kicker:
-        textbox(slide, 0.42, CONTENT_TOP - 0.02, 6.0, 0.22, kicker.upper(), size=8.5, bold=True, color=ORANGE)
-        textbox(slide, 0.42, CONTENT_TOP + 0.18, 9.2, 0.42, text, size=21, bold=True, color=INK)
-        rule_y = CONTENT_TOP + 0.66
-    else:
-        textbox(slide, 0.42, CONTENT_TOP + 0.06, 9.2, 0.42, text, size=21, bold=True, color=INK)
-        rule_y = CONTENT_TOP + 0.54
-    rect(slide, 0.42, rule_y, 0.62, 0.035, fill=BLUE)
-    return rule_y
-
-
-def footer(slide, page, total):
-    textbox(slide, 0.42, SLIDE_H - 0.30, 4.0, 0.2, "OpsSight  \u00b7  Visual Task Factory", size=7.5, color=FAINT)
-    textbox(slide, SLIDE_W - 1.1, SLIDE_H - 0.30, 0.7, 0.2, f"{page} / {total}", size=7.5, color=FAINT, align=PP_ALIGN.RIGHT)
-
-
-# --------------------------------------------------------------------------------------
-# Animations
-# --------------------------------------------------------------------------------------
-def _el(tag, **attrs):
-    element = etree.SubElement(etree.Element("dummy"), f"{{{NS['p']}}}{tag}")
-    for key, value in attrs.items():
-        element.set(key, str(value))
-    return element
-
-
-def add_animations(slide, specs, duration_ms=450):
-    """Inject an entrance-animation timeline.
-
-    ``specs`` is a list of ``(shape_id, effect, delay_ms)`` where effect is ``"fade"``,
-    ``"wipe"`` or ``"zoom"``.  All effects run automatically on slide entry, staggered by
-    their delay, so the slide builds itself without the presenter clicking.
-    """
-    if not specs:
-        return
-
-    P = NS["p"]
-    timing = etree.SubElement(slide._element, f"{{{P}}}timing")
-    tn_lst = etree.SubElement(timing, f"{{{P}}}tnLst")
-    par_root = etree.SubElement(tn_lst, f"{{{P}}}par")
-    ctn_root = etree.SubElement(par_root, f"{{{P}}}cTn", id="1", dur="indefinite", restart="never", nodeType="tmRoot")
-    child_root = etree.SubElement(ctn_root, f"{{{P}}}childTnLst")
-    seq = etree.SubElement(child_root, f"{{{P}}}seq", concurrent="1", nextAc="seek")
-    ctn_seq = etree.SubElement(seq, f"{{{P}}}cTn", id="2", dur="indefinite", nodeType="mainSeq")
-    child_seq = etree.SubElement(ctn_seq, f"{{{P}}}childTnLst")
-
-    # One group holding every effect, each with its own delay.  The group starts at delay 0
-    # so the cascade plays automatically when the slide appears, rather than waiting for a
-    # click — which is what a demo needs.
-    par_group = etree.SubElement(child_seq, f"{{{P}}}par")
-    ctn_group = etree.SubElement(par_group, f"{{{P}}}cTn", id="3", fill="hold")
-    st = etree.SubElement(ctn_group, f"{{{P}}}stCondLst")
-    etree.SubElement(st, f"{{{P}}}cond", delay="0")
-    child_group = etree.SubElement(ctn_group, f"{{{P}}}childTnLst")
-    par_inner = etree.SubElement(child_group, f"{{{P}}}par")
-    ctn_inner = etree.SubElement(par_inner, f"{{{P}}}cTn", id="4", fill="hold")
-    st_inner = etree.SubElement(ctn_inner, f"{{{P}}}stCondLst")
-    etree.SubElement(st_inner, f"{{{P}}}cond", delay="0")
-    child_inner = etree.SubElement(ctn_inner, f"{{{P}}}childTnLst")
-
-    next_id = 5
-    for shape_id, effect, delay in specs:
-        preset = {"fade": ("10", "0", "fade"), "wipe": ("22", "4", "wipe(up)"), "zoom": ("23", "16", "fade")}[effect]
-        par_effect = etree.SubElement(child_inner, f"{{{P}}}par")
-        ctn_effect = etree.SubElement(
-            par_effect,
-            f"{{{P}}}cTn",
-            id=str(next_id),
-            presetID=preset[0],
-            presetClass="entr",
-            presetSubtype=preset[1],
-            fill="hold",
-            grpId="0",
-            nodeType="afterEffect",
-        )
-        next_id += 1
-        st_effect = etree.SubElement(ctn_effect, f"{{{P}}}stCondLst")
-        etree.SubElement(st_effect, f"{{{P}}}cond", delay=str(delay))
-        child_effect = etree.SubElement(ctn_effect, f"{{{P}}}childTnLst")
-
-        # Make the shape visible at the start of its own effect.
-        set_el = etree.SubElement(child_effect, f"{{{P}}}set")
-        cbhvr = etree.SubElement(set_el, f"{{{P}}}cBhvr")
-        ctn_set = etree.SubElement(cbhvr, f"{{{P}}}cTn", id=str(next_id), dur="1", fill="hold")
-        next_id += 1
-        st_set = etree.SubElement(ctn_set, f"{{{P}}}stCondLst")
-        etree.SubElement(st_set, f"{{{P}}}cond", delay="0")
-        tgt = etree.SubElement(cbhvr, f"{{{P}}}tgtEl")
-        etree.SubElement(tgt, f"{{{P}}}spTgt", spid=str(shape_id))
-        attrs = etree.SubElement(cbhvr, f"{{{P}}}attrNameLst")
-        etree.SubElement(attrs, f"{{{P}}}attrName").text = "style.visibility"
-        to_el = etree.SubElement(set_el, f"{{{P}}}to")
-        etree.SubElement(to_el, f"{{{P}}}strVal", val="visible")
-
-        anim = etree.SubElement(child_effect, f"{{{P}}}animEffect", transition="in", filter=preset[2])
-        cbhvr2 = etree.SubElement(anim, f"{{{P}}}cBhvr")
-        etree.SubElement(cbhvr2, f"{{{P}}}cTn", id=str(next_id), dur=str(duration_ms))
-        next_id += 1
-        tgt2 = etree.SubElement(cbhvr2, f"{{{P}}}tgtEl")
-        etree.SubElement(tgt2, f"{{{P}}}spTgt", spid=str(shape_id))
-
-    prev = etree.SubElement(seq, f"{{{P}}}prevCondLst")
-    cond_prev = etree.SubElement(prev, f"{{{P}}}cond", evt="onPrev", delay="0")
-    tgt_prev = etree.SubElement(cond_prev, f"{{{P}}}tgtEl")
-    etree.SubElement(tgt_prev, f"{{{P}}}sldTgt")
-    nxt = etree.SubElement(seq, f"{{{P}}}nextCondLst")
-    cond_next = etree.SubElement(nxt, f"{{{P}}}cond", evt="onNext", delay="0")
-    tgt_next = etree.SubElement(cond_next, f"{{{P}}}tgtEl")
-    etree.SubElement(tgt_next, f"{{{P}}}sldTgt")
-
-
-def cascade(shapes, start=0, step=90, effect="fade"):
-    """Build animation specs for a list of shapes with a staggered delay."""
-    return [(shape.shape_id, effect, start + index * step) for index, shape in enumerate(shapes)]
-
-
-def add_notes(slide, text: str) -> None:
-    """Attach speaker notes, so the deck can be presented without a separate script."""
-    frame = slide.notes_slide.notes_text_frame
-    frame.text = text
-
-
-def blank_slide(prs):
-    """Add a slide with no placeholders.
-
-    The template's `MAIN_POINT` layout injects an empty title placeholder, which
-    PowerPoint renders as a "Click to add title" box. The `BLANK` layout has no
-    title placeholder of its own, but it still inherits the master's title and
-    body placeholders because `showMasterSp` defaults to true. Both are handled:
-    the layout is marked `showMasterSp="0"` and any placeholder on the slide is
-    removed.
-    """
-    layout = next((l for l in prs.slide_layouts if l.name == "BLANK"), prs.slide_layouts[6])
-    _hide_master_shapes(layout)
-    slide = prs.slides.add_slide(layout)
-    for shape in list(slide.placeholders):
-        shape._element.getparent().remove(shape._element)
-    return slide
-
-
-def _hide_master_shapes(layout) -> None:
-    """Stop a layout from inheriting the master's placeholder shapes.
-
-    Without this, PowerPoint draws the master's empty title and body placeholders
-    on every slide that uses the layout, which is the "Click to add title" box.
-    """
-    element = layout._element
-    if element.get("showMasterSp") != "0":
-        element.set("showMasterSp", "0")
-
-
-# --------------------------------------------------------------------------------------
-# Slide builders
-# --------------------------------------------------------------------------------------
-def build_title(prs, team, leader, problem):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image2.png")
-
-    # Product lockup in the white band beneath the hero artwork.
-    name = textbox(slide, 0.62, 3.16, 6.4, 0.62, "OpsSight", size=40, bold=True, color=INK)
-    tagline = textbox(
-        slide,
-        0.66,
-        3.80,
-        8.6,
-        0.30,
-        "Build the benchmark that tests whether AI can actually see what operators see.",
-        size=12.5,
-        color=BLUE,
-    )
-    rule = rect(slide, 0.66, 4.20, 1.1, 0.035, fill=ORANGE)
-
-    labels = [
-        ("TEAM", team),
-        ("TEAM LEADER", leader),
-        ("PROBLEM STATEMENT", problem),
-    ]
-    boxes = []
-    x = 0.66
-    widths = [2.5, 2.5, 3.6]
-    for (label, value), width in zip(labels, widths):
-        textbox(slide, x, 4.38, width, 0.18, label, size=7.5, bold=True, color=ORANGE)
-        boxes.append(textbox(slide, x, 4.58, width - 0.18, 0.62, value, size=9.5, color=INK, line_spacing=1.05))
-        x += width
-
-    add_animations(
-        slide,
-        [
-            (name.shape_id, "fade", 200),
-            (tagline.shape_id, "fade", 500),
-            (rule.shape_id, "wipe", 700),
-            *[(box.shape_id, "fade", 850 + index * 120) for index, box in enumerate(boxes)],
-        ],
-    )
-    add_notes(
-        slide,
-        "OpsSight is a Visual Task Factory for industrial dashboards.\n\n"
-        "The one-line pitch: we generate the dashboard, we generate the question, and we "
-        "compute the answer in Python before any model sees the image. So we always know "
-        "the right answer independently of the model we are testing.\n\n"
-        "Track: Visual Task Factory.",
-    )
-    return slide
-
-
-def build_idea(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Brief about the Idea", "01  \u00b7  What it is")
-
-    lead = rich_textbox(
-        slide,
-        0.42,
-        1.40,
-        9.15,
-        0.58,
-        [
-            [
-                ("OpsSight is a ", False, INK),
-                ("Visual Task Factory", True, BLUE),
-                (": it generates synthetic industrial dashboards, derives visual-reasoning "
-                 "questions from the same structured scenario, and computes every reference "
-                 "answer in deterministic Python.", False, INK),
-            ]
-        ],
-        size=11.5,
-        line_spacing=1.22,
-    )
-
-    stages = [
-        ("Scenario", "seeded, validated", BLUE),
-        ("Render", "Playwright \u2192 PNG", BLUE),
-        ("Question", "19 templates", BLUE),
-        ("Answer", "oracle, no LLM", BLUE),
-        ("Validate", "re-derived from DOM", ORANGE),
-    ]
-    boxes = []
-    x = 0.42
-    for index, (label, sub, colour) in enumerate(stages):
-        card = rect(slide, x, 2.10, 1.62, 0.80, fill=PANEL, line=PANEL_LINE, radius=0.12)
-        textbox(slide, x + 0.12, 2.20, 1.4, 0.24, label, size=10.5, bold=True, color=colour)
-        textbox(slide, x + 0.12, 2.44, 1.4, 0.34, sub, size=7.5, color=MUTED, line_spacing=1.0)
-        boxes.append(card)
-        if index < len(stages) - 1:
-            arrow(slide, x + 1.66, 2.50, x + 1.94, 2.50, color=FAINT, width=1.2)
-        x += 1.94
-
-    claim = rect(slide, 0.42, 3.06, 9.15, 0.50, fill=RGBColor(0xEE, 0xF4, 0xFB), line=None, radius=0.10)
-    shape_text(
-        claim,
-        "We know the correct answer independently of the model under evaluation.",
-        size=11.5,
-        bold=True,
-        color=BLUE,
-    )
-
-    # A real generated dashboard, so the idea is shown rather than described.
-    shot_path = SCREENSHOTS / "OPS-0003" / "image.png"
-    if shot_path.exists():
-        framed_picture(
-            slide,
-            shot_path,
-            0.42,
-            3.66,
-            4.42,
-            1.42,
-            caption="A generated dashboard \u00b7 sidebar layout, dark theme, 1600\u00d7900",
-        )
-
-    points = [
-        ("One source of truth", "A single scenario drives rendering, questions, answers and validation."),
-        ("Nothing invented downstream", "No stage may produce a value the previous stage did not."),
-        ("Reproducible by construction", "The same seed reproduces the scenario, questions and answers."),
-    ]
-    cards = []
-    y = 3.66
-    for title, body in points:
-        card = rect(slide, 5.10, y, 4.47, 0.44, fill=WHITE, line=PANEL_LINE, radius=0.10)
-        textbox(slide, 5.24, y + 0.06, 4.2, 0.18, title, size=8.5, bold=True, color=INK)
-        textbox(slide, 5.24, y + 0.24, 4.2, 0.18, body, size=7, color=MUTED)
-        cards.append(card)
-        y += 0.50
-
-    add_animations(
-        slide,
-        [
-            (lead.shape_id, "fade", 100),
-            *[(box.shape_id, "wipe", 300 + index * 110) for index, box in enumerate(boxes)],
-            (claim.shape_id, "fade", 900),
-            *[(card.shape_id, "fade", 1050 + index * 110) for index, card in enumerate(cards)],
-        ],
-    )
-    add_notes(
-        slide,
-        "Five stages, and each one is a data contract rather than a function call.\n\n"
-        "Scenario generation produces a validated scenario. Rendering turns it into a "
-        "screenshot plus a manifest of every painted element. Question generation reads the "
-        "scenario. The oracle computes the answer. Validation re-derives the answer from the "
-        "rendered page.\n\n"
-        "The screenshot on the left is a real generated dashboard, not a mock-up.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_opportunity(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Opportunity and USP", "02  \u00b7  Why it is different")
-
-    columns = [
-        (
-            "How is it different?",
-            "Existing visual QA benchmarks collect images and annotate them by hand. "
-            "OpsSight generates its own environments, so every task is reproducible from a seed "
-            "and no annotation can drift from the image.",
-            BLUE,
-        ),
-        (
-            "How does it solve the problem?",
-            "One structured scenario drives rendering, question generation, reference calculation "
-            "and validation. A model that misreads a number, an alarm or a trend is measured "
-            "against a value computed without it.",
-            BLUE,
-        ),
-        (
-            "What is the USP?",
-            "Independent verification. The answer is re-derived from the rendered DOM \u2014 text, "
-            "chart geometry and schematic order. If the screenshot does not support the answer, "
-            "the task is rejected.",
-            ORANGE,
-        ),
-    ]
-    cards = []
-    x = 0.42
-    for title, body, colour in columns:
-        card = rect(slide, x, 1.42, 2.95, 1.86, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        rect(slide, x, 1.42, 2.95, 0.05, fill=colour)
-        textbox(slide, x + 0.16, 1.58, 2.6, 0.44, title, size=11, bold=True, color=INK, line_spacing=1.05)
-        textbox(slide, x + 0.16, 2.06, 2.62, 1.14, body, size=8.5, color=MUTED, line_spacing=1.20)
-        cards.append(card)
-        x += 3.10
-
-    # Contrast strip: the two approaches side by side.
-    textbox(slide, 0.42, 3.46, 4.0, 0.2, "MANUAL BENCHMARK", size=7.5, bold=True, color=FAINT)
-    textbox(slide, 5.10, 3.46, 4.0, 0.2, "OPSIGHT", size=7.5, bold=True, color=ORANGE)
-
-    left = rect(slide, 0.42, 3.68, 4.42, 0.78, fill=PANEL, line=PANEL_LINE, radius=0.08)
-    textbox(
-        slide,
-        0.58,
-        3.78,
-        4.1,
-        0.60,
-        "Collected images, human annotation, one-off questions.\n"
-        "Hard to reproduce, easy to leak, expensive to extend.",
-        size=8.5,
-        color=MUTED,
-        line_spacing=1.2,
-    )
-    right = rect(slide, 5.10, 3.68, 4.47, 0.78, fill=RGBColor(0xFD, 0xF3, 0xE9), line=None, radius=0.08)
-    textbox(
-        slide,
-        5.26,
-        3.78,
-        4.15,
-        0.60,
-        "Generated environments, deterministic answers, automated validation.\n"
-        "Reproducible, leak-resistant, and it grows by changing a seed.",
-        size=8.5,
-        color=INK,
-        line_spacing=1.2,
-    )
-
-    # Two real dashboards, side by side, to show the variation the generator produces.
-    left_shot = SCREENSHOTS / "OPS-0004" / "image.png"
-    right_shot = SCREENSHOTS / "OPS-0012" / "image.png"
-    if left_shot.exists() and right_shot.exists():
-        framed_picture(slide, left_shot, 0.42, 4.54, 4.42, 0.56, caption="chart_heavy \u00b7 dark")
-        framed_picture(slide, right_shot, 5.10, 4.54, 4.47, 0.56, caption="alarm_focused \u00b7 light")
-
-    add_animations(
-        slide,
-        [
-            *[(card.shape_id, "wipe", 150 + index * 140) for index, card in enumerate(cards)],
-            (left.shape_id, "fade", 700),
-            (right.shape_id, "fade", 820),
-        ],
-    )
-    add_notes(
-        slide,
-        "The differentiator is not that we generate images. It is that the answer is "
-        "verified independently.\n\n"
-        "Existing visual QA benchmarks collect images and annotate them by hand. OpsSight "
-        "generates its own environments, so every task is reproducible from a seed and no "
-        "annotation can drift from the image.\n\n"
-        "The two screenshots at the bottom are the same generator producing two completely "
-        "different information architectures.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_features(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Features offered by the solution", "03  \u00b7  What it does")
-
-    families = [
-        ("OCR", "read labels and exact values"),
-        ("Threshold", "compare readings to limits"),
-        ("Chart", "interpret plotted geometry"),
-        ("Cross-panel", "join alarms to equipment"),
-        ("Spatial", "read the schematic"),
-        ("Anomaly", "find a contradiction"),
-    ]
-    textbox(slide, 0.42, 1.40, 4.0, 0.2, "SIX REASONING FAMILIES", size=7.5, bold=True, color=ORANGE)
-    chips = []
-    x, y = 0.42, 1.62
-    for index, (name, sub) in enumerate(families):
-        chip = rect(slide, x, y, 1.44, 0.62, fill=PANEL, line=PANEL_LINE, radius=0.12)
-        textbox(slide, x + 0.10, y + 0.08, 1.26, 0.20, name, size=9.5, bold=True, color=BLUE)
-        textbox(slide, x + 0.10, y + 0.30, 1.26, 0.28, sub, size=7, color=MUTED, line_spacing=1.0)
-        chips.append(chip)
-        x += 1.52
-        if index == 2:
-            x, y = 0.42, 2.32
-
-    # A real task, shown as it ships: question, options, and the evidence it depends on.
-    textbox(slide, 0.42, 3.06, 4.4, 0.2, "A TASK AS IT SHIPS", size=7.5, bold=True, color=ORANGE)
-    task = rect(slide, 0.42, 3.28, 4.62, 1.86, fill=WHITE, line=PANEL_LINE, radius=0.08)
-    textbox(
-        slide,
-        0.58,
-        3.38,
-        4.3,
-        0.44,
-        "Which equipment appears in the maintenance queue and also has the highest vibration reading?",
-        size=8.5,
-        bold=True,
-        color=INK,
-        line_spacing=1.15,
-    )
-    options = [("H-451", True), ("P-127", False), ("B-425", False), ("F-453", False)]
-    ox, oy = 0.58, 3.90
-    for label, correct in options:
-        chip = rect(slide, ox, oy, 1.02, 0.26, fill=RGBColor(0xE8, 0xF5, 0xEC) if correct else PANEL, line=None, radius=0.14)
-        shape_text(chip, label, size=7.5, bold=correct, color=GREEN if correct else MUTED)
-        ox += 1.10
-    textbox(
-        slide,
-        0.58,
-        4.26,
-        4.3,
-        0.80,
-        "family: cross_panel  \u00b7  difficulty: hard\n"
-        "evidence: panel-maintenance + 5 vibration readings\n"
-        "answer computed by the oracle, never by a model",
-        size=7,
-        color=MUTED,
-        line_spacing=1.25,
-    )
-
-    capabilities = [
-        ("6 layouts \u00d7 4 themes \u00d7 3 resolutions", "materially different information architectures"),
-        ("19 question templates", "each with its own oracle, distractors and evidence spec"),
-        ("Evidence manifests", "bounding boxes for every element a question depends on"),
-        ("5-check validation", "option integrity, leakage, evidence, DOM re-derivation, hash"),
-        ("7-mutation test suite", "proves the validator catches deliberate breaks"),
-        ("Adapters", "Mirage, OpenAI-compatible, Gemini, deterministic mock"),
-    ]
-    textbox(slide, 5.24, 1.40, 4.4, 0.2, "PLATFORM", size=7.5, bold=True, color=ORANGE)
-    rows = []
-    y = 1.62
-    for title, sub in capabilities:
-        row = rect(slide, 5.24, y, 4.33, 0.50, fill=WHITE, line=PANEL_LINE, radius=0.10)
-        textbox(slide, 5.38, y + 0.06, 4.0, 0.20, title, size=9, bold=True, color=INK)
-        textbox(slide, 5.38, y + 0.26, 4.0, 0.20, sub, size=7.5, color=MUTED)
-        rows.append(row)
-        y += 0.56
-
-    add_animations(
-        slide,
-        [
-            *[(chip.shape_id, "wipe", 120 + index * 80) for index, chip in enumerate(chips)],
-            (task.shape_id, "fade", 620),
-            *[(row.shape_id, "fade", 760 + index * 90) for index, row in enumerate(rows)],
-        ],
-    )
-    add_notes(
-        slide,
-        "Six reasoning families, nineteen templates.\n\n"
-        "The card at the bottom left is a real task as it ships: a cross-panel question that "
-        "requires joining the maintenance queue to the vibration readings. H-451 is the "
-        "answer, and it was computed by the oracle, not by a model.\n\n"
-        "Note the options: P-127, B-425 and F-453 are all real machines on that dashboard, so "
-        "a distractor cannot be rejected on plausibility alone.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_process(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Process flow", "04  \u00b7  How it runs")
-
-    stages = [
-        ("1", "Generate", "seeded scenario\nthresholds, readings,\nalarms, history", BLUE),
-        ("2", "Render", "Playwright at a fixed\nviewport, DOM manifest\nof every element", BLUE),
-        ("3", "Ask", "template selection,\nplausible distractors,\nshuffled options", BLUE),
-        ("4", "Answer", "deterministic oracle\nover the scenario view\n(no LLM)", BLUE),
-        ("5", "Validate", "re-derive from the\nrendered DOM and\nreject on mismatch", ORANGE),
-    ]
-    boxes = []
-    x = 0.42
-    for index, (number, name, body, colour) in enumerate(stages):
-        card = rect(slide, x, 1.52, 1.66, 1.30, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        rect(slide, x, 1.52, 1.66, 0.05, fill=colour)
-        badge = rect(slide, x + 0.12, 1.66, 0.26, 0.26, fill=colour, radius=0.5)
-        shape_text(badge, number, size=9, bold=True, color=WHITE)
-        textbox(slide, x + 0.44, 1.68, 1.1, 0.24, name, size=11, bold=True, color=INK)
-        textbox(slide, x + 0.12, 2.02, 1.44, 0.72, body, size=7.5, color=MUTED, line_spacing=1.18)
-        boxes.append(card)
-        if index < len(stages) - 1:
-            arrow(slide, x + 1.70, 2.17, x + 1.94, 2.17, color=FAINT, width=1.4)
-        x += 1.94
-
-    # Feedback loop: validation rejects back to question generation.
-    loop = rect(slide, 0.42, 3.02, 9.15, 0.46, fill=RGBColor(0xFD, 0xF3, 0xE9), line=None, radius=0.10)
-    shape_text(
-        loop,
-        "Validation failure \u2192 the task is rejected, not shipped.  "
-        "A layout that omits a panel, or a dashboard that clips, fails at the source.",
-        size=9,
-        bold=True,
-        color=ORANGE,
-    )
-
-    # A real dashboard with the evidence regions the validator checks.
-    shot_path = SCREENSHOTS / "OPS-0004" / "image.png"
-    if shot_path.exists():
-        framed_picture(
-            slide,
-            shot_path,
-            0.42,
-            3.58,
-            5.30,
-            1.44,
-            caption="chart_heavy layout \u00b7 every panel carries a data-element-id the validator reads back",
-        )
-
-    outputs = [
-        ("task.json", "question + options only"),
-        ("ground_truth.json", "answer + calculation trace"),
-        ("evidence.json", "regions and bounding boxes"),
-        ("manifest.json", "seed, versions, image hash"),
-    ]
-    textbox(slide, 5.96, 3.58, 3.6, 0.2, "EVERY TASK SHIPS AS FOUR FILES", size=7.5, bold=True, color=ORANGE)
-    files = []
-    y = 3.80
-    for name, sub in outputs:
-        card = rect(slide, 5.96, y, 3.61, 0.30, fill=PANEL, line=PANEL_LINE, radius=0.10)
-        textbox(slide, 6.10, y + 0.06, 1.5, 0.18, name, size=7.5, bold=True, color=INK, font="Consolas")
-        textbox(slide, 7.60, y + 0.06, 1.9, 0.18, sub, size=7, color=MUTED, align=PP_ALIGN.RIGHT)
-        files.append(card)
-        y += 0.34
-
-    add_animations(
-        slide,
-        [
-            *[(box.shape_id, "wipe", 120 + index * 130) for index, box in enumerate(boxes)],
-            (loop.shape_id, "fade", 800),
-            *[(card.shape_id, "fade", 950 + index * 90) for index, card in enumerate(files)],
-        ],
-    )
-    add_notes(
-        slide,
-        "The pipeline in five steps.\n\n"
-        "The important line is the orange one: a validation failure rejects the task rather "
-        "than shipping it. A layout that omits a panel, or a dashboard whose content clips, "
-        "fails at the source instead of producing an unverifiable task.\n\n"
-        "Every task ships as four files. task.json is the only one a model ever sees; it "
-        "contains the question and the options and nothing else.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_cli(prs, page, total, report):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Interface and reports", "05  \u00b7  How you use it")
-
-    model = primary_model(report)
-    accuracy = model["metrics"]["accuracy"]
-    correct = accuracy["successes"]
-    scorable = accuracy["n"]
-
-    terminal = rect(slide, 0.42, 1.42, 4.62, 3.42, fill=DARK_PANEL, line=None, radius=0.06)
-    for index, colour in enumerate([RGBColor(0xF8, 0x51, 0x49), RGBColor(0xD2, 0x99, 0x22), RGBColor(0x3F, 0xB9, 0x50)]):
-        dot = rect(slide, 0.60 + index * 0.16, 1.56, 0.09, 0.09, fill=colour, radius=0.5)
-
-    commands = [
-        ("$ opssight generate --count 40 --seed 42", DARK_TEXT),
-        ("  Scenarios: 40   Tasks valid: 120 / 120", RGBColor(0x3F, 0xB9, 0x50)),
-        ("$ opssight validate --dataset datasets/demo", DARK_TEXT),
-        ('  { "valid": 120, "invalid": 0 }', RGBColor(0x3F, 0xB9, 0x50)),
-        ("$ opssight evaluate --models mirage", DARK_TEXT),
-        (f"  mirage: {correct}/{scorable} correct ({pct(accuracy['value'])})", RGBColor(0x4C, 0x9A, 0xFF)),
-        ("$ opssight report --run runs/latest", DARK_TEXT),
-        ("  HTML report: reports/latest/report.html", RGBColor(0x9A, 0xA7, 0xB4)),
-    ]
-    y = 1.78
-    for line, colour in commands:
-        textbox(slide, 0.62, y, 4.3, 0.22, line, size=8, color=colour, font="Consolas")
-        y += 0.30
-
-    textbox(slide, 5.24, 1.42, 4.3, 0.2, "GENERATED REPORT", size=7.5, bold=True, color=ORANGE)
-    report_panel = rect(slide, 5.24, 1.64, 4.33, 3.20, fill=WHITE, line=PANEL_LINE, radius=0.06)
-    textbox(slide, 5.40, 1.76, 4.0, 0.22, "OpsSight benchmark report", size=10, bold=True, color=INK)
-    textbox(slide, 5.40, 1.98, 4.0, 0.18, "Run run-20261201  \u00b7  120 tasks", size=7, color=FAINT)
-
-    stats = [
-        (str(report.get("task_count", 120)), "tasks"),
-        (str(report.get("validation", {}).get("valid", 120)), "valid"),
-        ("7/7", "mutations"),
-        ("133", "tests"),
-    ]
-    x = 5.40
-    for value, label in stats:
-        card = rect(slide, x, 2.24, 0.98, 0.56, fill=PANEL, line=PANEL_LINE, radius=0.10)
-        textbox(slide, x + 0.08, 2.30, 0.82, 0.24, value, size=12, bold=True, color=BLUE)
-        textbox(slide, x + 0.08, 2.54, 0.82, 0.18, label, size=6.5, color=MUTED)
-        x += 1.04
-
-    # Read from the report, so the preview cannot disagree with the data it previews.
-    by_family = model["metrics"].get("by_family", {})
-    bars = sorted(
-        ((name, rate["value"]) for name, rate in by_family.items() if rate.get("n", 0) > 0),
-        key=lambda row: row[1],
-        reverse=True,
-    )[:4]
-    y = 2.98
-    for name, value in bars:
-        textbox(slide, 5.40, y, 1.5, 0.18, name, size=7, color=MUTED)
-        track = rect(slide, 6.94, y + 0.03, 1.9, 0.12, fill=PANEL, line=None, radius=0.5)
-        fill = rect(slide, 6.94, y + 0.03, max(0.06, 1.9 * value), 0.12, fill=BLUE, line=None, radius=0.5)
-        textbox(slide, 8.90, y, 0.6, 0.18, f"{value * 100:.0f}%", size=7, bold=True, color=INK, align=PP_ALIGN.RIGHT)
-        y += 0.30
-
-    textbox(
-        slide,
-        5.40,
-        4.34,
-        4.0,
-        0.42,
-        "Every figure carries its sample size and a Wilson interval.",
-        size=7.5,
-        color=FAINT,
-        line_spacing=1.15,
-    )
-
-    add_animations(
-        slide,
-        [
-            (terminal.shape_id, "fade", 120),
-            (report_panel.shape_id, "fade", 260),
-            *[(card.shape_id, "wipe", 420 + index * 90) for index, card in enumerate(slide.shapes) if False],
-        ],
-    )
-    add_notes(
-        slide,
-        "The interface is a CLI, and the output is a report.\n\n"
-        "These are the real commands and the real numbers from the demo run: 40 scenarios, "
-        "120 tasks, all 120 valid, Mirage at 17 of 39 correct.\n\n"
-        "The report on the right is generated, not hand-written. Every figure carries its "
-        "sample size and a Wilson interval, because at n=39 a point estimate alone would be "
-        "misleading.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_architecture(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Architecture", "06  \u00b7  How it is built")
-
-    layers = [
-        ("generator/", "seeded scenarios, thresholds, readings, alarms, history", BLUE),
-        ("renderer/", "6 layouts, 4 themes, SVG charts, Playwright capture, DOM manifest", BLUE),
-        ("questions/", "19 templates, distractors, deterministic oracle", BLUE),
-        ("validation/", "DOM re-derivation, 5 checks, 7 mutations, counterfactuals", ORANGE),
-        ("adapters/", "Mirage, OpenAI-compatible, Gemini, mock", BLUE),
-        ("evaluation/", "scorer, Wilson metrics, failure analysis", BLUE),
-        ("reporting/", "Matplotlib charts, HTML and JSON reports", BLUE),
-    ]
-    rows = []
-    y = 1.40
-    for name, body, colour in layers:
-        row = rect(slide, 0.42, y, 5.30, 0.44, fill=WHITE, line=PANEL_LINE, radius=0.10)
-        rect(slide, 0.42, y, 0.05, 0.44, fill=colour)
-        textbox(slide, 0.58, y + 0.11, 1.30, 0.22, name, size=9, bold=True, color=colour, font="Consolas")
-        textbox(slide, 1.92, y + 0.12, 3.70, 0.22, body, size=7.5, color=MUTED)
-        rows.append(row)
-        y += 0.50
-
-    # The two views, which are the core design decision.
-    textbox(slide, 5.96, 1.40, 3.6, 0.2, "TWO VIEWS OF ONE SCENARIO", size=7.5, bold=True, color=ORANGE)
-    top = rect(slide, 5.96, 1.64, 3.61, 0.86, fill=RGBColor(0xEE, 0xF4, 0xFB), line=None, radius=0.08)
-    textbox(slide, 6.10, 1.72, 3.3, 0.20, "Scenario", size=10, bold=True, color=BLUE)
-    textbox(slide, 6.10, 1.94, 3.3, 0.50, "Authoritative ground truth.\nNever shown to a model.", size=7.5, color=MUTED, line_spacing=1.15)
-
-    arrow(slide, 7.76, 2.54, 7.76, 2.72, color=FAINT, width=1.4)
-    textbox(slide, 7.86, 2.56, 1.6, 0.18, "projection", size=6.5, color=FAINT)
-
-    bottom = rect(slide, 5.96, 2.76, 3.61, 0.86, fill=RGBColor(0xFD, 0xF3, 0xE9), line=None, radius=0.08)
-    textbox(slide, 6.10, 2.84, 3.3, 0.20, "ScenarioView", size=10, bold=True, color=ORANGE)
-    textbox(slide, 6.10, 3.06, 3.3, 0.50, "Only what was painted.\nBuilt from the DOM, not the generator.", size=7.5, color=MUTED, line_spacing=1.15)
-
-    note = rect(slide, 5.96, 3.76, 3.61, 1.08, fill=PANEL, line=PANEL_LINE, radius=0.08)
-    textbox(slide, 6.10, 3.86, 3.3, 0.20, "The same oracle runs over both.", size=8.5, bold=True, color=INK)
-    textbox(
-        slide,
-        6.10,
-        4.08,
-        3.3,
-        0.68,
-        "Agreement between them is the operational definition of "
-        "\u201cthe answer is visible in the image\u201d.",
-        size=7.5,
-        color=MUTED,
-        line_spacing=1.18,
-    )
-
-    add_animations(
-        slide,
-        [
-            *[(row.shape_id, "wipe", 100 + index * 80) for index, row in enumerate(rows)],
-            (top.shape_id, "fade", 700),
-            (bottom.shape_id, "fade", 820),
-            (note.shape_id, "fade", 940),
-        ],
-    )
-    add_notes(
-        slide,
-        "This is the design decision the whole project rests on.\n\n"
-        "A scenario has two projections. Scenario is the authoritative record and is never "
-        "shown to a model. ScenarioView is built only from what was painted: text read from "
-        "the DOM, chart values recovered by inverting the y-axis mapping published on the "
-        "SVG, schematic order derived from painted bounding boxes.\n\n"
-        "The same oracle runs over both. If they disagree, the question depends on something "
-        "the screenshot does not show, and the task is rejected. That is what makes "
-        "'the answer is visible' a measured property rather than an assumption.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_technologies(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Technologies", "07  \u00b7  What it is built with")
-
-    groups = [
-        (
-            "Core",
-            [
-                ("Python 3.12", "primary language"),
-                ("Pydantic 2", "validated data contracts"),
-                ("Typer", "command line"),
-                ("PyYAML", "configuration"),
-            ],
-        ),
-        (
-            "Rendering",
-            [
-                ("Playwright", "deterministic screenshots"),
-                ("HTML / CSS / SVG", "dashboards and charts"),
-                ("Pillow", "image inspection"),
-            ],
-        ),
-        (
-            "Analysis",
-            [
-                ("NumPy / pandas", "metrics and aggregation"),
-                ("Matplotlib", "report charts"),
-                ("pytest", "133 tests"),
-            ],
-        ),
-        (
-            "Models",
-            [
-                ("cactus-compute", "local Mirage baseline"),
-                ("httpx", "OpenAI-compatible and Gemini"),
-                ("Docker", "reproducible environment"),
-            ],
-        ),
-    ]
-    cards = []
-    x = 0.42
-    for title, items in groups:
-        card = rect(slide, x, 1.42, 2.20, 2.42, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        rect(slide, x, 1.42, 2.20, 0.05, fill=BLUE)
-        textbox(slide, x + 0.14, 1.56, 1.9, 0.22, title.upper(), size=8, bold=True, color=ORANGE)
-        y = 1.86
-        for name, sub in items:
-            textbox(slide, x + 0.14, y, 1.94, 0.20, name, size=9, bold=True, color=INK)
-            textbox(slide, x + 0.14, y + 0.19, 1.94, 0.20, sub, size=7, color=MUTED)
-            y += 0.48
-        cards.append(card)
-        x += 2.30
-
-    # The pipeline's own dependency footprint, stated as a fact rather than a claim.
-    textbox(slide, 0.42, 3.98, 4.4, 0.2, "DEPENDENCY FOOTPRINT", size=7.5, bold=True, color=ORANGE)
-    facts = [
-        ("11", "runtime dependencies"),
-        ("0", "paid APIs required"),
-        ("1", "browser binary (Chromium)"),
-        ("~22 MB", "Mirage weights, optional"),
-    ]
-    fx = 0.42
-    for value, label in facts:
-        card = rect(slide, fx, 4.20, 2.20, 0.62, fill=PANEL, line=PANEL_LINE, radius=0.10)
-        textbox(slide, fx + 0.14, 4.26, 1.9, 0.26, value, size=13, bold=True, color=BLUE)
-        textbox(slide, fx + 0.14, 4.54, 1.9, 0.20, label, size=7, color=MUTED)
-        cards.append(card)
-        fx += 2.30
-
-    note = rect(slide, 0.42, 4.92, 9.15, 0.30, fill=RGBColor(0xEE, 0xF4, 0xFB), line=None, radius=0.10)
-    shape_text(
-        note,
-        "No paid API is required for the core pipeline.  Mirage runs locally; hosted models are optional.",
-        size=8,
-        color=BLUE,
-    )
-
-    add_animations(
-        slide,
-        [
-            *[(card.shape_id, "wipe", 120 + index * 90) for index, card in enumerate(cards)],
-            (note.shape_id, "fade", 700),
-        ],
-    )
-    add_notes(
-        slide,
-        "Eleven runtime dependencies, no paid API required.\n\n"
-        "Python, Pydantic, Typer, PyYAML for the core. Playwright for deterministic "
-        "screenshots. NumPy, pandas and Matplotlib for the analysis. cactus-compute for the "
-        "local Mirage baseline, httpx for the hosted providers, Docker for reproducibility.\n\n"
-        "The only binary is Chromium, and Mirage's weights are optional.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_validation(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Validation evidence", "08  \u00b7  Why the numbers can be trusted")
-
-    stats = [
-        ("120 / 120", "tasks valid", BLUE),
-        ("7 / 7", "mutations detected", GREEN),
-        ("133", "tests, 0 failures", BLUE),
-        ("100%", "mutation coverage", GREEN),
-    ]
-    cards = []
-    x = 0.42
-    for value, label, colour in stats:
-        card = rect(slide, x, 1.42, 2.20, 0.86, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        textbox(slide, x + 0.16, 1.52, 1.9, 0.36, value, size=19, bold=True, color=colour)
-        textbox(slide, x + 0.16, 1.92, 1.9, 0.22, label, size=8, color=MUTED)
-        cards.append(card)
-        x += 2.30
-
-    textbox(slide, 0.42, 2.46, 4.4, 0.2, "THE FIVE CHECKS", size=7.5, bold=True, color=ORANGE)
-    checks = [
-        ("Option integrity", "four unique options, exactly one correct"),
-        ("No leakage", "the question never contains its answer"),
-        ("Evidence", "every region rendered, visible, inside the image"),
-        ("DOM re-derivation", "the answer is recomputed from the painted page"),
-        ("Image integrity", "the screenshot hash matches the manifest"),
-    ]
-    rows = []
-    y = 2.68
-    for name, body in checks:
-        row = rect(slide, 0.42, y, 4.62, 0.40, fill=WHITE, line=PANEL_LINE, radius=0.10)
-        tick = rect(slide, 0.54, y + 0.11, 0.18, 0.18, fill=GREEN, radius=0.5)
-        shape_text(tick, "\u2713", size=7, bold=True, color=WHITE)
-        textbox(slide, 0.80, y + 0.10, 1.5, 0.20, name, size=8.5, bold=True, color=INK)
-        textbox(slide, 2.30, y + 0.11, 2.6, 0.20, body, size=7, color=MUTED)
-        rows.append(row)
-        y += 0.46
-
-    textbox(slide, 5.24, 2.46, 4.4, 0.2, "MUTATIONS THE VALIDATOR MUST CATCH", size=7.5, bold=True, color=ORANGE)
-    mutations = [
-        ("answer_swapped", "DOM re-derivation"),
-        ("option_duplicated", "option integrity"),
-        ("answer_leaked", "leakage check"),
-        ("evidence_dropped", "evidence check"),
-        ("evidence_degenerate", "bounding-box check"),
-        ("image_hash_corrupted", "hash check"),
-        ("rendered_value_corrupted", "DOM re-derivation"),
-    ]
-    mrows = []
-    y = 2.68
-    for name, caught in mutations:
-        row = rect(slide, 5.24, y, 4.33, 0.30, fill=PANEL, line=None, radius=0.10)
-        textbox(slide, 5.36, y + 0.06, 2.2, 0.18, name, size=7.5, color=INK, font="Consolas")
-        textbox(slide, 7.60, y + 0.06, 1.9, 0.18, caught, size=7, color=GREEN, align=PP_ALIGN.RIGHT)
-        mrows.append(row)
-        y += 0.34
-
-    add_animations(
-        slide,
-        [
-            *[(card.shape_id, "zoom", 100 + index * 110) for index, card in enumerate(cards)],
-            *[(row.shape_id, "fade", 560 + index * 70) for index, row in enumerate(rows)],
-            *[(row.shape_id, "fade", 900 + index * 50) for index, row in enumerate(mrows)],
-        ],
-    )
-    add_notes(
-        slide,
-        "This is the slide that answers 'why should we believe your numbers'.\n\n"
-        "120 of 120 tasks pass validation. Seven of seven deliberate mutations are caught. "
-        "133 tests, zero failures. Mutation coverage is 100 percent.\n\n"
-        "The five checks on the left run on every task. The one that matters most is DOM "
-        "re-derivation: the answer is recomputed from the painted page, not from the "
-        "generator's intent.\n\n"
-        "The mutations on the right are template-aware. A schematic question is broken by "
-        "swapping node order, a chart question by flattening the plotted series, an alarm "
-        "question by pointing the alarm row at another machine. Corrupting a sensor value for "
-        "a schematic question would be a semantic no-op and would hide a real blind spot.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_results(prs, page, total, report):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Model evaluation", "09  \u00b7  What we measured")
-
-    model = primary_model(report)
-    metrics = model["metrics"]
-    accuracy = metrics["accuracy"]
-    status = metrics.get("status_counts", {})
-    abstained = status.get("unparseable", 0)
-    total_tasks = metrics.get("total_tasks", 0)
-
-    textbox(slide, 0.42, 1.40, 4.4, 0.2, "MIRAGE \u00b7 LOCAL BASELINE", size=7.5, bold=True, color=ORANGE)
-    big = rect(slide, 0.42, 1.62, 2.20, 1.10, fill=WHITE, line=PANEL_LINE, radius=0.08)
-    textbox(slide, 0.58, 1.72, 1.9, 0.44, pct(accuracy["value"]), size=26, bold=True, color=BLUE)
-    textbox(slide, 0.58, 2.20, 1.9, 0.20, "accuracy", size=8, color=MUTED)
-    textbox(
-        slide,
-        0.58,
-        2.40,
-        1.9,
-        0.20,
-        f"n = {accuracy['n']}  \u00b7  95% CI {interval(accuracy)}",
-        size=7,
-        color=FAINT,
-    )
-
-    side = rect(slide, 2.74, 1.62, 2.30, 1.10, fill=PANEL, line=PANEL_LINE, radius=0.08)
-    textbox(
-        slide,
-        2.90,
-        1.72,
-        2.0,
-        0.20,
-        f"{abstained} of {total_tasks} abstained",
-        size=9,
-        bold=True,
-        color=INK,
-    )
-    textbox(
-        slide,
-        2.90,
-        1.94,
-        2.0,
-        0.70,
-        "The decision form declined to choose, which is recorded as unparseable \u2014 not as a wrong answer.",
-        size=7.5,
-        color=MUTED,
-        line_spacing=1.15,
-    )
-
-    textbox(slide, 0.42, 2.90, 4.6, 0.2, "ACCURACY BY CAPABILITY", size=7.5, bold=True, color=ORANGE)
-    # Read from the report and sort by accuracy, so the chart cannot disagree with the data.
-    by_family = metrics.get("by_family", {})
-    bars = sorted(
-        ((name, rate["value"], rate["n"]) for name, rate in by_family.items() if rate.get("n", 0) > 0),
-        key=lambda row: row[1],
-        reverse=True,
-    )
-    y = 3.12
-    for name, value, n in bars:
-        textbox(slide, 0.42, y, 1.55, 0.18, name, size=7, color=MUTED)
-        rect(slide, 2.02, y + 0.03, 2.10, 0.12, fill=PANEL, line=None, radius=0.5)
-        rect(slide, 2.02, y + 0.03, max(0.05, 2.10 * value), 0.12, fill=BLUE, line=None, radius=0.5)
-        textbox(
-            slide,
-            4.20,
-            y,
-            0.62,
-            0.18,
-            f"{value * 100:.0f}%",
-            size=7,
-            bold=True,
-            color=INK,
-            align=PP_ALIGN.RIGHT,
-        )
-        textbox(slide, 4.86, y, 0.30, 0.18, f"n={n}", size=6.5, color=FAINT)
-        y += 0.30
-
-    # A capability with no scorable prediction is absent from the report, not zero.
-    missing = [name for name in ("threshold_reasoning", "anomaly_detection") if name not in by_family]
-    if missing:
-        textbox(
-            slide,
-            0.42,
-            y + 0.02,
-            4.6,
-            0.18,
-            f"Unavailable, not zero: {', '.join(missing)}",
-            size=6.5,
-            color=FAINT,
-        )
-
-    # The honest limitation, stated plainly.
-    limit = rect(slide, 5.24, 1.62, 4.33, 1.10, fill=RGBColor(0xFD, 0xF3, 0xE9), line=None, radius=0.08)
-    textbox(slide, 5.40, 1.72, 4.0, 0.20, "The limitation, stated plainly", size=9, bold=True, color=ORANGE)
-    textbox(
-        slide,
-        5.40,
-        1.94,
-        4.0,
-        0.72,
-        "Mirage's documented interface takes no question. The decision form scores four options "
-        "against the image, so it measures option discrimination \u2014 not question-conditioned reasoning.",
-        size=7.5,
-        color=INK,
-        line_spacing=1.18,
-    )
-
-    textbox(slide, 5.24, 2.90, 4.4, 0.2, "WHAT THE HARNESS DOES ABOUT IT", size=7.5, bold=True, color=ORANGE)
-    actions = [
-        ("Records the limitation", "question_conditioned: false on every prediction"),
-        ("Separates the modes", "decision form and OCR reported independently"),
-        ("Never scores a failure", "timeout, provider error and abstention are their own buckets"),
-        ("Shows the sample size", "every figure carries n and a Wilson interval"),
-    ]
-    arows = []
-    y = 3.12
-    for name, body in actions:
-        row = rect(slide, 5.24, y, 4.33, 0.42, fill=WHITE, line=PANEL_LINE, radius=0.10)
-        textbox(slide, 5.38, y + 0.06, 4.0, 0.18, name, size=8, bold=True, color=INK)
-        textbox(slide, 5.38, y + 0.24, 4.0, 0.18, body, size=7, color=MUTED)
-        arows.append(row)
-        y += 0.48
-
-    add_animations(
-        slide,
-        [
-            (big.shape_id, "zoom", 100),
-            (side.shape_id, "fade", 260),
-            (limit.shape_id, "fade", 380),
-            *[(row.shape_id, "fade", 560 + index * 90) for index, row in enumerate(arows)],
-        ],
-    )
-    add_notes(
-        slide,
-        f"Mirage scored {pct(accuracy['value'])} on {accuracy['n']} scorable tasks, with a 95 percent "
-        f"interval of {interval(accuracy).replace(chr(8211), ' to ')}. "
-        f"{metrics.get('status_counts', {}).get('unparseable', 0)} of "
-        f"{metrics.get('total_tasks', 0)} tasks it declined to answer.\n\n"
-        "Be direct about the limitation, because it is the most interesting finding. Mirage's "
-        "documented interface takes no question. describe() returns a scene record; extract() "
-        "fills a constrained form. Neither accepts the question text.\n\n"
-        "So the decision form scores four options against the image and picks one. On a "
-        "dashboard that shows every machine identifier, it tends to pick the same identifier "
-        "for every question about that dashboard. That measures option discrimination, not "
-        "question-conditioned reasoning.\n\n"
-        "We record question_conditioned: false on every prediction, report the OCR mode "
-        "separately, and never count an abstention as a wrong answer.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_cost(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Estimated implementation cost", "10  \u00b7  What it costs to run")
-
-    items = [
-        ("Generation and validation", "Local CPU only. No API key, no model download.", "0", BLUE),
-        ("Mirage baseline", "51M parameters, ~22 MB, runs on CPU at ~1.4 s per image.", "0", BLUE),
-        ("Hosted frontier model", "Optional. Only when credentials are configured.", "usage", ORANGE),
-        ("Infrastructure", "Docker image, Playwright Chromium, open-source libraries.", "0", BLUE),
-    ]
-    cards = []
-    x = 0.42
-    for title, body, cost, colour in items:
-        card = rect(slide, x, 1.42, 2.20, 1.62, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        rect(slide, x, 1.42, 2.20, 0.05, fill=colour)
-        textbox(slide, x + 0.14, 1.56, 1.9, 0.44, title, size=9, bold=True, color=INK, line_spacing=1.05)
-        textbox(slide, x + 0.14, 2.02, 1.92, 0.62, body, size=7.5, color=MUTED, line_spacing=1.18)
-        textbox(slide, x + 0.14, 2.66, 1.9, 0.30, cost, size=15, bold=True, color=colour)
-        cards.append(card)
-        x += 2.30
-
-    note = rect(slide, 0.42, 3.22, 9.15, 0.52, fill=RGBColor(0xEE, 0xF4, 0xFB), line=None, radius=0.10)
-    shape_text(
-        note,
-        "The default container runs the whole pipeline with no credentials.  "
-        "A hosted model is an optional comparison, never a requirement.",
-        size=9.5,
-        bold=True,
-        color=BLUE,
-    )
-
-    # What a run actually costs in wall-clock time, measured on this machine.
-    textbox(slide, 0.42, 3.94, 4.4, 0.2, "MEASURED RUN TIME", size=7.5, bold=True, color=ORANGE)
-    timings = [
-        ("Generate 40 scenarios", "61 s", 0.62),
-        ("Validate 120 tasks", "4 s", 0.04),
-        ("Evaluate Mirage, 120 tasks", "160 s", 1.00),
-        ("Build the report", "12 s", 0.08),
-    ]
-    y = 4.16
-    for name, value, fraction in timings:
-        textbox(slide, 0.42, y, 2.0, 0.18, name, size=7.5, color=MUTED)
-        rect(slide, 2.50, y + 0.03, 2.0, 0.12, fill=PANEL, line=None, radius=0.5)
-        rect(slide, 2.50, y + 0.03, max(0.05, 2.0 * fraction), 0.12, fill=BLUE, line=None, radius=0.5)
-        textbox(slide, 4.58, y, 0.50, 0.18, value, size=7.5, bold=True, color=INK, align=PP_ALIGN.RIGHT)
-        y += 0.26
-
-    textbox(slide, 5.24, 3.94, 4.4, 0.2, "HOW COST IS REPORTED", size=7.5, bold=True, color=ORANGE)
-    rules = [
-        ("Per run, not per token", "summed from the provider's usage record"),
-        ("Only when pricing is known", "pricing comes from configs/models.yaml"),
-        ("Never estimated", "an absent price shows no cost"),
-        ("Failures are free", "a timeout records no cost"),
-    ]
-    rrows = []
-    y = 4.16
-    for name, body in rules:
-        row = rect(slide, 5.24, y, 4.33, 0.28, fill=PANEL, line=None, radius=0.10)
-        textbox(slide, 5.36, y + 0.05, 1.9, 0.18, name, size=7.5, bold=True, color=INK)
-        textbox(slide, 7.20, y + 0.05, 2.3, 0.18, body, size=7, color=MUTED, align=PP_ALIGN.RIGHT)
-        rrows.append(row)
-        y += 0.32
-
-    add_animations(
-        slide,
-        [
-            *[(card.shape_id, "wipe", 120 + index * 120) for index, card in enumerate(cards)],
-            (note.shape_id, "fade", 700),
-            *[(row.shape_id, "fade", 850 + index * 70) for index, row in enumerate(rrows)],
-        ],
-    )
-    add_notes(
-        slide,
-        "Cost is zero for everything except an optional hosted model.\n\n"
-        "Generation, validation and the Mirage baseline all run on local CPU. The default "
-        "container needs no credentials at all.\n\n"
-        "The timings at the bottom are measured on this machine: 61 seconds to generate 40 "
-        "scenarios, 160 seconds to evaluate Mirage on 120 tasks.\n\n"
-        "Cost is only reported when the operator supplies pricing in the model config. When "
-        "pricing is absent the report shows no cost rather than an estimate.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_deliverables(prs, page, total):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image1.png")
-    slide_title(slide, "Deliverables", "11  \u00b7  What is submitted")
-
-    items = [
-        ("Runnable source", "66 files, installable with pip install -e .", BLUE),
-        ("Sample benchmark", "40 scenarios, 120 validated tasks, screenshots included", BLUE),
-        ("Validation evidence", "120/120 valid, 7/7 mutations, counterfactual pairs", GREEN),
-        ("Technical documentation", "architecture, methodology, validation, limitations", BLUE),
-        ("Test suite", "133 tests, 0 failures, no paid API required", GREEN),
-        ("Demonstration", "opssight demo runs generate \u2192 validate \u2192 evaluate \u2192 report", ORANGE),
-    ]
-    cards = []
-    x, y = 0.42, 1.42
-    for index, (title, body, colour) in enumerate(items):
-        card = rect(slide, x, y, 2.95, 0.92, fill=WHITE, line=PANEL_LINE, radius=0.08)
-        rect(slide, x, y, 0.05, 0.92, fill=colour)
-        textbox(slide, x + 0.18, y + 0.12, 2.6, 0.24, title, size=10, bold=True, color=INK)
-        textbox(slide, x + 0.18, y + 0.38, 2.62, 0.48, body, size=8, color=MUTED, line_spacing=1.18)
-        cards.append(card)
-        x += 3.10
-        if index == 2:
-            x, y = 0.42, 2.44
-
-    demo = rect(slide, 0.42, 3.50, 9.15, 0.72, fill=DARK_PANEL, line=None, radius=0.08)
-    textbox(slide, 0.62, 3.60, 8.8, 0.20, "$ opssight demo --count 12 --seed 42 --models mirage", size=9, color=DARK_TEXT, font="Consolas")
-    textbox(
-        slide,
-        0.62,
-        3.84,
-        8.8,
-        0.30,
-        "generate \u2192 validate \u2192 evaluate \u2192 report, in one command, with no credentials.",
-        size=8,
-        color=RGBColor(0x9A, 0xA7, 0xB4),
-    )
-
-    # The report the pipeline produces, shown as the final artefact.
-    shot_path = ROOT / "reports" / "latest" / "charts" / "mirage-family.png"
-    if shot_path.exists():
-        framed_picture(
-            slide,
-            shot_path,
-            0.42,
-            4.32,
-            4.42,
-            0.80,
-            caption="reports/latest/charts \u00b7 accuracy by capability, with n and 95% CI",
-        )
-
-    closing = [
-        ("Reproducible", "same seed, same scenario, same answers"),
-        ("Verifiable", "every answer re-derived from the rendered page"),
-        ("Honest", "failures are their own bucket, never a wrong answer"),
-    ]
-    crows = []
-    y = 4.32
-    for name, body in closing:
-        row = rect(slide, 5.10, y, 4.47, 0.24, fill=PANEL, line=None, radius=0.10)
-        textbox(slide, 5.24, y + 0.03, 1.3, 0.18, name, size=7.5, bold=True, color=BLUE)
-        textbox(slide, 6.60, y + 0.03, 2.9, 0.18, body, size=7, color=MUTED, align=PP_ALIGN.RIGHT)
-        crows.append(row)
-        y += 0.28
-
-    add_animations(
-        slide,
-        [
-            *[(card.shape_id, "wipe", 120 + index * 100) for index, card in enumerate(cards)],
-            (demo.shape_id, "fade", 800),
-            *[(row.shape_id, "fade", 950 + index * 80) for index, row in enumerate(crows)],
-        ],
-    )
-    add_notes(
-        slide,
-        "Everything is submitted and runnable.\n\n"
-        "Source, sample benchmark, validation evidence, documentation, tests and a one-command "
-        "demo. The demo command at the bottom runs the whole pipeline with no credentials.\n\n"
-        "The chart at the bottom left is the actual report output, not a mock-up.",
-    )
-    footer(slide, page, total)
-    return slide
-
-
-def build_closing(prs):
-    slide = blank_slide(prs)
-    picture(slide, MEDIA / "image3.png")
-    add_notes(
-        slide,
-        "Thank you.\n\n"
-        "If asked what to look at first: run `opssight demo` and open the report. Then open "
-        "any task's ground_truth.json and compare it to the screenshot \u2014 the answer is "
-        "derivable from the image alone, and the validator proves it.\n\n"
-        "The honest headline: the harness is complete and verified; the Mirage result is a "
-        "baseline that measures option discrimination, not reasoning, because Mirage's "
-        "interface takes no question.",
-    )
-    return slide
-
-
-# --------------------------------------------------------------------------------------
-# Assembly
-# --------------------------------------------------------------------------------------
 def main() -> int:
-    ensure_media()
-    report = load_report()
-    team = "The Silicon OGs"
-    leader = "Parthajit Das"
-    problem = (
-        "Multimodal models can describe a dashboard but misread its numbers, alarms and "
-        "trends \u2014 and no benchmark measures that."
-    )
-
+    data = load_release()
+    MEDIA.mkdir(exist_ok=True)
+    with zipfile.ZipFile(TEMPLATE) as archive:
+        for index in (1, 2, 3):
+            (MEDIA / f"image{index}.png").write_bytes(archive.read(f"ppt/media/image{index}.png"))
     prs = Presentation(str(TEMPLATE))
-
-    # Remove the template's placeholder slides, keeping the master and layouts.
-    xml_slides = prs.slides._sldIdLst
-    for slide_id in list(xml_slides):
+    for slide_id in list(prs.slides._sldIdLst):
         prs.part.drop_rel(slide_id.rId)
-        xml_slides.remove(slide_id)
-
-    total = 13
-    build_title(prs, team, leader, problem)
-    build_idea(prs, 2, total)
-    build_opportunity(prs, 3, total)
-    build_features(prs, 4, total)
-    build_process(prs, 5, total)
-    build_cli(prs, 6, total, report)
-    build_architecture(prs, 7, total)
-    build_technologies(prs, 8, total)
-    build_validation(prs, 9, total)
-    build_results(prs, 10, total, report)
-    build_cost(prs, 11, total)
-    build_deliverables(prs, 12, total)
-    build_closing(prs)
-
-    target = output_path()
-    prs.save(str(target))
-    print(f"wrote {target} ({len(prs.slides.__iter__.__self__._sldIdLst)} slides)")
+        prs.slides._sldIdLst.remove(slide_id)
+    build(prs, data)
+    for item in prs.slides:
+        transition = etree.Element(f"{{{P}}}transition", spd="fast")
+        etree.SubElement(transition, f"{{{P}}}fade")
+        timing = item._element.find(f"{{{P}}}timing")
+        if timing is None:
+            item._element.append(transition)
+        else:
+            item._element.insert(item._element.index(timing), transition)
+    prs.core_properties.title = "OpsSight - The Silicon OGs"
+    prs.core_properties.author = "Parthajit Das"
+    prs.core_properties.subject = data["benchmark"]["benchmark_version"]
+    prs.save(str(OUTPUT))
+    receipt = {"deck_sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest(),
+               "slides": len(prs.slides), "sources": data["sources"],
+               "benchmark": data["benchmark"]["benchmark_version"], "run": data["report"]["run_id"],
+               "tests": data["tests"], "visual_review": "pending"}
+    (RELEASE / "deck-build.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    print(f"Built {OUTPUT.name}: {len(prs.slides)} editable official-template slides")
     return 0
 
 

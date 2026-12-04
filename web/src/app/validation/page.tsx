@@ -248,7 +248,7 @@ export default function ValidationPage() {
       </Section>
 
       <Section
-        index="03"
+        index="06"
         title="Mutation testing"
         note={
           mutations
@@ -301,14 +301,14 @@ export default function ValidationPage() {
       </Section>
 
       <Section
-        index="06"
+        index="07"
         title="Where the checks sit in the pipeline"
         note="validation is the last gate"
       >
         <PipelineDiagram />
       </Section>
 
-      <Section index="07" title="What validation does not prove">
+      <Section index="08" title="What validation does not prove">
         <div className="grid grid--split">
           <div>
             <h3 style={{ marginBottom: "var(--space-3)" }}>Limits of the method</h3>

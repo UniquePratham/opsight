@@ -117,6 +117,7 @@ definition of "the answer is visible in the image".
 |---|---|---|
 | `correct` | Answer matched the reference | Yes |
 | `incorrect` | Answer did not match | Yes |
+| `abstained` | Explicit refusal or ambiguous OCR option match | No |
 | `unparseable` | Response could not be mapped to an option | No |
 | `timeout` | Request exceeded the timeout | No |
 | `unsupported` | Adapter cannot represent this task | No |
@@ -143,8 +144,8 @@ benchmark.
 
 ### Failure analysis
 
-Each non-correct prediction is classified from the task's own metadata, not from a model's
-self-explanation:
+Error taxonomy labels are family-based heuristics, not causal diagnoses of the model.
+Abstentions and infrastructure failures are separate from incorrect answers:
 
 | Family | Category |
 |---|---|
