@@ -31,7 +31,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
                 parts[-1] = f"__next.{segments[0]}"
                 parts.extend(segments[1:-1])
                 parts.append(f"{segments[-1]}.txt")
-        return super().translate_path("/" + "/".join(parts))
+        translated = super().translate_path("/" + "/".join(parts))
+        candidate = Path(translated)
+        if not candidate.exists() and not candidate.suffix and candidate.with_suffix(".html").is_file():
+            return str(candidate.with_suffix(".html"))
+        return translated
 
 
 def main():

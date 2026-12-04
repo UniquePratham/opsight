@@ -566,7 +566,7 @@ export default function EvaluationPage() {
               </Section>
               <Section index={sectionIndex(5 + comparisonSections)} title="Run artifacts" note="redacted public downloads">
                 <p className="prose">All downloads identify the run and dataset fingerprint. Test answers, correctness-linked predictions and raw responses remain evaluator-only.</p>
-                <div className="row">{[["metrics.json", "Metrics JSON"], ["predictions.csv", "Predictions CSV"], ["predictions.jsonl", "Predictions JSONL"], ["validation.json", "Validation report"], ["counterfactuals.json", "Counterfactual report"], ["research.html", "Research HTML"]].map(([file, label]) => <a className="button" key={file} href={`/reports/${file}`}>{label}</a>)}</div>
+                <div className="row">{[["metrics.json", "Metrics JSON"], ["predictions.csv", "Predictions CSV"], ["predictions.jsonl", "Predictions JSONL"], ["validation.json", "Validation report"], ["counterfactuals.json", "Counterfactual report"], ["research/", "Research HTML"]].map(([file, label]) => <a className="button" key={file} href={`/reports/${file}`}>{label}</a>)}</div>
                 <p className="prose" style={{ marginTop: "var(--space-4)" }}>Submission materials: <a href="/submission/OpsSight_Submission.pptx">PowerPoint</a> · <a href="/submission/OpsSight_Innodata_Final_Submission.pdf">PDF</a> · <a href="/submission/OpsSight_Demo.mp4">Captioned app walkthrough</a>.</p>
               </Section>
 

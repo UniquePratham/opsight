@@ -165,5 +165,5 @@ A pair whose answer does not change is reported, not hidden. Two legitimate outc
   valid. Difficulty is a separate axis, recorded per task.
 - It does not prove the question is unambiguous to a human reader. It proves the answer is
   unique under the oracle's definition.
-- It does not prove the screenshot is legible at every resolution. Legibility is measured
-  indirectly: if a value cannot be read back from the DOM, the task is rejected.
+- It does not prove semantic text recovery or human legibility at every resolution. DOM
+  derivation and PNG heuristics are complementary checks; human review remains pending.
