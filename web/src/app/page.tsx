@@ -150,6 +150,43 @@ export default function OverviewPage() {
             small
           />
         </Strip>
+        {dataset.frontierRuns.length > 0 ? (
+          <div style={{ marginTop: "var(--space-5)" }}>
+            <h3 className="axis-label">Question-conditioned vision model</h3>
+            <div className="table-wrap">
+              <table className="table--lead">
+                <thead>
+                  <tr>
+                    <th scope="col">Population</th>
+                    <th scope="col" className="num">Correct / scorable</th>
+                    <th scope="col" className="num">Accuracy</th>
+                    <th scope="col" className="num">Coverage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {dataset.frontierRuns.map((run) => (
+                    <tr key={run.label}>
+                      <td>
+                        <span className="strong">{run.label}</span>
+                        <div className="faint" style={{ fontSize: 10.5, marginTop: 2 }}>
+                          {run.model_id ?? run.model} · image + question + options
+                        </div>
+                      </td>
+                      <td className="num">{run.correct} / {run.scorable}</td>
+                      <td className="num">{formatPercent(run.accuracy.value, 1)}</td>
+                      <td className="num">{formatPercent(run.coverage.value, 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="chart__caption">
+              On a freshly generated, never-published held-out set the model scores below the 25%
+              random-choice reference. That is the honest headline: this model does not read these
+              dashboards reliably. <a href="/evaluation/">Full evaluation</a>
+            </p>
+          </div>
+        ) : null}
       </Section>
 
       {/* C. Dataset composition ------------------------------------------- */}

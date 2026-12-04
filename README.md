@@ -7,10 +7,11 @@
 **[Architecture](docs/ARCHITECTURE.md)** &middot;
 **[Validation method](docs/VALIDATION.md)**
 
-Current release: **309 tasks, 136 scenarios; 304 valid and 5 rejected by the current
-audit**. The two historical Mirage modes attempted 309 tasks each. Frontier inference and
-human review remain pending. See [Technical report](docs/TECHNICAL_REPORT.md) for measured
-populations, historical disclosure and limitations.
+Current release: **309 generated tasks, 304 accepted after audit, 5 rejected**. Model metrics
+are computed over the 304 accepted tasks only. A real question-conditioned vision model was
+run on a freshly generated, never-published held-out set: **12/69 correct (17.4%)**, below the
+25% random-choice reference. See [Technical report](docs/TECHNICAL_REPORT.md) for populations,
+disclosure and limitations.
 
 OpsSight is a reproducible **Visual Task Factory** for industrial operational dashboards. It
 generates synthetic monitoring interfaces, derives visual-reasoning questions from the same

@@ -17,7 +17,7 @@ Visual Task Factory
 721 characters, including spaces; limit 1,024.
 
 ```text
-OpsSight generates synthetic industrial dashboards, derives visual questions and computes reference answers with a deterministic oracle. A second derivation reads painted DOM text and chart geometry; PNG heuristics flag evidence risks. Studio runs generation, validation and export in the browser. The release has 309 archived tasks in 136 scenarios: 304 valid, 5 rejected, 38 flagged for review. Counterfactuals passed 18/18 changing and 18/18 invariant cases. Mirage decision form scored 29/88; OCR 9/25, from 309 attempts each. These are separate modes, neither question-conditioned. Frontier inference and human review remain pending. Test references were historically disclosed; current public exports withhold them.
+OpsSight generates synthetic industrial dashboards, derives visual questions and computes reference answers with a deterministic oracle. A second derivation reads painted DOM text and chart geometry; PNG heuristics flag evidence risks. Studio runs generation, validation and export in the browser. The release has 309 archived tasks in 136 scenarios: 304 valid, 5 rejected, 38 flagged for review. Counterfactuals passed 18/18 changing and 18/18 invariant cases. Mirage decision form scored 27/86; OCR 9/25, from 304 attempts each. These are separate modes, neither question-conditioned. Frontier inference and human review remain pending. Test references were historically disclosed; current public exports withhold them.
 ```
 
 ## Technology Stack

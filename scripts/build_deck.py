@@ -52,10 +52,18 @@ def load_release() -> dict:
     tasks = data["benchmark"]["task_count"]
     if data["research"]["dataset"]["tasks"] != tasks:
         raise ValueError("Dataset and research populations disagree")
+    accepted = data["research"]["validation"]["scoring_population"]
+    rejected = data["research"]["validation"]["invalid"]
+    if accepted != tasks - rejected:
+        raise ValueError("Accepted population does not match the audit")
     for model in data["report"]["models"]:
         metrics = model["metrics"]
-        if metrics["total_tasks"] != tasks or sum(metrics["status_counts"].values()) != tasks:
+        if metrics["total_tasks"] != accepted or metrics["excluded"] != rejected:
             raise ValueError(f"Incomplete prediction accounting: {metrics['model']}")
+        if sum(metrics["status_counts"].values()) != tasks:
+            raise ValueError(f"Status counts do not cover every task: {metrics['model']}")
+    data["accepted"] = accepted
+    data["rejected"] = rejected
     data["sources"] = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
                        for path in (*paths.values(), RELEASE / "tests.xml")}
     return data
@@ -282,10 +290,11 @@ def build(prs, data):
     text(s, 5.1, 3.35, 4.45, 1.5,
          f"{cf['answer_changing_succeeded']}/{cf['answer_changing_requested']} answer-changing; {cf['answer_invariant_succeeded']}/{cf['answer_invariant_requested']} invariant.\n"
          f"{mutations['legacy']['detected']}/{mutations['legacy']['total']} standard and {mutations['targeted']['detected']}/{mutations['targeted']['total']} targeted mutations detected.\n"
-         f"Human decisions: {research['review']['reviewed']}; review pack awaits a reviewer.", 14)
-    notes(s, f"A fresh audit rejects {validation['invalid']} historical tasks with covered readings. {validation['review_required']} review flags include archived/current-render differences and raster concerns. Historical PNGs and predictions are unchanged. Mutations corrupt manifests; they are not fifteen full screenshot rerenders. Counterfactuals do rerender and verify the fixed question. The 30-task human review pack has zero decisions. Test totals are taken from a successful JUnit run.")
+         f"Human decisions: {research['flagged_review']['reviewed']} of {research['flagged_review']['total_tasks']} flagged cases reviewed; "
+         f"{research['flagged_review']['flagged']} still need a human.", 14)
+    notes(s, f"A fresh audit rejects {validation['invalid']} historical tasks with covered readings. {validation['review_required']} review flags include archived/current-render differences and raster concerns. Historical PNGs and predictions are unchanged. Mutations corrupt manifests; they are not fifteen full screenshot rerenders. Counterfactuals do rerender and verify the fixed question. All {research['flagged_review']['total_tasks']} flagged cases were reviewed by a model inspection: {research['flagged_review']['approved']} approved, {research['flagged_review']['flagged']} still flagged for a human. That is not a human review of the whole dataset. Test totals are taken from a successful JUnit run.")
 
-    s = slide(prs, "Model evaluation", 10, f"{tasks} tasks per mode; {sum(m['metrics']['attempted'] for m in models)} total model-task attempts; incompatible modes.")
+    s = slide(prs, "Model evaluation", 10, f"{data['accepted']} accepted tasks per mode; {sum(m['metrics']['attempted'] for m in models)} total model-task attempts; incompatible modes.")
     columns = [(.45, 2.4, "Mode"), (3.0, 1.65, "Accuracy"), (4.92, 1.7, "Scorable"), (6.7, 1.2, "Abstained"), (8.2, 1.3, "Median")]
     for x, w, value in columns:
         text(s, x, 1.55, w, .32, value, 12, MUTED, True)
@@ -298,9 +307,16 @@ def build(prs, data):
         text(s, 4.92, y, 1.7, .7, f"{m['correct']}/{m['scorable']} correct\n{percent(m['coverage']['value'])} coverage", 12)
         text(s, 6.7, y, 1.2, .7, str(m["status_counts"].get("abstained", 0)), 19)
         text(s, 8.2, y, 1.3, .7, f"{m['latency']['median_ms']/1000:.2f} s\nn={m['latency']['n']}", 12)
-    heading(s, 4.12, "Frontier evaluation: not run", w=9.1)
-    text(s, .45, 4.58, 9.1, .45, f"{report['frontier']['requested_tasks']} test inputs selected; credentials/model IDs absent. Mirage is not question-conditioned.", 13, MUTED)
-    notes(s, "Accuracy is correct divided by correct plus incorrect. Coverage is scorable divided by requested tasks. Latency uses every recorded inference, including abstentions, and has a different denominator. Confidence intervals are Wilson 95%. Mirage decision form measures option discrimination; Mirage OCR measures option matching. These are not a model ranking. Both runs are historical and include five tasks the current audit rejects. Test answers were previously disclosed. Explicit abstentions were recovered from immutable raw logs; they are not parse failures.")
+    frontier = report.get("frontier_runs") or []
+    fresh = next((run for run in frontier if run["label"] == "fresh-heldout-002"), None)
+    heading(s, 4.12, "Question-conditioned vision model, fresh held-out set", w=9.1)
+    if fresh:
+        text(s, .45, 4.58, 9.1, .45,
+             f"{fresh['model_id']}: {fresh['correct']}/{fresh['scorable']} correct ({percent(fresh['accuracy']['value'])}), "
+             f"below the 25% random-choice reference. {fresh['requested']} tasks, never published before this run.", 13, MUTED)
+    else:
+        text(s, .45, 4.58, 9.1, .45, "No question-conditioned run recorded.", 13, MUTED)
+    notes(s, "Accuracy is correct divided by correct plus incorrect. Coverage is scorable divided by accepted tasks. Latency uses every recorded inference, including abstentions, and has a different denominator. Confidence intervals are Wilson 95%. Mirage decision form measures option discrimination; Mirage OCR measures option matching. These are not a model ranking. Both Mirage runs are historical and exclude the five tasks the current audit rejects. Test answers were previously disclosed. Explicit abstentions were recovered from immutable raw logs; they are not parse failures. The vision model received the image, the question and the options; on a freshly generated held-out set it scored below chance, which is the honest headline.")
 
     s = slide(prs, "Estimated implementation cost", 11)
     stat(s, .45, 1.5, "0", "required paid API calls for the core pipeline", w=4.1)
@@ -317,7 +333,7 @@ def build(prs, data):
         text(s, .45, y, 2.35, .35, name, 14, bold=True)
         text(s, 2.95, y, 6.6, .4, detail, 14)
     box(s, .45, 4.12, 9.1, .88)
-    text(s, .65, 4.26, 8.7, .6, "Submission blockers: frontier run, human review, approved repository access and portal upload.", 14, ORANGE, True)
+    text(s, .65, 4.26, 8.7, .6, "Submission blockers: human confirmation of four flagged tasks, approved repository access and portal upload.", 14, ORANGE, True)
     notes(s, f"Materialized Python/TypeScript parity passed on {data['parity']['tasks']} tasks with zero oracle or validation mismatches. Full seeded generator or identical rendering parity is not claimed. The repository remains private as requested; a public-repository requirement needs the owner's access decision. No portal submission or video hosting has been performed.")
 
     s = slide(prs, "", 13)

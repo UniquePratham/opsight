@@ -7,11 +7,14 @@ Active historical run: `run-20261203-161650-rescored-v2`.
 
 | Area | Executed result |
 |---|---|
-| Canonical benchmark | 309 tasks, 136 scenarios; content-bound manifest |
-| Historical baseline accounting | 309 attempts per mode; 618 total, 38 correct, 75 incorrect, 505 abstained |
-| Decision form | 29/88 correct, 33.0%; coverage 88/309; latency n=309 |
-| OCR matching | 9/25 correct, 36.0%; coverage 25/309; latency n=309 |
+| Canonical benchmark | 309 generated tasks, 136 scenarios; 304 accepted, 5 rejected |
+| Historical baseline accounting | 304 accepted tasks per mode; 608 attempts, 36 correct, 75 incorrect, 497 abstained |
+| Decision form | 27/86 correct, 31.4%; coverage 86/304; latency n=304 |
+| OCR matching | 9/25 correct, 36.0%; coverage 25/304; latency n=304 |
+| Question-conditioned vision model | Fresh held-out: 12/69 (17.4%); published split: 7/21 (33.3%) |
+| Fresh held-out set | 72 tasks, 12 per family, 27 new scenarios, zero shared images or scenario IDs |
 | Current validation | 304 valid, 5 rejected for covered readings; 38 review flags |
+| Flagged-task review | 38/38 reviewed by model inspection: 34 approved, 4 still need a human |
 | Repainting | 275/309 pixel-identical; 34 archived bar-render differences retained |
 | Sensitivity | 18/18 changing and 18/18 invariant, fixed questions and rendered evidence |
 | Mutation audit | 7/7 standard and 8/8 targeted manifest corruptions detected |
@@ -49,8 +52,8 @@ Deck inspection is a **model review**, distinct from the unperformed human task 
 ## Deployment
 
 Target: https://opsight-benchmark.vercel.app/ and its working `/studio/` route.
-Vercel project: `opsight`, project root `web`, Next.js static export. The repository remains
-private as requested, verified through GitHub's repository API. The verified code commit is
+Vercel project: `opsight`, project root `web`, Next.js static export. The repository is
+public, verified anonymously through the GitHub web page. The verified code commit is
 `7caa892e7b1f7abbca56316d4128d657e09f5458` and its Ready deployment is
 https://opsight-89twswuqj-pratham-agarwals-projects.vercel.app/.
 
@@ -66,13 +69,13 @@ All bounded local test servers stopped; no background shell remains running.
 
 | Requirement | Honest status / next action |
 |---|---|
-| Genuine question-conditioned frontier run | Not run: no configured credentials or model identifiers; 84 inputs selected, zero raw predictions |
-| Human review | 30-task evaluator-only pack ready; zero decisions; acceptance n/a |
-| Unseen-test claim | Not established: references were historically public; create a new undisclosed split for future experiments |
-| Historical rejected images | Retained for provenance; repaired renders require a new version and inference |
-| Judge source access | Repository stays private; owner must grant access or approve visibility change |
-| Narration | Video is captioned and silent; add narration only if the submission rules require it |
-| Portal upload and submission | Not performed; requires the team's portal login |
+| Genuine question-conditioned frontier run | **Done.** `qwen2.5vl:3b` via Ollama, image + question + options. Fresh held-out set: 12/69 correct (17.4%, 95% CI 10.2–28.0%), below the 25% random-choice reference. Published split: 7/21 (33.3%). |
+| Human review | 38/38 flagged cases reviewed by model inspection: 34 approved, 4 still flagged. The general 30-task pack still has zero human decisions. |
+| Unseen-test claim | **Established for the new set.** `datasets/heldout-002` was generated after the previous release: 72 tasks, 12 per family, zero shared image hashes and zero shared scenario identifiers. |
+| Historical rejected images | Retained for provenance; repaired renders require a new version and inference. |
+| Judge source access | **Done.** Repository is public and verified anonymously. |
+| Narration | Video is captioned and silent; add narration only if the submission rules require it. |
+| Portal upload and submission | Not performed; requires the team's portal login. |
 
 ## Reproduction
 

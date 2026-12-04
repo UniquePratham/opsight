@@ -236,24 +236,43 @@ the captured evidence manifest; they are not eight full screenshot rerenders.
 
 | Model | Input mode | Requested / attempted | Correct / scorable | Incorrect | Abstained |
 |---|---|---|---|---|---|
-| Mirage (decision form) | constrained decision | 309 / 309 | 29 / 88 (33.0%) | 59 | 221 |
-| Mirage (OCR) | OCR only | 309 / 309 | 9 / 25 (36.0%) | 16 | 284 |
+| Mirage (decision form) | constrained decision | 304 / 304 | 27 / 86 (31.4%) | 59 | 218 |
+| Mirage (OCR) | OCR only | 304 / 304 | 9 / 25 (36.0%) | 16 | 279 |
 
-These are **618 model-task attempts**, 38 correct, 75 incorrect and 505 abstained.
-There are zero unparseable, timeout, unsupported, provider-error or skipped records in
-these two historical runs. The old scorer had incorrectly reclassified 505 explicit
-abstentions as unparseable; the correction log records each recovery without changing raw
-output. Accuracy excludes abstentions; response validity includes explicit abstentions.
+These are **608 model-task attempts over the 304 accepted tasks**, 36 correct, 75 incorrect
+and 497 abstained. The five audit-rejected tasks are excluded from every denominator and
+counted as `excluded`, never as correct or incorrect. There are zero unparseable, timeout,
+unsupported, provider-error or skipped records in these two historical runs. The old scorer
+had incorrectly reclassified 505 explicit abstentions as unparseable; the correction log
+records each recovery without changing raw output. Accuracy excludes abstentions; response
+validity includes explicit abstentions.
 
-Decision form: 95% Wilson accuracy interval **24.0–43.3%**, coverage **88/309 (28.5%)**,
-exact match over all requested tasks **29/309 (9.4%)**. OCR: interval **20.2–55.5%**,
-coverage **25/309 (8.1%)**, exact match **9/309 (2.9%)**. These are different input modes,
+Decision form: 95% Wilson accuracy interval **22.6–41.8%**, coverage **86/304 (28.3%)**,
+exact match over all accepted tasks **27/304 (8.9%)**. OCR: interval **20.2–55.5%**,
+coverage **25/304 (8.2%)**, exact match **9/304 (3.0%)**. These are different input modes,
 not a ranking or a paired reasoning comparison. Historical metrics include the five tasks
 the current audit rejects and do not establish an unseen-test result.
 
-Latency uses **309 recorded inferences per mode**, including abstentions. Decision-form
-median is **4,143 ms**, p95 **70,606 ms**; OCR median **6,824 ms**, p95 **11,437 ms**.
-The accuracy populations are 88 and 25 respectively. Their denominators differ by design.
+Latency uses **304 recorded inferences per mode**, including abstentions. Decision-form
+median is **4,141 ms**, p95 **71,408 ms**; OCR median **6,835 ms**, p95 **11,441 ms**.
+The accuracy populations are 86 and 25 respectively. Their denominators differ by design.
+
+### A real question-conditioned vision model
+
+A local vision model (`qwen2.5vl:3b` via Ollama) received the image, the question and the
+four options — the only question-conditioned experiment in this release.
+
+| Population | Correct / scorable | Accuracy | Coverage | Status |
+|---|---|---|---|---|
+| Published test split (references were public) | 7 / 21 | 33.3% | 25.0% | 63 provider aborts |
+| Fresh held-out set, never published | 12 / 69 | 17.4% | 95.8% | 3 unparseable |
+
+The fresh set was generated after the previous release: 72 tasks, 12 per family, 27 new
+scenarios, **zero shared image hashes and zero shared scenario identifiers** with the
+published dataset. On it the model scores **below the 25% random-choice reference**, so the
+honest conclusion is that this model does not read these dashboards reliably. The 63 aborts
+on the published split are Ollama's token-repeat limit; they are recorded as provider errors,
+not as wrong answers.
 
 **No frontier model was evaluated.** No API credentials were available in the build
 environment. The adapter, its strict response schema and its parsing are implemented and
@@ -286,16 +305,21 @@ stronger performance claim. Decision form abstained on **71.5%** of requested ta
 
 Three findings are supported by the data:
 
-1. **The recorded Mirage interface is not question-conditioned.** Its 33.0% conditional
+1. **The recorded Mirage interface is not question-conditioned.** Its 31.4% conditional
    accuracy measures option discrimination; the confidence interval includes the 25%
    reference rate.
 
-2. **Abstention dominates.** Mirage produced a scorable answer on 88 of 309 tasks. Any
+2. **Abstention dominates.** Mirage produced a scorable answer on 86 of 304 accepted tasks. Any
    accuracy figure without its coverage is misleading, which is why both are reported
    together.
 
 3. **The independent derivation is what makes the benchmark trustworthy.** It found a real
    renderer bug that no amount of reading the chart code would have surfaced.
+
+4. **A real question-conditioned model scores below chance on fresh data.** On a held-out set
+   generated after the previous release, the vision model answered 12 of 69 scorable tasks
+   correctly (17.4%, 95% CI 10.2–28.0%). That is the result the benchmark exists to expose:
+   a model that describes a dashboard fluently still misreads its values.
 
 What the data does **not** support: any claim that one model is better than another. The two
 Mirage configurations are incompatible input modes, so the report emits **no cross-mode
